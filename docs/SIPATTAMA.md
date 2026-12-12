@@ -1,5 +1,7 @@
 # «Қауіпсіз қадам» — өнімнің сипаттамасы
 
+**Сілтеме:** https://nurekesher838-ship-it.github.io/qauipsiz-qadam/ (QR-код: `docs/qr.png`)
+**Репозиторий:** https://github.com/nurekesher838-ship-it/qauipsiz-qadam
 **Санаты:** веб-қосымша, тренажер-симулятор
 **Тақырыбы:** өндірістік қауіпсіздік
 **Негізгі тілі:** қазақ тілі
