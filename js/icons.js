@@ -64,6 +64,22 @@
   I.p_tool = art('<path d="M12 44V22a4 4 0 0 1 8 0v22z" fill="#e53935"/><path d="M14 6h4v16h-4z" fill="#9aa3b2"/><path d="M13 3h6l-1 4h-4z" fill="#6b7280"/><path d="M28 44V24a4 4 0 0 1 8 0v20z" fill="#ffc21a"/><path d="M30 24V10l-2-4h8l-2 4v14z" fill="#9aa3b2"/><path d="M13 30h6M29 32h6" stroke="#fff" stroke-width="1.500"/>');
   I.p_weldmask = art('<path d="M10 10a14 14 0 0 1 28 0v22c0 6-6 12-14 12S10 38 10 32z" fill="#3a3f4b"/><rect x="15" y="16" width="18" height="9" rx="2" fill="#0d1b2a" stroke="#6b7280" stroke-width="1.500"/><path d="M18 34h12" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>');
 
+  /* ---------- «Қауіпсіз алаң» ойынының белгішелері ---------- */
+  I.gamepad = line('<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/>');
+  I.heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="currentColor"/></svg>';
+  I.pause = line('<path d="M8 5v14M16 5v14"/>');
+  /* қауіп белгішелері */
+  I.g_luk = art('<circle cx="24" cy="24" r="21" fill="#8a94a3"/><circle cx="24" cy="24" r="16" fill="#0d1118"/><path d="M13 20a12 12 0 0 1 10-8" stroke="#2b3447" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 30v8M28 30v8M20 33h8" stroke="#3a4252" stroke-width="2.5"/>');
+  I.h_storm = art('<g fill="#59647a"><ellipse cx="22" cy="18" rx="16" ry="9"/><ellipse cx="32" cy="15" rx="11" ry="9"/><ellipse cx="14" cy="15" rx="9" ry="7"/></g><path d="M26 22l-9 13h7l-4 11 13-15h-7l5-9z" fill="#ffd400" stroke="#c99a00" stroke-width="1.5" stroke-linejoin="round"/>');
+  I.h_blood = art('<path d="M24 5c7 10 13 16 13 24a13 13 0 0 1-26 0c0-8 6-14 13-24z" fill="#d62839"/><path d="M18 30a7 7 0 0 0 5 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>');
+  I.h_nohelmet = art('<path d="M9 46a15 11 0 0 1 30 0z" fill="#ff7a1a"/><circle cx="24" cy="22" r="13" fill="#f2c9a0"/><path d="M11 21a13 13 0 0 1 26 0q-13-9-26 0z" fill="#3b2a1a"/><circle cx="19.5" cy="24" r="1.6" fill="#3b2a1a"/><circle cx="28.5" cy="24" r="1.6" fill="#3b2a1a"/><path d="M20 30q4-2 8 0" fill="none" stroke="#3b2a1a" stroke-width="1.6" stroke-linecap="round"/><path d="M34 3l9 9M43 3l-9 9" stroke="#d62839" stroke-width="3.5" stroke-linecap="round"/>');
+  I.h_eye = art('<path d="M4 26s7-12 20-12 20 12 20 12-7 12-20 12S4 26 4 26z" fill="#fff" stroke="#243b6b" stroke-width="3"/><circle cx="24" cy="26" r="7" fill="#243b6b"/><path d="M37 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc21a" stroke="#c98a00" stroke-width="1"/>');
+  I.h_switch = art('<rect x="10" y="5" width="28" height="38" rx="4" fill="#4b5d7a"/><rect x="15" y="10" width="18" height="28" rx="2" fill="#dfe6f2"/><path d="M24 30l7-13" stroke="#d62839" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="30" r="3.5" fill="#243b6b"/>');
+  /* құрал белгішелері */
+  I.t_lock = art('<path d="M15 21v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#7b8494" stroke-width="5"/><rect x="9" y="21" width="30" height="23" rx="4" fill="#d62839"/><circle cx="24" cy="30" r="3.5" fill="#fff"/><path d="M24 31v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>');
+  I.t_ext = art('<rect x="14" y="16" width="18" height="29" rx="5" fill="#d62839"/><rect x="19" y="9" width="8" height="8" fill="#3a3f4b"/><path d="M16 9h13l4-4" fill="none" stroke="#3a3f4b" stroke-width="3.5" stroke-linecap="round"/><path d="M32 20c6 0 9 6 7 15" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/><rect x="14" y="24" width="18" height="8" fill="#fff"/>');
+  I.t_stop = art('<path d="M16 4h16l12 12v16L32 44H16L4 32V16z" fill="#d62839"/><path d="M17.200 7h13.600L41 17.200v13.600L30.800 41H17.200L7 30.800V17.200z" fill="none" stroke="#fff" stroke-width="2"/><rect x="12" y="20" width="24" height="8" rx="2" fill="#fff"/>');
+
   /* ---------- Логотип ---------- */
   I.logo = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.500 18.500 18 22 10.500-3.500 18-11 18-22V10z" fill="#0b4fb3"/><path d="M24 7.300 10 12.800V23c0 8.600 5.600 14.700 14 17.800z" fill="#1d6ae5"/><path d="m15.500 24.500 6 6 11.500-12.500" fill="none" stroke="#ffc21a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 

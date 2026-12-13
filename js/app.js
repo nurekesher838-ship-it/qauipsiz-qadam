@@ -12,6 +12,7 @@
       hazards: {},     // id -> { best, plays }
       ppe: {},         // id -> { best, plays }
       quiz: { best: 0, plays: 0 },
+      game: { best: 0, plays: 0 },   // «Қауіпсіз алаң» ойыны
       learned: [],     // сөздіктегі үйренген терминдер (kk)
       badges: [],
       board: []        // тест рейтингі: { name, score, time, date }
@@ -93,12 +94,13 @@
     DATA.ppe.tasks.forEach(function (x) { p += best(s.ppe, x.id); });
     p += (s.quiz.best || 0) * 10;
     p += s.learned.length * 2;
+    p += Math.min(100, Math.floor((s.game.best || 0) / 40));
     return p;
   };
 
   App.maxPoints = function () {
     return DATA.scenarios.length * 100 + DATA.hazards.length * 100 +
-      DATA.ppe.tasks.length * 100 + 100 + DATA.glossary.length * 2;
+      DATA.ppe.tasks.length * 100 + 100 + DATA.glossary.length * 2 + 100;
   };
 
   App.RANKS = [
@@ -142,6 +144,8 @@
       test: function (s) { return (s.quiz.best || 0) >= 8; } },
     { id: 'quiz10', icon: 'trophy', name: 'Үздік нәтиже', desc: 'Жедел тесттен 10/10',
       test: function (s) { return (s.quiz.best || 0) >= 10; } },
+    { id: 'game', icon: 'gamepad', name: 'Алаң қожасы', desc: '«Қауіпсіз алаң» ойынында 3000 ұпай жинау',
+      test: function (s) { return (s.game.best || 0) >= 3000; } },
     { id: 'words', icon: 'book', name: 'Тіл жанашыры', desc: 'Сөздіктен 30 термин үйрену',
       test: function (s) { return s.learned.length >= 30; } },
     { id: 'allwords', icon: 'cards', name: 'Сөздік шебері', desc: 'Сөздіктегі барлық терминді үйрену',
@@ -207,6 +211,7 @@
     { id: 'home', label: 'Басты', icon: 'home', match: ['home'] },
     { id: 'scenarios', label: 'Сценарий', icon: 'route', match: ['scenarios', 'scenario'] },
     { id: 'train', label: 'Жаттығу', icon: 'target', match: ['train', 'hazards', 'ppe', 'quiz'] },
+    { id: 'game', label: 'Ойын', icon: 'gamepad', match: ['game'] },
     { id: 'glossary', label: 'Сөздік', icon: 'book', match: ['glossary'] },
     { id: 'progress', label: 'Жетістік', icon: 'trophy', match: ['progress', 'certificate'] }
   ];

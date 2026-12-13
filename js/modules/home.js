@@ -66,6 +66,8 @@
           '<span class="tag">' + countDone(DATA.hazards, s.hazards, 1) + ' / ' + DATA.hazards.length + ' көрініс</span>') +
         tile('#/train', 'p_helmet', 'ЖҚҚ таңда', 'Жұмыс түріне қарай жеке қорғаныш құралдарын дұрыс іріктеңіз.',
           '<span class="tag">' + countDone(DATA.ppe.tasks, s.ppe, 1) + ' / ' + DATA.ppe.tasks.length + ' тапсырма</span>') +
+        tile('#/game', 'gamepad', 'Ойын: Қауіпсіз алаң', 'Сіз — ауысым шеберісіз: алаңдағы қауіпті уақыт біткенше дұрыс шарамен жойыңыз.',
+          '<span class="tag">Рекорд: ' + (s.game.best || 0) + '</span>') +
         tile('#/quiz', 'bulb', 'Жедел тест', '10 сұрақ, 5 минут. Біліміңізді тексеріп, рейтингке кіріңіз.',
           '<span class="tag">Ең жақсы нәтиже: ' + (s.quiz.best || 0) + ' / 10</span>') +
         tile('#/glossary', 'book', 'Сөздік', 'Еңбек қауіпсіздігінің қазақша терминдері — карточкалармен үйреніңіз.',

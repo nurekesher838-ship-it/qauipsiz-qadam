@@ -13,7 +13,7 @@ vm.createContext(ctx);
 
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 load('js/icons.js');
-['scenarios', 'hazards', 'ppe', 'quiz', 'glossary'].forEach((n) => load('js/data/' + n + '.js'));
+['scenarios', 'hazards', 'ppe', 'quiz', 'glossary', 'game'].forEach((n) => load('js/data/' + n + '.js'));
 
 const DATA = ctx.window.DATA;
 const ICONS = ctx.window.ICONS;
@@ -101,6 +101,31 @@ DATA.glossary.forEach((g, i) => {
   seenT.add(g.kk);
 });
 
+/* ---------- Ойын: Қауіпсіз алаң ---------- */
+{
+  const G = DATA.game;
+  const tools = new Set(G.tools.map((t) => t.id));
+  const stations = new Set(G.stations.map((s) => s.id));
+  G.tools.forEach((t) => {
+    if (!ICONS[t.icon]) err(`game.tools.${t.id}: белгіше жоқ`);
+    if (!G.hazards.some((h) => h.tool === t.id)) err(`game.tools.${t.id}: бұл құрал ешбір қауіпке керек емес`);
+  });
+  G.stations.forEach((s) => {
+    if (!G.hazards.some((h) => h.st === s.id)) err(`game.stations.${s.id}: қауіп жоқ`);
+    if (s.x < 5 || s.x > 95 || s.y < 10 || s.y > 85) err(`game.stations.${s.id}: орны суреттен шығып тұр`);
+  });
+  const seenH = new Set();
+  G.hazards.forEach((h) => {
+    if (!tools.has(h.tool)) err(`game.hazards.${h.id}: белгісіз құрал (${h.tool})`);
+    if (!stations.has(h.st)) err(`game.hazards.${h.id}: белгісіз нүкте (${h.st})`);
+    if (!ICONS[h.ic]) err(`game.hazards.${h.id}: белгіше жоқ (${h.ic})`);
+    if (!h.label || !h.rule) err(`game.hazards.${h.id}: мәтін жоқ`);
+    if (seenH.has(h.id)) err(`game.hazards.${h.id}: қайталанған`);
+    seenH.add(h.id);
+  });
+  if (G.hazards.filter((h) => h.lvl === 1).length < 4) err('game: 1-деңгейде қауіп тым аз');
+}
+
 /* ---------- Сыртқы сілтемелер (өнім офлайн жұмыс істеуі тиіс) ---------- */
 const checkFile = (p) => {
   if (!/\.(html|css|js|svg)$/.test(p)) return;
@@ -117,6 +142,7 @@ const scan = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) =
 ['css', 'js'].forEach((d) => scan(path.join(root, d)));
 
 console.log(`Сценарий: ${DATA.scenarios.length}, қадам: ${DATA.scenarios.reduce((a, s) => a + Object.keys(s.steps).length, 0)}`);
+console.log(`Ойын: ${DATA.game.hazards.length} жағдай, ${DATA.game.tools.length} құрал`);
 console.log(`Көрініс: ${DATA.hazards.length}, ЖҚҚ тапсырмасы: ${DATA.ppe.tasks.length}, тест сұрағы: ${DATA.quiz.length}, термин: ${DATA.glossary.length}`);
 if (errors.length) {
   console.log(`\nҚАТЕЛЕР (${errors.length}):`);

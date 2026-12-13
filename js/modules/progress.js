@@ -51,6 +51,7 @@
       progRow('Қауіпті тап', sumBest(DATA.hazards, s.hazards), DATA.hazards.length * 100, ' ұпай') +
       progRow('ЖҚҚ таңда', sumBest(DATA.ppe.tasks, s.ppe), DATA.ppe.tasks.length * 100, ' ұпай') +
       progRow('Жедел тест', s.quiz.best || 0, 10, ' дұрыс жауап') +
+      progRow('Ойын: Қауіпсіз алаң', App.gamePoints(), 100, ' ұпай') +
       progRow('Сөздік', s.learned.length, DATA.glossary.length, ' термин') +
       '</div>' +
 
