@@ -1,4 +1,4 @@
-/* Қауіпсіз қадам — сценарийлер: тізім және өту қозғалтқышы */
+/* AMAN QADAM — сценарийлер: тізім және өту қозғалтқышы */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
@@ -25,7 +25,7 @@
     }).join('');
 
     view.innerHTML =
-      '<div class="pagehead"><h1>Сценарийлер</h1>' +
+      '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a><h1>Жағдаяттық тапсырмалар</h1>' +
       '<p>Нақты жұмыс жағдайына түсіп, шешім қабылдаңыз. Әр таңдаудың салдары бар: қауіпсіздік деңгейін 70-тен төмен түсірмеңіз.</p></div>' +
       '<div class="grid">' + cards + '</div>';
   });
@@ -159,7 +159,7 @@
         '<div class="row" style="justify-content:center">' +
         '<button class="btn' + (passed ? '' : ' primary') + '" id="again" type="button">' + icon('refresh') + ' Қайта өту</button>' +
         (passed && nextSc ? '<a class="btn primary" href="#/scenario/' + nextSc.id + '">Келесі сценарий ' + icon('arrow') + '</a>' : '') +
-        (passed && !nextSc ? '<a class="btn primary" href="#/train">Жаттығуларға өту ' + icon('arrow') + '</a>' : '') +
+        (passed && !nextSc ? '<a class="btn primary" href="#/academy">Жаттығуларға өту ' + icon('arrow') + '</a>' : '') +
         '</div></div>' +
         '<h2 class="section-title">Қателерді талдау</h2><div class="card">' + list + '</div>' +
         '</div>';

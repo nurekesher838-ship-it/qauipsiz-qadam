@@ -1,11 +1,11 @@
-/* Қауіпсіз қадам — «ЖҚҚ таңда»: жұмыс түріне қарай қорғаныш құралдарын іріктеу */
+/* AMAN QADAM — «ЖҚҚ таңда»: жұмыс түріне қарай қорғаныш құралдарын іріктеу */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
 
   App.route('ppe', function (view, args) {
     var task = DATA.ppe.tasks.filter(function (x) { return x.id === args[0]; })[0];
-    if (!task) { App.go('#/train'); return; }
+    if (!task) { App.go('#/academy'); return; }
     var items = DATA.ppe.items;
     var ids, picked, checked;
 
@@ -19,7 +19,7 @@
     function draw() {
       var needCount = Object.keys(task.need).length;
       view.innerHTML =
-        '<div class="pagehead"><a class="back" href="#/train">' + icon('back') + ' Жаттығу</a>' +
+        '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a>' +
         '<h1>ЖҚҚ таңда: ' + esc(task.title) + '</h1><p>' + esc(task.sub) + '</p></div>' +
         '<div class="card">' +
         '<p class="situation" style="margin:0">Осы жұмысқа қажетті құралдардың бәрін белгілеңіз. Қажеттісі — <b>' + needCount + '</b> дана.</p>' +
@@ -84,7 +84,7 @@
         '<p>Ұпай: <b>' + score + '</b> / 100 · дұрыс: ' + right + ' · ұмыт қалғаны: ' + missed + ' · артығы: ' + wrong +
         (isBest && score > 0 ? ' · <span class="tag ok">' + icon('star') + ' жаңа рекорд</span>' : '') + '</p>' +
         '<div class="row"><button class="btn" id="again" type="button">' + icon('refresh') + ' Қайта</button>' +
-        '<a class="btn primary" href="#/train">Жаттығулар ' + icon('arrow') + '</a></div></div>' +
+        '<a class="btn primary" href="#/academy">Жаттығулар ' + icon('arrow') + '</a></div></div>' +
         '<ul class="ppe-notes">' + notes.map(function (n) {
           return '<li class="' + n.cls + '"><b>' + esc(n.t) + '.</b> ' + esc(n.w) + '</li>';
         }).join('') + '</ul>';

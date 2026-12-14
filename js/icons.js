@@ -1,4 +1,4 @@
-/* Қауіпсіз қадам — SVG белгішелер жинағы (ЖИ көмегімен салынған) */
+/* AMAN QADAM — SVG белгішелер жинағы (ЖИ көмегімен салынған) */
 (function () {
   'use strict';
 
@@ -80,8 +80,34 @@
   I.t_ext = art('<rect x="14" y="16" width="18" height="29" rx="5" fill="#d62839"/><rect x="19" y="9" width="8" height="8" fill="#3a3f4b"/><path d="M16 9h13l4-4" fill="none" stroke="#3a3f4b" stroke-width="3.5" stroke-linecap="round"/><path d="M32 20c6 0 9 6 7 15" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/><rect x="14" y="24" width="18" height="8" fill="#fff"/>');
   I.t_stop = art('<path d="M16 4h16l12 12v16L32 44H16L4 32V16z" fill="#d62839"/><path d="M17.200 7h13.600L41 17.200v13.600L30.800 41H17.200L7 30.800V17.200z" fill="none" stroke="#fff" stroke-width="2"/><rect x="12" y="20" width="24" height="8" rx="2" fill="#fff"/>');
 
+  /* ---------- AMAN QADAM: бөлімдер мен миссия белгішелері ---------- */
+  I.globe = line('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>');
+  I.academy = line('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c2 2 10 2 12 0v-4.500M22 9v5"/>');
+  I.clipboard = line('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10l1.500 1.500 2.500-3M8.500 16l1.500 1.500 2.500-3M15 10.500h1.500M15 16.500h1.500"/>');
+  I.user = line('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
+  I.team = line('<circle cx="9" cy="8" r="3.200"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><circle cx="17" cy="9" r="2.600"/><path d="M17 14.500a5 5 0 0 1 4.500 5"/>');
+  I.season = line('<path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17"/><path d="m9.500 4 2.500 2 2.500-2M9.500 20l2.500-2 2.500 2"/>');
+  I.weather = line('<path d="M7 18a4 4 0 0 1 .500-8 5.500 5.500 0 0 1 10.500 1.500 3.300 3.300 0 0 1 0 6.500z"/>');
+  I.water = line('<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>');
+  I.doc = line('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>');
+  I.play = line('<path d="M7 4.500v15l12-7.500z"/>');
+  I.zoom = line('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/>');
+  I.flag = line('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>');
+  I.pin = line('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>');
+  I.info = line('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.500"/>');
+  I.download = line('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>');
+  I.upload = line('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>');
+  I.send = line('<path d="M4 12 20 4l-5 16-3-7z"/>');
+  I.minus = line('<path d="M5 12h14"/>');
+  I.plus = line('<path d="M12 5v14M5 12h14"/>');
+  I.edit = line('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.500 6.500 4 4"/>');
+  I.trash = line('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>');
+  I.chat = line('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.500h5"/>');
+  /* AMAN анықтамалығының аватары: каска киген көмекші */
+  I.aman = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#005BAA"/><circle cx="24" cy="27" r="10" fill="#ffd9b8"/><path d="M11 23a13 13 0 0 1 26 0z" fill="#fff"/><path d="M9 23h30v3H9z" fill="#e6eef7"/><path d="M22 10h4v8h-4z" fill="#009EDB"/><circle cx="20" cy="28" r="1.500" fill="#102746"/><circle cx="28" cy="28" r="1.500" fill="#102746"/><path d="M20 32.500c2.500 2 5.500 2 8 0" fill="none" stroke="#102746" stroke-width="1.600" stroke-linecap="round"/><path d="M10 46c1-7 7-10 14-10s13 3 14 10" fill="#009EDB"/></svg>';
+
   /* ---------- Логотип ---------- */
-  I.logo = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.500 18.500 18 22 10.500-3.500 18-11 18-22V10z" fill="#0b4fb3"/><path d="M24 7.300 10 12.800V23c0 8.600 5.600 14.700 14 17.800z" fill="#1d6ae5"/><path d="m15.500 24.500 6 6 11.500-12.500" fill="none" stroke="#ffc21a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  I.logo = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.500 18.500 18 22 10.500-3.500 18-11 18-22V10z" fill="#005BAA"/><path d="M24 7.300 10 12.800V23c0 8.600 5.600 14.700 14 17.800z" fill="#009EDB"/><path d="m15.500 24.500 6 6 11.500-12.500" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   window.ICONS = I;
 })();

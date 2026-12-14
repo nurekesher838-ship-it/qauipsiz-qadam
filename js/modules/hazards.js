@@ -1,4 +1,4 @@
-/* Қауіпсіз қадам — «Қауіпті тап»: суреттен қауіпті табу ойыны */
+/* AMAN QADAM — «Қауіпті тап»: суреттен қауіпті табу ойыны */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
@@ -12,13 +12,13 @@
 
   App.route('hazards', function (view, args) {
     var sc = DATA.hazards.filter(function (x) { return x.id === args[0]; })[0];
-    if (!sc) { App.go('#/train'); return; }
+    if (!sc) { App.go('#/academy'); return; }
 
     var total = sc.spots.length;
     var found, misses, left, timer, over;
 
     function head() {
-      return '<div class="pagehead"><a class="back" href="#/train">' + icon('back') + ' Жаттығу</a>' +
+      return '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a>' +
         '<h1>Қауіпті тап: ' + esc(sc.title) + '</h1></div>';
     }
 
@@ -147,7 +147,7 @@
         '<p class="muted" style="margin:4px 0 0">Ұпай: <b>' + score + '</b> / 100' + (misses ? ' · қате басу: ' + misses : '') +
         (isBest && score > 0 ? ' · <span class="tag ok">' + icon('star') + ' жаңа рекорд</span>' : '') + '</p></div>' +
         '<div class="row"><button class="btn" id="again" type="button">' + icon('refresh') + ' Қайта</button>' +
-        '<a class="btn primary" href="#/train">Жаттығулар ' + icon('arrow') + '</a></div></div>';
+        '<a class="btn primary" href="#/academy">Жаттығулар ' + icon('arrow') + '</a></div></div>';
       var scene = view.querySelector('#scene');
       scene.parentNode.insertBefore(box, scene);
       view.querySelector('#list').innerHTML = listHtml(true);

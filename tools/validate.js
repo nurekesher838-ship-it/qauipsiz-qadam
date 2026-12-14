@@ -13,7 +13,7 @@ vm.createContext(ctx);
 
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 load('js/icons.js');
-['scenarios', 'hazards', 'ppe', 'quiz', 'glossary', 'game'].forEach((n) => load('js/data/' + n + '.js'));
+['scenarios', 'hazards', 'ppe', 'quiz', 'glossary', 'game', 'world', 'control'].forEach((n) => load('js/data/' + n + '.js'));
 
 const DATA = ctx.window.DATA;
 const ICONS = ctx.window.ICONS;
@@ -126,6 +126,123 @@ DATA.glossary.forEach((g, i) => {
   if (G.hazards.filter((h) => h.lvl === 1).length < 4) err('game: 1-деңгейде қауіп тым аз');
 }
 
+/* ---------- QADAM WORLD: науқандар мен миссиялар ---------- */
+const SKILLS = ['risk', 'decide', 'ppe', 'docs', 'team', 'general', 'height', 'well', 'electric', 'fiber', 'fire', 'aid'];
+let combosChecked = 0;
+{
+  const W = DATA.world;
+  const match = (when, c) => !when || Object.keys(when).every((k) => (Array.isArray(when[k]) ? when[k].includes(c[k]) : c[k] === when[k]));
+  const isTrue = (v, c) => (v === true || v === false || v == null ? !!v : (Array.isArray(v) ? v.some((w) => match(w, c)) : match(v, c)));
+  const text = (v, c) => (typeof v === 'string' ? v : (v || []).filter((x) => match(x.when, c)).map((x) => x.t)[0] || '');
+  const opts = (id) => W.params.find((p) => p.id === id).opts.map((o) => o.id);
+  const fileOk = (f) => fs.existsSync(path.join(root, f));
+
+  const campIds = new Set();
+  W.campaigns.forEach((c) => {
+    if (campIds.has(c.id)) err(`world.campaigns.${c.id}: қайталанған`);
+    campIds.add(c.id);
+    if (c.mission && !W.missions[c.mission]) err(`world.campaigns.${c.id}: миссия жоқ (${c.mission})`);
+    c.topics.forEach((t) => { if (!SKILLS.includes(t)) err(`world.campaigns.${c.id}: белгісіз құзырет (${t})`); });
+    if (!fileOk(c.img)) err(`world.campaigns.${c.id}: сурет жоқ (${c.img})`);
+  });
+  W.map.zones.forEach((z) => z.camps.forEach((id) => { if (!campIds.has(id)) err(`world.map.${z.id}: белгісіз науқан (${id})`); }));
+  W.params.forEach((p) => { if (!ICONS[p.icon]) err(`world.params.${p.id}: белгіше жоқ (${p.icon})`); });
+  Object.keys(W.weatherBySeason).forEach((sn) => W.weatherBySeason[sn].forEach((w) => { if (!opts('weather').includes(w)) err(`world.weatherBySeason.${sn}: белгісіз ауа райы (${w})`); }));
+  if (!fileOk('img/hero.jpg')) err('img/hero.jpg: басты беттің суреті жоқ');
+
+  Object.keys(W.missions).forEach((mid) => {
+    const m = W.missions[mid];
+    const where = (s) => `world.missions.${mid}.${s.id}`;
+    const ids = new Set();
+    m.skills.forEach((k) => { if (!SKILLS.includes(k)) err(`world.missions.${mid}: белгісіз құзырет (${k})`); });
+    m.roles.forEach((r) => { if (!opts('role').includes(r)) err(`world.missions.${mid}: белгісіз мамандық (${r})`); });
+    ['done', 'postponed', 'unsafe'].forEach((k) => { if (!m.endings[k]) err(`world.missions.${mid}: аяқталу мәтіні жоқ (${k})`); });
+    Object.keys(m.scenes).forEach((sc) => m.scenes[sc].forEach((v) => { if (!fileOk(v.src)) err(`world.missions.${mid}.scenes.${sc}: сурет жоқ (${v.src})`); }));
+    if (!m.scenes.home) err(`world.missions.${mid}: «home» көрінісі жоқ`);
+
+    let prev = 0;
+    m.steps.forEach((s) => {
+      if (ids.has(s.id)) err(`${where(s)}: қайталанған қадам`);
+      ids.add(s.id);
+      if (!(s.stage >= 1 && s.stage <= 6)) err(`${where(s)}: кезең 1–6 аралығында болуы тиіс`);
+      if (s.stage < prev) err(`${where(s)}: кезеңдер реті бұзылған`);
+      prev = s.stage;
+      if (!m.scenes[s.scene]) err(`${where(s)}: көрініс жоқ (${s.scene})`);
+      if (!s.title) err(`${where(s)}: атауы жоқ`);
+      if (s.type !== 'info' && !SKILLS.includes(s.skill)) err(`${where(s)}: белгісіз құзырет (${s.skill})`);
+      if (s.type === 'choice') {
+        if (!s.rule || !s.ask) err(`${where(s)}: ереже немесе сұрақ жоқ`);
+        if (s.opts.filter((o) => o.ok && !o.when).length !== 1) err(`${where(s)}: дәл бір қауіпсіз шешім болуы тиіс`);
+        if (s.opts.length < 3) err(`${where(s)}: кемінде 3 нұсқа қажет`);
+        s.opts.forEach((o, i) => {
+          if (!o.t || !o.r) err(`${where(s)}.opts[${i}]: мәтін немесе салдар жоқ`);
+          if (o.back && (o.ok || o.half)) err(`${where(s)}.opts[${i}]: қауіпсіз шешімге «back» қойылмайды`);
+          if (o.end && !m.endings[o.end]) err(`${where(s)}.opts[${i}]: белгісіз аяқталу (${o.end})`);
+        });
+      } else if (s.type === 'pick') {
+        const seen = new Set();
+        s.items.forEach((it) => {
+          if (seen.has(it.id)) err(`${where(s)}.${it.id}: қайталанған`);
+          seen.add(it.id);
+          if (!ICONS[it.ic]) err(`${where(s)}.${it.id}: белгіше жоқ (${it.ic})`);
+          if (!it.t || !it.why) err(`${where(s)}.${it.id}: мәтін жоқ`);
+        });
+      } else if (s.type === 'inspect') {
+        const seen = new Set();
+        s.spots.forEach((p) => {
+          if (seen.has(p.id)) err(`${where(s)}.${p.id}: қайталанған`);
+          seen.add(p.id);
+          if (p.x - p.r < 0 || p.x + p.r > 100 || p.y < 3 || p.y > 97) err(`${where(s)}.${p.id}: нүкте суреттен шығып тұр`);
+          if (!p.name || !p.look || !p.why) err(`${where(s)}.${p.id}: мәтін жоқ`);
+          if (p.hazard && (!p.card || !p.fix)) err(`${where(s)}.${p.id}: карточка мәтіні немесе шара жоқ`);
+        });
+        // нүктелер бір-бірін толық жаппауы тиіс (3:2 суретте)
+        s.spots.forEach((a, i) => s.spots.slice(i + 1).forEach((b) => {
+          const d = Math.hypot(a.x - b.x, (a.y - b.y) * 2 / 3);
+          if (d < Math.min(a.r, b.r)) err(`${where(s)}: «${a.id}» мен «${b.id}» нүктелері қабаттасып тұр`);
+        }));
+      } else if (s.type !== 'info') err(`${where(s)}: белгісіз қадам түрі (${s.type})`);
+    });
+
+    /* Параметрлердің барлық рұқсат етілген тіркесі: әр кезеңде қадам бар ма, мәтіндер бос емес пе */
+    m.roles.forEach((role) => opts('season').forEach((season) => W.weatherBySeason[season].forEach((weather) =>
+      opts('time').forEach((time) => opts('team').forEach((team) => opts('level').forEach((level) => {
+        const c = { role, season, weather, time, team, level, mode: 'oqu' };
+        const tag = `world.missions.${mid} [${role}/${season}/${weather}/${time}/${team}/${level}]`;
+        combosChecked += 1;
+        const steps = m.steps.filter((s) => match(s.when, c));
+        for (let st = 1; st <= 6; st++) if (!steps.some((s) => s.stage === st)) err(`${tag}: ${st}-кезеңде қадам жоқ`);
+        steps.forEach((s) => {
+          if (s.type === 'info' && !text(s.text, c)) err(`${tag}.${s.id}: мәтін бос`);
+          if (s.type === 'choice') {
+            const vis = s.opts.filter((o) => match(o.when, c));
+            if (vis.length < 3) err(`${tag}.${s.id}: нұсқа аз`);
+            vis.forEach((o) => { if (!text(o.t, c) || !text(o.r, c)) err(`${tag}.${s.id}: нұсқаның мәтіні бос`); });
+            if (s.who && !text(s.say, c)) err(`${tag}.${s.id}: диалог мәтіні бос`);
+          }
+          if (s.type === 'pick') {
+            const vis = s.items.filter((it) => match(it.when, c));
+            if (!vis.some((it) => isTrue(it.need, c))) err(`${tag}.${s.id}: қажетті зат жоқ`);
+            if (!text(s.prompt, c)) err(`${tag}.${s.id}: тапсырма мәтіні бос`);
+          }
+          if (s.type === 'inspect') {
+            const vis = s.spots.filter((p) => match(p.when, c));
+            const hz = vis.filter((p) => isTrue(p.hazard, c)).length;
+            if (hz < 3) err(`${tag}.${s.id}: қауіп тым аз (${hz})`);
+            if (vis.length - hz < 1) err(`${tag}.${s.id}: қалыпты нысан жоқ`);
+            vis.forEach((p) => { if (!text(p.look, c) || !text(p.why, c)) err(`${tag}.${s.id}.${p.id}: мәтін бос`); });
+          }
+        });
+      }))))));
+  });
+
+  /* CONTROL */
+  DATA.control.checklists.forEach((l) => {
+    if (!ICONS[l.icon]) err(`control.checklists.${l.id}: белгіше жоқ (${l.icon})`);
+    if (l.items.length < 4) err(`control.checklists.${l.id}: тармақ аз`);
+  });
+}
+
 /* ---------- Сыртқы сілтемелер (өнім офлайн жұмыс істеуі тиіс) ---------- */
 const checkFile = (p) => {
   if (!/\.(html|css|js|svg)$/.test(p)) return;
@@ -143,6 +260,7 @@ const scan = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) =
 
 console.log(`Сценарий: ${DATA.scenarios.length}, қадам: ${DATA.scenarios.reduce((a, s) => a + Object.keys(s.steps).length, 0)}`);
 console.log(`Ойын: ${DATA.game.hazards.length} жағдай, ${DATA.game.tools.length} құрал`);
+console.log(`Науқан: ${DATA.world.campaigns.length}, миссия: ${Object.keys(DATA.world.missions).length}, тексерілген шарт тіркесі: ${combosChecked}`);
 console.log(`Көрініс: ${DATA.hazards.length}, ЖҚҚ тапсырмасы: ${DATA.ppe.tasks.length}, тест сұрағы: ${DATA.quiz.length}, термин: ${DATA.glossary.length}`);
 if (errors.length) {
   console.log(`\nҚАТЕЛЕР (${errors.length}):`);

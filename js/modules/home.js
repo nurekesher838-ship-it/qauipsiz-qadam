@@ -1,4 +1,4 @@
-/* Қауіпсіз қадам — басты бет және «Жаттығу» бөлімі */
+/* AMAN QADAM — басты бет және QADAM ACADEMY бөлімі */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
@@ -33,48 +33,51 @@
       '<div class="tile-body"><h3>' + title + '</h3><p>' + text + '</p>' + meta + '</div></a>';
   }
 
+  function sect(href, ic, name, kk, text) {
+    return '<a class="card sect" href="' + href + '"><div class="sect-ic">' + icon(ic) + '</div>' +
+      '<div><div class="sect-name">' + name + '</div><div class="sect-kk">' + kk + '</div><p>' + text + '</p></div>' +
+      '<span class="sect-go">' + icon('arrow') + '</span></a>';
+  }
+
   /* ---------- Басты бет ---------- */
   App.route('home', function (view) {
     var s = App.state;
-    var rank = App.rank();
-    var scDone = App.scenariosDone();
-    var nextSc = DATA.scenarios.filter(function (x) { return !(s.scenarios[x.id] && s.scenarios[x.id].best >= 70); })[0];
-    var started = rank.points > 0;
-    var cta = nextSc ? '#/scenario/' + nextSc.id : '#/train';
-    var ctaText = !started ? 'Тренажерді бастау' : (nextSc ? 'Жалғастыру: ' + esc(nextSc.title) : 'Жаттығуларға өту');
     var tip = TIPS[new Date().getDate() % TIPS.length];
-    var hello = s.name ? 'Сәлем, ' + esc(s.name) + '!' : 'Қауіпсіз жұмыс — үйге аман оралу';
+    var camps = DATA.world.campaigns.slice(0, 4).map(function (c) {
+      return '<a class="camp" href="#/world/' + c.id + '">' +
+        '<span class="camp-img"><img src="' + esc(c.img) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"><span class="camp-ph">' + icon('globe') + '</span></span>' +
+        '<span class="camp-body"><b>' + esc(c.title) + '</b><span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
+        '<span class="camp-text">' + esc(c.text) + '</span></span></a>';
+    }).join('');
 
     view.innerHTML =
-      '<section class="hero">' +
-        '<div class="hero-art">' + window.ICONS.logo + '</div>' +
-        '<h1>' + hello + '</h1>' +
-        '<p>Байланыс саласы қызметкерінің жұмыс күнін бастан өткеріп, қауіпті жағдайда дұрыс шешім қабылдауды үйреніңіз. Қателесу тек осы жерде ғана қауіпсіз.</p>' +
-        '<a class="btn accent" href="' + cta + '">' + ctaText + ' ' + icon('arrow') + '</a>' +
-        '<div class="hero-stats">' +
-          '<div class="hstat"><b>' + rank.points + '</b><span>ұпай</span></div>' +
-          '<div class="hstat"><b>' + scDone + ' / ' + DATA.scenarios.length + '</b><span>сценарий өтілді</span></div>' +
-          '<div class="hstat"><b>' + s.badges.length + ' / ' + App.BADGES.length + '</b><span>жетістік</span></div>' +
+      '<section class="hero2">' +
+        '<img class="hero2-img" src="img/hero.jpg" alt="" onerror="this.remove()">' +
+        '<div class="hero2-in">' +
+          '<div class="kicker">' + (s.name ? 'Сәлем, ' + esc(s.name) + '!' : 'Байланыс саласы қызметкерлеріне арналған оқу платформасы') + '</div>' +
+          '<h1>AMAN QADAM</h1>' +
+          '<div class="hero2-sub">Қауіпсіз байланыс әлемі</div>' +
+          '<p class="hero2-slogan">Бір қадам. Бір шешім. Бір өмір.</p>' +
+          '<p class="hero2-text">Сенімді байланыс қауіпсіз еңбектен басталады.</p>' +
+          '<div class="row"><a class="btn primary" href="#/world">' + icon('play') + ' Миссияны бастау</a>' +
+          '<a class="btn glass" href="#/demo">' + icon('eye') + ' Платформаны көру</a></div>' +
         '</div>' +
       '</section>' +
 
-      '<h2 class="section-title">Бөлімдер</h2>' +
-      '<div class="grid">' +
-        tile('#/scenarios', 'route', 'Сценарийлер', 'Алты нақты жұмыс жағдайы: биіктік, құдық, электр, оптика, өрт, алғашқы көмек.',
-          '<span class="tag">' + scDone + ' / ' + DATA.scenarios.length + ' өтілді</span>') +
-        tile('#/train', 'eye', 'Қауіпті тап', 'Суреттегі жұмыс орнынан барлық қауіпті уақытында табыңыз.',
-          '<span class="tag">' + countDone(DATA.hazards, s.hazards, 1) + ' / ' + DATA.hazards.length + ' көрініс</span>') +
-        tile('#/train', 'p_helmet', 'ЖҚҚ таңда', 'Жұмыс түріне қарай жеке қорғаныш құралдарын дұрыс іріктеңіз.',
-          '<span class="tag">' + countDone(DATA.ppe.tasks, s.ppe, 1) + ' / ' + DATA.ppe.tasks.length + ' тапсырма</span>') +
-        tile('#/game', 'gamepad', 'Ойын: Қауіпсіз алаң', 'Сіз — ауысым шеберісіз: алаңдағы қауіпті уақыт біткенше дұрыс шарамен жойыңыз.',
-          '<span class="tag">Рекорд: ' + (s.game.best || 0) + '</span>') +
-        tile('#/quiz', 'bulb', 'Жедел тест', '10 сұрақ, 5 минут. Біліміңізді тексеріп, рейтингке кіріңіз.',
-          '<span class="tag">Ең жақсы нәтиже: ' + (s.quiz.best || 0) + ' / 10</span>') +
-        tile('#/glossary', 'book', 'Сөздік', 'Еңбек қауіпсіздігінің қазақша терминдері — карточкалармен үйреніңіз.',
-          '<span class="tag">' + s.learned.length + ' / ' + DATA.glossary.length + ' термин</span>') +
-        tile('#/progress', 'trophy', 'Жетістіктер', 'Деңгейіңіз, белгілеріңіз және атаулы сертификат.',
-          '<span class="tag">' + esc(rank.name) + '</span>') +
+      '<div class="sects">' +
+        sect('#/world', 'globe', 'QADAM WORLD', 'Қауіпсіздік әлемі', 'Аймақты, науқанды және шарттарды таңдап, жұмыс күнін өтіңіз.') +
+        sect('#/academy', 'academy', 'QADAM ACADEMY', 'Қауіпсіздік академиясы', 'Сценарийлер, тест, ЖҚҚ, қауіпті тап, сөздік, ойын.') +
+        sect('#/control', 'clipboard', 'QADAM CONTROL', 'Қауіпсіздік бақылауы', 'Чек-парақтар, қауіп карточкалары және шаралар журналы.') +
+        sect('#/profile', 'user', 'QADAM PROFILE', 'Менің нәтижелерім', 'Талпыныстар тарихы, құзыреттер, жетістіктер, сертификат.') +
       '</div>' +
+
+      '<div class="row between" style="margin:26px 0 12px"><h2 style="margin:0">Арнайы ойын науқандары</h2>' +
+      '<a class="more" href="#/world">Барлық науқан ' + icon('arrow') + '</a></div>' +
+      '<div class="camps camps-4">' + camps + '</div>' +
+      '<p class="muted small" style="margin-top:8px">Науқандар мен суреттер — оқу концепті. Суреттер жасанды интеллектпен жасалған, нақты нысандарды бейнелемейді.</p>' +
+
+      '<a class="card demo-strip" href="#/demo">' + icon('play') + '<div><b>QADAM DEMO</b><span>Платформаның мүмкіндіктерімен екі минутта танысыңыз</span></div>' +
+      '<span class="btn sm">Демо-турды бастау</span></a>' +
 
       '<h2 class="section-title">' + icon('bulb') + ' Күннің кеңесі</h2>' +
       '<div class="card tip">' + icon('shield') + '<p>' + esc(tip) + '</p></div>' +
@@ -85,9 +88,10 @@
       }).join('') + '</div></div>';
   });
 
-  /* ---------- Жаттығу бөлімі ---------- */
-  App.route('train', function (view) {
+  /* ---------- QADAM ACADEMY ---------- */
+  function academy(view) {
     var s = App.state;
+    var scDone = App.scenariosDone();
 
     function scoreTag(rec) {
       if (!rec || !rec.plays) return '<span class="tag">Әлі орындалмаған</span>';
@@ -109,16 +113,28 @@
     }).join('');
 
     view.innerHTML =
-      '<div class="pagehead"><h1>Жаттығу</h1><p>Қысқа ойын-тапсырмалар: байқағыштық, ЖҚҚ іріктеу және білімді тексеру.</p></div>' +
+      '<div class="w-head"><div><div class="kicker">QADAM ACADEMY</div><h1>Қауіпсіздік академиясы</h1>' +
+      '<p>Оқу мен тексеру: сценарийлер, тест, көрнекі жаттығулар, сөздік және шағын ойын. Бөлім WORLD-тан тәуелсіз жұмыс істейді.</p></div></div>' +
+
+      '<div class="grid">' +
+        tile('#/scenarios', 'route', 'Жағдаяттық тапсырмалар', 'Алты жұмыс жағдайы: биіктік, құдық, электр, оптика, өрт, алғашқы көмек.',
+          '<span class="tag">' + scDone + ' / ' + DATA.scenarios.length + ' өтілді</span>') +
+        tile('#/quiz', 'bulb', 'Тест', 'Жедел тест, тақырыптық тест және қателерді қайталау. Әр жауаптан кейін түсіндірме.',
+          '<span class="tag">Ең жақсы нәтиже: ' + (s.quiz.best || 0) + ' / 10</span>') +
+        tile('#/glossary', 'book', 'Сөздік', 'Еңбек қауіпсіздігінің қазақша терминдері — карточкалармен үйреніңіз.',
+          '<span class="tag">' + s.learned.length + ' / ' + DATA.glossary.length + ' термин</span>') +
+        tile('#/game', 'gamepad', 'Шағын ойын: Қауіпсіз алаң', 'Қосымша жаттығу: алаңдағы қауіпті дұрыс шарамен жойыңыз. Мұнда ғана уақыт шектеулі.',
+          '<span class="tag">Рекорд: ' + (s.game.best || 0) + '</span>') +
+      '</div>' +
+
       '<h2 class="section-title">' + icon('eye') + ' Қауіпті тап</h2>' +
-      '<p class="muted">Суреттегі қауіпті жерлерді басып белгілеңіз. Уақыт шектеулі, ал қате басу ұпайды азайтады.</p>' +
+      '<p class="muted">Суреттегі қауіпті жерлерді кеңессіз табыңыз, содан кейін түсіндірмесін оқыңыз.</p>' +
       '<div class="grid">' + hz + '</div>' +
       '<h2 class="section-title">' + icon('p_helmet') + ' ЖҚҚ таңда</h2>' +
       '<p class="muted">Жұмыс түріне қажетті қорғаныш құралдарын таңдаңыз. Артық зат та қате болып саналады.</p>' +
-      '<div class="grid">' + pp + '</div>' +
-      '<h2 class="section-title">' + icon('bulb') + ' Жедел тест</h2>' +
-      '<a class="card tile" href="#/quiz"><div class="tile-ic">' + icon('clock') + '</div>' +
-      '<div class="tile-body"><h3>10 сұрақ · 5 минут</h3><p>Сұрақтар барлық тақырыптан кездейсоқ іріктеледі. Әр жауаптан кейін түсіндірме беріледі.</p>' +
-      '<span class="tag">Ең жақсы нәтиже: ' + (s.quiz.best || 0) + ' / 10</span></div></a>';
-  });
+      '<div class="grid">' + pp + '</div>';
+  }
+
+  App.route('academy', academy);
+  App.route('train', academy);
 })();

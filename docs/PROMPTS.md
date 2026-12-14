@@ -72,6 +72,90 @@
 
 ---
 
+## 6. AMAN QADAM архитектурасына көшу
+
+Жоба командасы өнімнің архитектурасы мен дизайнын сипаттайтын техникалық тапсырма дайындады («AMAN QADAM Developer Specification», 21 бет). Автор оны ЖИ-ге файл ретінде беріп, былай деп жазды:
+
+```
+там выбираешь проект привязкой к локации где проходить будешь миссии. Допустим каспи волс и там уже
+пошагово весь рабочий день в симуляторе двигаешься и по другим так же. Единственное офис здесь не показал.
+По идее офис тоже можно добавить как локацию обобщенно без привязки к конкретному региону.
+```
+
+**ЖИ не істеді:** техникалық тапсырманы толық оқып, бұрынғы өніммен салыстырды және жұмысты бастамас бұрын екі сұрақ қойды.
+
+| ЖИ сұрағы | Автордың жауабы |
+|---|---|
+| Суреттер қайдан алынады: ЖИ-мен жасау, сызба SVG немесе дайын түпнұсқалар? | ЖИ-мен жасау (жергілікті NVIDIA DGX Spark компьютерінде) |
+| Жұмыс реті: алдымен қаңқа мен бір толық миссия ма, әлде бірден жеті миссия ма? | Алдымен қаңқа және CASPIAN FIBER миссиясы, содан кейін қалғандары |
+
+Содан кейін ЖИ: төрт бөлімді (WORLD, ACADEMY, CONTROL, PROFILE), миссия қозғалтқышын, CASPIAN FIBER миссиясын, демо-турды және AMAN анықтамалығын жасады; бұрынғы жаттығуларды ACADEMY бөліміне көшірді; жетінші науқан ретінде «Кеңсе» қосылды.
+
+Жұмыс барысында автор нақтылады:
+
+```
+Ты сделал в 2д или 3д?
+```
+
+**ЖИ жауабы:** 2D — техникалық тапсырмадағы «A нұсқасы»: ЖИ жасаған суреттердегі интерактивті көріністер. 3D-орта жасалған жоқ, ол кеңейту кезеңіне жатады.
+
+### Суреттерді іріктеу: автордың түзетулері
+
+Суреттердің алғашқы топтамасын көргеннен кейін автор үш ескерту жасады:
+
+```
+Внимательно отбирай изображения. Чтобы на них не было глупых ошибок по типу лишних рук, размытия контуров и т.д.
+```
+
+```
+Ты бери композиции из интернета, а не выдумывай. А то байтерек ненастоящий получился
+```
+
+```
+Даже не сам байтерек, сколько всё вокруг него. Старайся не использовать сложные композиции,
+ведь генеративные нейронки просто их не повторят нормально
+```
+
+**ЖИ не істеді:**
+- алғашқы топтаманы түгел қайта жасады: әр суреттің бірнеше нұсқасы жасалып, әрқайсысы үлкейтіліп қаралды (адамдардың қолы мен беті, техника, жазу мен логотип), ең таза нұсқасы таңдалды;
+- жылдам режимнен (4 қадам) сапалы режимге (30 қадам) көшті — ұсақ бөлшектер анық шығады;
+- промпттарды қайта жазды: бір суретте — бір қарапайым көрініс, репортаж фотосындай. Басты беттегі құрама панорама (дата-орталық, қала, таулар, ауыл бір кадрда) алынып тасталды, оның орнына даладағы жалғыз байланыс мұнарасы қойылды; нақты ғимараттар мен ескерткіштер, ұсақ адамдар тобы қолданылмайды;
+- суреттер мен миссия мәтінін сәйкестендірді: мысалы, барабанның астында тірек жоқ, ал көліктің доңғалақтарының астында тірек бар.
+
+### Сурет промпттарының мысалдары
+
+Суреттер Qwen-Image моделімен жасалды. Барлық промпт `tools/gen/gen_images.py` файлында; төменде — үш мысал.
+
+Басты беттегі сурет (қарапайым композиция):
+
+```
+A single steel lattice telecommunication tower with antenna panels stands in the flat open steppe of Kazakhstan
+at sunrise. The tower is in the right third of the frame, the left two thirds are wide open sky with soft clouds.
+Dry golden grass to the flat horizon, a straight dirt road. No people, no buildings.
+```
+
+Жұмыс аймағының көрінісі (тексерілетін нысандардың орны промптта алдын ала көрсетілген):
+
+```
+Wide-angle photograph of a telecom maintenance work site on the flat rocky coast of the Caspian Sea, summer day.
+In the center foreground: an open round cable manhole in the ground, its heavy metal cover lying beside it,
+no barriers around it. On the left: a large wooden cable drum with orange fiber optic cable standing directly
+on the bare sloping ground, with nothing under it. [...] In the right foreground: a small yellow portable power
+generator with a red fuel canister standing right next to it. On the right in the background: a parked white
+flatbed service truck with a simple hydraulic crane arm behind its cab, yellow wheel chocks under its wheels,
+plain grille without any emblem. [...] Photorealistic documentary photograph, natural light, plain work uniforms
+without any logos or lettering, no text, no watermark, no logos.
+```
+
+Сол көріністің қысқы нұсқасы (суретті өзгерту моделі, композиция сақталады):
+
+```
+Change the season to winter: the ground is covered with snow and patches of ice, the dirt path is icy,
+overcast cold sky. Keep every object, the person, the camera angle and the composition exactly the same.
+```
+
+---
+
 ## Келесі промпттар
 
 *(осы жерге қосылады)*
