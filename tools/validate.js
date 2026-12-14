@@ -14,10 +14,14 @@ vm.createContext(ctx);
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 load('js/icons.js');
 ['scenarios', 'hazards', 'ppe', 'quiz', 'glossary', 'game', 'world', 'control'].forEach((n) => load('js/data/' + n + '.js'));
+// миссиялар бөлек файлдарда: js/data/missions/<id>.js
+const MISSION_FILES = ['dcv', 'ftth', 'auyl', 'g5', 'ai', 'kense'];
+const preErrors = [];
+MISSION_FILES.forEach((n) => { try { load('js/data/missions/' + n + '.js'); } catch (e) { preErrors.push('js/data/missions/' + n + '.js: ' + e.message); } });
 
 const DATA = ctx.window.DATA;
 const ICONS = ctx.window.ICONS;
-const errors = [];
+const errors = preErrors.slice();
 const err = (m) => errors.push(m);
 
 /* ---------- Сценарийлер ---------- */
@@ -157,8 +161,19 @@ let combosChecked = 0;
     m.skills.forEach((k) => { if (!SKILLS.includes(k)) err(`world.missions.${mid}: белгісіз құзырет (${k})`); });
     m.roles.forEach((r) => { if (!opts('role').includes(r)) err(`world.missions.${mid}: белгісіз мамандық (${r})`); });
     ['done', 'postponed', 'unsafe'].forEach((k) => { if (!m.endings[k]) err(`world.missions.${mid}: аяқталу мәтіні жоқ (${k})`); });
-    Object.keys(m.scenes).forEach((sc) => m.scenes[sc].forEach((v) => { if (!fileOk(v.src)) err(`world.missions.${mid}.scenes.${sc}: сурет жоқ (${v.src})`); }));
+    const VARIANTS = ['night', 'winter', 'rain', 'fog', 'wind'];
+    Object.keys(m.scenes).forEach((sc) => {
+      const v = m.scenes[sc];
+      if (!v || !/\.jpg$/.test(v.src || '')) { err(`world.missions.${mid}.scenes.${sc}: src жоқ`); return; }
+      if (!fileOk(v.src)) err(`world.missions.${mid}.scenes.${sc}: сурет жоқ (${v.src})`);
+      (v.variants || []).forEach((k) => {
+        if (!VARIANTS.includes(k)) err(`world.missions.${mid}.scenes.${sc}: белгісіз нұсқа (${k})`);
+        const f = v.src.replace(/\.jpg$/, '-' + k + '.jpg');
+        if (!fileOk(f)) err(`world.missions.${mid}.scenes.${sc}: сурет жоқ (${f})`);
+      });
+    });
     if (!m.scenes.home) err(`world.missions.${mid}: «home» көрінісі жоқ`);
+    ['inspect', 'pressure'].forEach((k) => { if (!m.steps.some((x) => x.id === k)) err(`world.missions.${mid}: «${k}» қадамы жоқ (демо-бағытқа қажет)`); });
 
     let prev = 0;
     m.steps.forEach((s) => {

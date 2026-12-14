@@ -219,10 +219,21 @@
     var outcome = 'done';
     var backHome = opts.demo ? '#/demo' : '#/world';
 
+    /* Көрініс суреті шартқа қарай таңдалады: түн → ауа райы → қыс → негізгі сурет.
+       Нұсқа файлының аты: <негізгі ат>-<нұсқа>.jpg (мысалы, site-rain.jpg). */
     function sceneSrc(name) {
-      var list = mission.scenes[name] || [];
-      for (var i = 0; i < list.length; i++) if (match(list[i].when, ctx)) return list[i];
-      return null;
+      var sc = mission.scenes[name];
+      if (!sc) return null;
+      var want = [];
+      if (ctx.time === 'tun') want.push('night');
+      var byWeather = { janbyr: 'rain', tuman: 'fog', jel: 'wind', qar: 'winter' }[ctx.weather];
+      if (byWeather) want.push(byWeather);
+      if (ctx.season === 'qys') want.push('winter');
+      var have = sc.variants || [];
+      for (var i = 0; i < want.length; i++) {
+        if (have.indexOf(want[i]) !== -1) return { src: sc.src.replace(/\.jpg$/, '-' + want[i] + '.jpg'), variant: want[i], indoor: sc.indoor };
+      }
+      return { src: sc.src, variant: '', indoor: sc.indoor };
     }
 
     // миссияның барлық көрінісін алдын ала жүктейміз — кезең ауысқанда сурет кідірмей шығады
@@ -233,12 +244,12 @@
 
     function sceneHtml(name, inner, extraCls) {
       var sc = sceneSrc(name);
-      var night = ctx.time === 'tun' && !(sc && sc.when && sc.when.time);
+      // түнгі сурет жоқ ашық көрініс қана күңгірттенеді; жаңбыр, жел, қар суреттің өзінде бейнеленген
+      var dim = sc && ctx.time === 'tun' && sc.variant !== 'night' && !sc.indoor;
       return '<div class="m-scene ' + (extraCls || '') + '"><div class="m-scene-in" id="sceneIn">' +
         (sc ? picture(sc.src, '', '', true) : '') +
         '<div class="m-scene-ph">' + icon('globe') + '<span>' + esc(mission.place) + '</span></div>' +
-        (night ? '<div class="fx fx-night"></div>' : '') +
-        '<div class="fx fx-' + ctx.weather + '"></div>' +
+        (dim ? '<div class="fx fx-night"></div>' : '') +
         (inner || '') + '</div>' +
         '<div class="m-cond">' + icon('pin') + '<span>' + esc(condLine(ctx)) + '</span></div></div>';
     }

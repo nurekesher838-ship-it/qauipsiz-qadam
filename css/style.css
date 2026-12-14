@@ -585,13 +585,6 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 /* Ауа райы әсерлері — тек CSS */
 .fx { position: absolute; inset: 0; pointer-events: none; }
 .fx-night { background: linear-gradient(180deg, rgba(6, 14, 38, .72), rgba(6, 14, 38, .5)); mix-blend-mode: multiply; }
-.fx-tuman { background: linear-gradient(180deg, rgba(226, 232, 238, .78) 0%, rgba(226, 232, 238, .5) 55%, rgba(226, 232, 238, .18) 100%); }
-.fx-janbyr { background-image: repeating-linear-gradient(105deg, rgba(255, 255, 255, 0) 0 9px, rgba(220, 235, 250, .32) 9px 10px), linear-gradient(rgba(40, 60, 90, .28), rgba(40, 60, 90, .28)); background-size: 60px 120px, auto; animation: rain .5s linear infinite; }
-.fx-qar { background-image: radial-gradient(circle, #fff 1.6px, transparent 2.4px), radial-gradient(circle, rgba(255, 255, 255, .85) 1.2px, transparent 2px), linear-gradient(rgba(230, 240, 250, .22), rgba(230, 240, 250, .22)); background-size: 46px 46px, 31px 31px, auto; background-position: 0 0, 14px 9px, 0 0; animation: snow 5s linear infinite; }
-.fx-jel { background-image: repeating-linear-gradient(176deg, rgba(255, 255, 255, 0) 0 34px, rgba(240, 225, 190, .3) 34px 36px), linear-gradient(rgba(190, 160, 110, .16), rgba(190, 160, 110, .16)); background-size: 300px 140px, auto; animation: wind .7s linear infinite; }
-@keyframes rain { to { background-position: -16px 120px, 0 0; } }
-@keyframes snow { to { background-position: 20px 460px, 34px 319px, 0 0; } }
-@keyframes wind { to { background-position: -300px 20px, 0 0; } }
 
 /* Тексерілетін нысандар */
 .spot { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }

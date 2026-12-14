@@ -85,15 +85,164 @@ T2I = {
              "buildings.", SCENE, 1505, "img/m/caspian/home.jpg", 1280),
 }
 
+# ---------- Қалған алты миссияның көріністері (әр миссияда: start — басталуы, site — тексерілетін аймақ, work — жұмыс) ----------
+MAN = ("one Kazakh technician in a plain blue work uniform, a plain orange high-visibility vest and a white hard hat")
+T2I.update({
+    # DATA CENTER VALLEY
+    "dcv-start": ("Morning at a construction site in the flat steppe of northern Kazakhstan. A grey site office cabin made of a "
+                  "shipping container with a door and a window. In front of it stands " + MAN + ", holding a clipboard with "
+                  "both hands. A long grey metal-clad building in the background. Nobody else.", SCENE, 2201, "img/m/dcv/start.jpg", 1280),
+    "dcv-site": ("Wide-angle photograph of a construction area beside a new data center hall clad in grey metal panels in the flat "
+                 "steppe, clear day. In the center foreground: an open narrow cable trench in the ground with orange plastic conduit "
+                 "pipes inside, no barriers around it. On the left: a mobile aluminium scaffold tower on wheels standing by the "
+                 "building wall, its top platform has no guardrails. Left of center in the middle distance: one worker in a blue "
+                 "work uniform, white helmet and orange high-visibility vest stands and looks at a tablet. In the right foreground: "
+                 "a grey temporary electrical distribution cabinet on a metal stand with its door wide open, black power cables run "
+                 "from it across the ground. On the right in the background: two tall gas cylinders lying on the ground. In the "
+                 "background center, on the building wall: a red fire point board with a fire extinguisher and a red bucket.",
+                 SCENE, 2202, "img/m/dcv/site.jpg", 1280),
+    "dcv-work": ("Inside a new empty data center hall with a white raised floor and rows of open black racks. One technician in a "
+                 "plain blue work uniform, white helmet and clear safety glasses kneels at an open telecom rack and connects yellow "
+                 "fiber optic patch cords to a patch panel. Bright even light. Nobody else.", SCENE, 2203, "img/m/dcv/work.jpg", 1280),
+    # FTTH KAZAKHSTAN
+    "ftth-start": ("Morning in the courtyard of five-storey panel apartment buildings in a Kazakhstan city, green trees. A plain "
+                   "white service van is parked, its side door open. Next to the van stands one Kazakh technician in a plain blue "
+                   "work uniform and a white hard hat, holding a closed black tool case in one hand. Nobody else.",
+                   SCENE, 2301, "img/m/ftth/start.jpg", 1280),
+    "ftth-site": ("Wide-angle photograph in front of the entrance of a five-storey panel apartment building in a Kazakhstan city, "
+                  "summer day. On the left: a tall aluminium extension ladder leaning against the building wall, standing on uneven "
+                  "ground, nobody on it. On the wall in the center: an open grey fiber distribution box with yellow cables hanging "
+                  "out of it. On the wall right of it: an old metal electrical panel with its door open. In the center foreground: "
+                  "an orange extension cord reel and a power drill lying on the pavement beside a puddle of water. In the right "
+                  "foreground: a coil of black cable lying across the footpath. Right of center in the middle distance: one "
+                  "technician in a blue work uniform, white helmet and orange high-visibility vest stands. On the right in the "
+                  "background: a parked plain white service van with orange traffic cones around it.",
+                  SCENE, 2402, "img/m/ftth/site.jpg", 1280),
+    "ftth-work": ("Inside the stairwell of an apartment building: painted walls, concrete stairs, a window. One technician in a "
+                  "plain blue work uniform, white helmet and clear safety glasses stands on the landing and works at a small open "
+                  "grey fiber distribution box mounted on the wall at chest height, yellow fiber cables inside. Nobody else.",
+                  SCENE, 2303, "img/m/ftth/work.jpg", 1280),
+    # АУЫЛДАҒЫ БАЙЛАНЫС
+    "auyl-start": ("Morning at the edge of a small village in the flat steppe of Kazakhstan: single-storey houses with blue and "
+                   "green metal roofs behind wooden fences, a dirt road. A plain white service van is parked on the roadside. Next "
+                   "to the van stands " + MAN + ", looking at a folded paper plan in his hands. Nobody else.",
+                   SCENE, 2401, "img/m/auyl/start.jpg", 1280),
+    "auyl-site": ("Wide-angle photograph of fiber optic trenching work along a dirt street in a steppe village in Kazakhstan, "
+                  "summer day. In the center foreground: a long narrow open trench in the ground running away from the camera, no "
+                  "barriers around it. On the left, right at the edge of the trench: a high heap of excavated soil. On the left in "
+                  "the middle distance: a small yellow mini excavator standing near the trench, nobody inside. In the upper left: a "
+                  "wooden utility pole with overhead power lines passing above the excavator. In the right foreground: a short "
+                  "yellow marker post with a yellow cap standing in the ground next to the trench. Right of center in the middle "
+                  "distance: one worker in a blue work uniform, white helmet and orange high-visibility vest holding a shovel. On "
+                  "the right in the background: a wooden cable drum with orange cable standing on the grass with wooden wedges "
+                  "under it, village houses with blue and green roofs behind a wooden fence.",
+                  SCENE, 2502, "img/m/auyl/site.jpg", 1280),
+    "auyl-work": ("A narrow trench in the ground along a dirt street of a steppe village in Kazakhstan. One worker in a plain blue "
+                  "work uniform, white helmet, orange high-visibility vest and work gloves stands beside the trench and lays an "
+                  "orange fiber optic cable into it with both hands. Orange safety barriers stand along the trench. Houses with "
+                  "coloured roofs in the background. Nobody else.", SCENE, 2403, "img/m/auyl/work.jpg", 1280),
+    # 5G NETWORK
+    "g5-start": ("Morning in the flat steppe at the fenced base of a steel lattice cell tower. A plain white service van is parked "
+                 "near the fence. Next to the van stands one Kazakh technician in a plain blue work uniform and a white hard hat, "
+                 "holding in both hands a fall-arrest safety harness made only of black and yellow webbing straps with metal "
+                 "buckles and inspecting the straps. Nobody else.",
+                 SCENE, 2501, "img/m/g5/start.jpg", 1280),
+    "g5-site": ("Wide-angle photograph of the fenced base of a steel lattice cell tower in the flat steppe, summer day. In the "
+                "center: the lower part of the tower with a vertical steel ladder going up. In the left foreground: a blue tarp "
+                "spread on the ground with a fall-arrest full-body safety harness made only of black and yellow webbing straps "
+                "with metal D-rings and buckles (no clothing, no fabric suit), two yellow lanyards with metal hooks and a coiled "
+                "rope laid out on it. In the right foreground: a long white antenna panel lying on a wooden pallet. On the right: a grey outdoor "
+                "equipment cabinet with its door open. Right of center in the middle distance: one technician in a blue work "
+                "uniform and white helmet stands. In the center foreground at the foot of the tower: a red toolbox and several "
+                "hand tools lying on the ground. In the left background: a chain-link fence with an open gate and a plain white "
+                "service van behind it.", SCENE, 2602, "img/m/g5/site.jpg", 1280),
+    "g5-work": ("Low-angle view of a steel lattice cell tower against a blue sky with clouds. High on the tower one technician in a "
+                "blue work uniform, white helmet and a yellow full-body safety harness stands on a steel platform with his back to "
+                "the camera, attached to the tower structure with two yellow lanyards, next to a white antenna panel. Nobody else.",
+                SCENE, 2503, "img/m/g5/work.jpg", 1280),
+    # AI INFRASTRUCTURE
+    "ai-start": ("The entrance to a server room in a modern data center: a grey metal door with a small window and a card reader "
+                 "beside it, a clean bright corridor. In front of the door stands one Kazakh engineer in a plain blue work uniform, "
+                 "holding a tablet. Nobody else. Bare walls, no signs, no letters.", SCENE, 2601, "img/m/ai/start.jpg", 1280),
+    "ai-site": ("Wide-angle photograph of an aisle in a data center server room: rows of black server racks on both sides, a white "
+                "raised floor, bright cool light. In the center foreground: one square floor tile is removed, an open hole in the "
+                "raised floor with cables visible below, no barriers around it. On the left: a server rack with its door open and a "
+                "heavy rack server lying on the floor in front of it. In the left foreground: an orange extension cable lying "
+                "across the aisle. On the right: an open aluminium stepladder standing by a rack. Right of center in the middle "
+                "distance: one technician in a plain blue work uniform stands with a tablet. At the far end of the aisle on the "
+                "back wall: a red fire extinguisher with cardboard boxes stacked in front of it. On the ceiling: a red alarm beacon "
+                "lamp. No signs, no letters.", SCENE, 2602, "img/m/ai/site.jpg", 1280),
+    "ai-work": ("An aisle in a data center server room with black server racks and a white raised floor. One technician in a plain "
+                "blue work uniform stands at an open rack and slides a rack server into it with both hands. Cool bright light. "
+                "Nobody else.", SCENE, 2603, "img/m/ai/work.jpg", 1280),
+    # КЕҢСЕ
+    "kense-start": ("Morning in the entrance hall of a modern office building in Kazakhstan: a reception desk, a turnstile, large "
+                    "glass doors with daylight, a green potted plant. One Kazakh woman in business clothes walks in holding a "
+                    "laptop bag. Nobody else. Bare walls, no signs, no letters.", SCENE, 2701, "img/m/kense/start.jpg", 1280),
+    "kense-site": ("Wide-angle photograph of a modern open-plan office in Kazakhstan, daylight from large windows on the left, "
+                   "nobody in the frame. In the left foreground under a desk: a white power strip overloaded with many plugs and a "
+                   "small electric heater standing next to it. In the center foreground: a black cable stretched across the floor "
+                   "of the aisle between the desks. In the center background: a white door blocked by a stack of cardboard boxes. "
+                   "On the right: a water cooler with a wide puddle of water on the tiled floor in front of it. On the right wall: "
+                   "a red fire extinguisher hanging on the wall with nothing around it. In the right foreground: a tall grey filing "
+                   "cabinet with its top drawer pulled fully open and a pile of heavy folders on top of it. On the wall between the "
+                   "windows: a white first aid box with a green cross. No signs, no letters.", SCENE, 2702, "img/m/kense/site.jpg", 1280),
+    "kense-work": ("A bright office corridor in Kazakhstan with a tiled floor and a water cooler by the wall. One Kazakh woman in "
+                   "business clothes places a plain yellow folding caution floor stand on the floor next to a small puddle of "
+                   "water. Bare walls, no signs, no letters anywhere. Nobody else.", SCENE, 2703, "img/m/kense/work.jpg", 1280),
+    # Ортақ «үйге оралу» көріністері
+    "home-steppe": ("Sunset over a straight asphalt road across the flat steppe of Kazakhstan. One plain white van, seen from "
+                    "behind, drives away along the road. Low sun, warm light, long shadows, dry golden grass. No people, no "
+                    "buildings.", SCENE, 2801, "img/m/common/home-steppe.jpg", 1280),
+    "home-city": ("Dusk on a quiet street in a residential district of a Kazakhstan city: five-storey apartment buildings with warm "
+                  "lit windows, trees, street lamps switched on, a few parked cars. No people. No signs, no letters.",
+                  SCENE, 2802, "img/m/common/home-city.jpg", 1280),
+})
 
-EDIT = {
-    "site-winter": ("site", "Change the season to winter: the ground is covered with snow and patches of ice, the dirt path is icy, "
-                    "overcast cold sky. Keep every object, the person, the camera angle and the composition exactly the same.",
-                    1401, "img/m/caspian/site-winter.jpg"),
-    "site-night": ("site", "Change the time to night: dark sky with stars, the scene is lit only by the headlights of the truck and one "
-                   "small work lamp, the manhole lies in shadow. Keep every object, the person, the camera angle and the composition "
-                   "exactly the same.", 1402, "img/m/caspian/site-night.jpg"),
+
+
+# Көрініс нұсқалары: негізгі сурет Qwen-Image-Edit арқылы өзгертіледі, композиция сақталады.
+# Сондықтан тексерілетін нысандардың орны барлық нұсқада бірдей болады, ал ауа райы суреттің өзінде көрінеді
+# (үстіне салынатын анимация қолданылмайды).
+KEEP = (" Do not add, remove or move anything: keep every object, building, vehicle, fence, barrier and person, "
+        "the camera angle and the composition exactly the same.")
+VARIANT_PROMPTS = {
+    "winter": "Change the season to winter: thin snow lies on the ground and on horizontal surfaces, overcast cold sky." + KEEP,
+    "night": "Change the time to night: dark sky with stars, the scene is dimly lit only by lamps and vehicle headlights, "
+             "deep shadows." + KEEP,
+    "rain": "Make it a rainy day: dark overcast sky, steady rain is falling, the ground is wet with puddles and "
+            "reflections, all surfaces are wet." + KEEP,
+    "fog": "Make it a foggy morning: thick fog, distant objects fade into pale haze, low visibility, soft diffuse light." + KEEP,
+    "wind": "Make it a windy overcast day: heavy dark grey clouds race across the sky and a faint haze of blowing dust "
+            "hangs in the air close to the ground. Do not add any plants, grass or other objects." + KEEP,
 }
+ALL5 = ["night", "winter", "rain", "fog", "wind"]
+SCENE_VARIANTS = {
+    "depot": ALL5, "arrive": ALL5, "site": ALL5, "work": ALL5, "home": ["winter", "rain", "fog"],
+    # ашық аспан астындағы көріністерге ғана; ғимарат ішіндегі көріністер ауа райына тәуелсіз
+    "dcv-start": ALL5, "dcv-site": ALL5, "ftth-start": ALL5, "ftth-site": ALL5,
+    "auyl-start": ALL5, "auyl-site": ALL5, "auyl-work": ALL5, "g5-start": ALL5, "g5-site": ALL5, "g5-work": ALL5,
+    "home-steppe": ["winter", "rain", "fog"], "home-city": ["winter", "rain", "fog"],
+}
+# name: (негізгі сурет, промпт, seed, шығатын файл)
+# Жалпы промпт сәйкес келмеген көріністерге арналған жеке промпттар
+VARIANT_OVERRIDES = {
+    "depot-wind": "Make the light dull and overcast and add a faint haze of blowing dust low over the asphalt with a few dry "
+                  "leaves flying in the air. The garage building with roller doors in the background must stay fully visible." + KEEP,
+    "ftth-start-wind": "Make the light dull and overcast and add a faint haze of blowing dust low over the pavement with a few "
+                       "dry leaves flying in the air; the tree branches lean in the wind. The apartment buildings and the trees "
+                       "in the background must stay fully visible." + KEEP,
+    "g5-work-rain": "Make it a rainy day: dark overcast sky and falling rain streaks, the steel structure is wet. "
+                    "There is no ground and no water surface in this picture: do not add any." + KEEP,
+    "g5-work-wind": "Make it a windy overcast day: heavy dark grey fast clouds fill the whole sky. Do not add anything else." + KEEP,
+    "work-winter": "Change the season to winter: thin snow lies on the ground and on the manhole cover, overcast cold sky. "
+                   "Keep the orange plastic mesh safety fence exactly as it is." + KEEP,
+}
+EDIT = {}
+for _base, _vars in SCENE_VARIANTS.items():
+    for _v in _vars:
+        _k = f"{_base}-{_v}"
+        EDIT[_k] = (_base, VARIANT_OVERRIDES.get(_k, VARIANT_PROMPTS[_v]), 1400 + len(EDIT), T2I[_base][3].replace(".jpg", f"-{_v}.jpg"))
 
 
 def wf_t2i(prompt, seed, size, prefix, hq=False):
@@ -154,14 +303,8 @@ def api(path, data=None):
     return json.loads(raw) if raw.strip() else {}
 def idle():
     # Spark-ты басқа жұмыс (бейне жасау) қолданып жатса, оған кедергі жасамай күтеміз
-    # (оның өз ComfyUI-і 8189 портында): кезегі бос және жад жеткілікті болса ғана жұмыс істейміз
-    try:
-        other = json.loads(urllib.request.urlopen("http://127.0.0.1:8189/queue", timeout=10).read())
-        if other["queue_running"] or other["queue_pending"]:
-            return False
-    except Exception:
-        if subprocess.run(["pgrep", "-f", "hse_reel/run_jobs.py"], capture_output=True).returncode == 0:
-            return False
+    # (оның өз ComfyUI-і бөлек процесте, 8189 портында). Екі процесс қатар жұмыс істей алады,
+    # сондықтан тек бос жадты тексереміз: жад жеткіліксіз болса — күтеміз.
     avail = int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) // 1048576
     if avail < 45:
         return False
@@ -205,19 +348,21 @@ def run_jobs(jobs):
     ssh = [SSH, "-o", "BatchMode=yes", HOST]
     subprocess.run(ssh + ["mkdir -p ~/aman_qadam && cat > ~/aman_qadam/runner.py"], input=RUNNER.encode(), check=True, timeout=60)
     subprocess.run(ssh + ["cat > ~/aman_qadam/jobs.json"], input=json.dumps(jobs).encode(), check=True, timeout=60)
-    subprocess.run(ssh + ["cd ~/aman_qadam && (nohup python3 runner.py < jobs.json > log.txt 2>&1 &) ; echo started"], check=True, timeout=60)
+    subprocess.run(ssh + ["cd ~/aman_qadam && (nohup python3 runner.py < jobs.json > log.txt 2>&1 &) ; echo started"], check=True, stdin=subprocess.DEVNULL, timeout=60)
 
 
 def cmd_fetch(_):
     """Журналды оқып, дайын PNG файлдарын tools/gen/raw/ бумасына көшіреді."""
-    out = subprocess.run([SSH, "-o", "BatchMode=yes", HOST, "cat ~/aman_qadam/log.txt"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+    out = subprocess.run([SSH, "-o", "BatchMode=yes", HOST, "cat ~/aman_qadam/log.txt"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60).stdout.decode("utf-8", "replace")
     print(out)
     RAW.mkdir(parents=True, exist_ok=True)
     for line in out.splitlines():
         parts = line.split()
         if parts and parts[0] == "DONE":
             dest = RAW / (parts[1] + ".png")
-            subprocess.run([SCP, "-q", f"{HOST}:{COMFY}/output/{parts[2]}", str(dest)], check=True)
+            if _ and parts[1] not in _:
+                continue
+            subprocess.run([SCP, "-q", f"{HOST}:{COMFY}/output/{parts[2]}", str(dest)], check=True, stdin=subprocess.DEVNULL, timeout=180)
             print("алынды:", dest.name)
 
 
@@ -242,12 +387,14 @@ def cmd_var(args):
 
 def cmd_edit(names):
     names = names or list(EDIT)
-    jobs = []
+    jobs, sent = [], set()
+    subprocess.run([SSH, "-o", "BatchMode=yes", HOST, f"mkdir -p ~/{COMFY}/input/aman_qadam"], check=True, stdin=subprocess.DEVNULL, timeout=60)
     for n in names:
         base, prompt, seed, _ = EDIT[n]
         # негізгі сурет жергілікті raw/ бумасынан Spark-тың input бумасына көшіріледі
-        subprocess.run([SSH, "-o", "BatchMode=yes", HOST, f"mkdir -p ~/{COMFY}/input/aman_qadam"], check=True)
-        subprocess.run([SCP, "-q", str(RAW / (base + ".png")), f"{HOST}:{COMFY}/input/aman_qadam/{base}.png"], check=True)
+        if base not in sent:     # әр негізгі сурет Spark-қа бір рет қана жіберіледі
+            sent.add(base)
+            subprocess.run([SCP, "-q", str(RAW / (base + ".png")), f"{HOST}:{COMFY}/input/aman_qadam/{base}.png"], check=True, stdin=subprocess.DEVNULL, timeout=180)
         # өзгерту моделі суретті ~1 Мп-ке келтіреді: латент өлшемі сәйкес келмесе, шетінде бос жолақ қалады
         jobs.append({"tag": n, "workflow": wf_edit(f"aman_qadam/{base}.png", prompt, seed, EDIT_SIZE, "aman_qadam/" + n)})
     run_jobs(jobs)

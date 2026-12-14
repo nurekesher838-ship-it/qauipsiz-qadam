@@ -156,6 +156,36 @@ overcast cold sky. Keep every object, the person, the camera angle and the compo
 
 ---
 
+## 7. Ауа райы кадрлары және қалған алты миссия
+
+Жарияланған нұсқаны қарап шыққан автор екі скриншот жіберіп, былай деп жазды:
+
+```
+1. Вот эта анимация под ветер неоч. Убери её. Вместо неё лучше нормально кадр сгенерируй или что-то придумай.
+А то странно выглядит.
+2. Тоже самое с дождём.
+3. Делай остальные миссии.
+```
+
+**ЖИ не істеді:**
+- суреттің үстіне салынатын жел, жаңбыр, қар және тұман анимацияларын алып тастады. Оның орнына әр ашық көріністің бөлек кадрлары жасалды: жаңбыр, қатты жел, тұман, қыс және түн. Кадрлар негізгі суретті өзгерту моделімен (Qwen-Image-Edit) жасалады, сондықтан композиция сақталады және тексерілетін нысандардың орны өзгермейді;
+- композицияны бұзған кадрларды (мысалы, гараждың орнына дала шыққан) қабылдамай, қатаңырақ промптпен қайта жасады;
+- қалған алты науқанның миссиясын жазды: DATA CENTER VALLEY, FTTH KAZAKHSTAN, Ауылдағы байланыс, 5G NETWORK, AI INFRASTRUCTURE, Кеңсе. Алдымен әр миссияның тексерілетін көрінісі жобаланды (суретте қандай нысан қай жерде тұратыны), содан кейін миссия мәтіндерін Claude Code-тың алты көмекші агенті қатар жазды — әрқайсысы бір миссияны, CASPIAN FIBER үлгісімен және ортақ талаптар бойынша;
+- дайын суреттерге қарап, нысандардың орнын белгіледі және мәтінді суретке сәйкестендірді (мысалы, мінбардың қоршауы «жоқ» емес, «толық емес»; барабан сынаға емес, тұғырға қойылған).
+
+Көмекші агенттерге берілген ортақ талаптардан үзінді (ағылшын тілінде, өйткені агенттерге техникалық тапсырма солай берілді):
+
+```
+Language: every user-visible string in natural, correct Kazakh (Cyrillic). [...]
+Every choice has ≥ 3 options, exactly one unconditionally correct, plausible wrong options that a tired or hurried
+real worker would actually choose, and a rule that states the safety rule in one or two sentences. [...]
+Parameters must really change the mission: each of role, season, weather, time, team and level must matter somewhere.
+Do NOT cite specific document numbers, internal company instructions, addresses, real people. Do not invent precise
+legal figures; where a threshold depends on a document, say so. No timers. No gore.
+```
+
+---
+
 ## Келесі промпттар
 
 *(осы жерге қосылады)*

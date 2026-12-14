@@ -107,22 +107,22 @@ DATA.world.campaigns = [
   { id: 'caspian', title: 'CASPIAN FIBER', place: 'Ақтау', img: 'img/world/caspian.jpg', mission: 'caspian',
     text: 'Жағалаудағы инфрақұрылым, жел, бөлімшелердің үйлесімі, логистика.',
     level: 'Орташа деңгей', dur: '15–20 мин', topics: ['well', 'fiber', 'risk'] },
-  { id: 'dcv', title: 'DATA CENTER VALLEY', place: 'Екібастұз', img: 'img/world/dcv.jpg', mission: null,
+  { id: 'dcv', title: 'DATA CENTER VALLEY', place: 'Екібастұз', img: 'img/world/dcv.jpg', mission: 'dcv',
     text: 'Деректер орталығын салу және пайдалану: мердігерлер, техника қозғалысы, уақытша аймақтар, рұқсат.',
     level: 'Жоғары деңгей', dur: '15–20 мин', topics: ['docs', 'team', 'risk'] },
-  { id: 'ftth', title: 'FTTH KAZAKHSTAN', place: 'Қалалар', img: 'img/world/ftth.jpg', mission: null,
+  { id: 'ftth', title: 'FTTH KAZAKHSTAN', place: 'Қалалар', img: 'img/world/ftth.jpg', mission: 'ftth',
     text: 'Қалалық оптикалық желі, құдықтар, тұрғын аудандар, жаяу жүргіншілер, жұмыс аймақтары.',
     level: 'Бастапқы деңгей', dur: '10–15 мин', topics: ['well', 'fiber', 'ppe'] },
-  { id: 'auyl', title: 'АУЫЛДАҒЫ БАЙЛАНЫС', place: 'Ауылдық елді мекендер', img: 'img/world/auyl.jpg', mission: null,
+  { id: 'auyl', title: 'АУЫЛДАҒЫ БАЙЛАНЫС', place: 'Ауылдық елді мекендер', img: 'img/world/auyl.jpg', mission: 'auyl',
     text: 'Шалғай бағыттар, жер жұмыстары, жерасты коммуникациялары, бригадалар байланысы.',
     level: 'Орташа деңгей', dur: '15–20 мин', topics: ['risk', 'team', 'aid'] },
-  { id: 'g5', title: '5G NETWORK', place: 'Аймақтар', img: 'img/world/g5.jpg', mission: null,
+  { id: 'g5', title: '5G NETWORK', place: 'Аймақтар', img: 'img/world/g5.jpg', mission: 'g5',
     text: 'Базалық станциялар мен антенна діңгектері: биіктік, ауа райы, дайындық және қауіпсіз қызмет көрсету.',
     level: 'Жоғары деңгей', dur: '15–20 мин', topics: ['height', 'ppe', 'decide'] },
-  { id: 'ai', title: 'AI INFRASTRUCTURE', place: 'Деректер орталығы / АТС', img: 'img/world/ai.jpg', mission: null,
+  { id: 'ai', title: 'AI INFRASTRUCTURE', place: 'Деректер орталығы / АТС', img: 'img/world/ai.jpg', mission: 'ai',
     text: 'Серверлік бөлмелер, электр қауіпсіздігі, өрт қаупі, ауысымды тапсыру.',
     level: 'Орташа деңгей', dur: '10–15 мин', topics: ['electric', 'fire', 'docs'] },
-  { id: 'kense', title: 'КЕҢСЕ', place: 'Кез келген аймақ', img: 'img/world/kense.jpg', mission: null,
+  { id: 'kense', title: 'КЕҢСЕ', place: 'Кез келген аймақ', img: 'img/world/kense.jpg', mission: 'kense',
     text: 'Кеңсе мен байланыс орталығы: эвакуация жолдары, электр құралдары, жұмыс орны, алғашқы көмек.',
     level: 'Бастапқы деңгей', dur: '10 мин', topics: ['fire', 'aid', 'general'] }
 ];
@@ -139,16 +139,13 @@ DATA.world.missions.caspian = {
   roles: ['montaj', 'brigadir', 'jana'],
 
   /* Көрініс суреттері: бірінші сәйкес келген нұсқа алынады */
+  // variants — сол көріністің ЖИ жасаған нұсқалары: <ат>-night.jpg, -winter.jpg, -rain.jpg, -fog.jpg, -wind.jpg
   scenes: {
-    depot: [{ src: 'img/m/caspian/depot.jpg' }],
-    arrive: [{ src: 'img/m/caspian/arrive.jpg' }],
-    site: [
-      { when: { time: ['tun'] }, src: 'img/m/caspian/site-night.jpg' },
-      { when: { season: ['qys'] }, src: 'img/m/caspian/site-winter.jpg' },
-      { src: 'img/m/caspian/site.jpg' }
-    ],
-    work: [{ src: 'img/m/caspian/work.jpg' }],
-    home: [{ src: 'img/m/caspian/home.jpg' }]
+    depot: { src: 'img/m/caspian/depot.jpg', variants: ['night', 'winter', 'rain', 'fog', 'wind'] },
+    arrive: { src: 'img/m/caspian/arrive.jpg', variants: ['night', 'winter', 'rain', 'fog', 'wind'] },
+    site: { src: 'img/m/caspian/site.jpg', variants: ['night', 'winter', 'rain', 'fog', 'wind'] },
+    work: { src: 'img/m/caspian/work.jpg', variants: ['night', 'winter', 'rain', 'fog', 'wind'] },
+    home: { src: 'img/m/caspian/home.jpg', variants: ['winter', 'rain', 'fog'] }
   },
 
   steps: [
