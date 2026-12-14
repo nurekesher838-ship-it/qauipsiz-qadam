@@ -106,7 +106,7 @@
         var rec = ready ? App.state.missions[c.mission] : null;
         return '<button type="button" class="camp' + (c.id === cur.id ? ' on' : '') + '" data-camp="' + c.id + '" aria-pressed="' + (c.id === cur.id) + '">' +
           '<span class="camp-img">' + picture(c.img, '') + '<span class="camp-ph">' + icon('globe') + '</span></span>' +
-          '<span class="camp-body"><b>' + esc(c.title) + '</b><span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
+          '<span class="camp-body"><b>' + esc(c.title) + '</b>' + (c.brand ? '<span class="camp-brand">' + esc(c.brand) + '</span>' : '') + '<span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
           '<span class="camp-text">' + esc(c.text) + '</span>' +
           '<span class="row"><span class="tag">' + esc(c.level) + '</span>' +
           (ready ? (rec && rec.plays ? '<span class="tag ' + (rec.best >= 70 ? 'ok' : 'warn') + '">Үздік нәтиже: ' + rec.best + '</span>' : '<span class="tag ok">Миссия дайын</span>')
@@ -137,7 +137,7 @@
           '<p class="muted small" style="margin-top:10px">' + esc(W.levelHelp[st.params.level]) + ' ' + esc(W.modeHelp[st.params.mode]) + '</p>' +
           '<a class="btn primary block" href="#/mission/' + mission.id + '">' + icon('play') + ' Миссияны бастау</a>';
       } else {
-        side = '<h3>' + esc(cur.title) + '</h3><p class="muted small">' + icon('pin') + ' ' + esc(cur.place) + '</p><p>' + esc(cur.text) + '</p>' +
+        side = '<h3>' + esc(cur.title) + '</h3>' + (cur.brand ? '<div class="camp-brand">' + esc(cur.brand) + '</div>' : '') + '<p class="muted small">' + icon('pin') + ' ' + esc(cur.place) + '</p><p>' + esc(cur.text) + '</p>' +
           '<div class="side-l">Күтілетін құзыреттер</div><div class="chips-s">' + cur.topics.map(function (k) {
             return '<span class="tag">' + esc(App.skillName(k)) + '</span>';
           }).join('') + '</div>' +
@@ -635,16 +635,16 @@
         (isBest ? ' <span class="tag ok">' + icon('star') + ' жаңа үздік нәтиже</span>' : '') + (opts.demo ? ' <span class="tag">демо: сақталмайды</span>' : '') + '</p></div>' +
 
         '<h2 class="section-title">' + icon('target') + ' Құзыреттер бойынша</h2><div class="card">' + skillRows + '</div>' +
-        '<h2 class="section-title">' + icon('clipboard') + ' Анықталған қауіптер → CONTROL</h2><div class="card">' + risks + missedHtml + '</div>' +
+        '<h2 class="section-title">' + icon('clipboard') + ' Анықталған қауіптер → Бақылау</h2><div class="card">' + risks + missedHtml + '</div>' +
         '<h2 class="section-title">' + icon('list') + ' Шешімдер журналы</h2><div class="card"><ul class="mistakes">' + journal + '</ul></div>' +
-        '<h2 class="section-title">' + icon('academy') + ' Ұсыныстар → ACADEMY</h2><div class="card">' + recs + '</div>' +
+        '<h2 class="section-title">' + icon('academy') + ' Ұсыныстар → Академия</h2><div class="card">' + recs + '</div>' +
         '<p class="muted small center" style="margin-top:14px">Бұл — оқу нәтижесі. Ол нақты жұмысқа рұқсат бермейді және нұсқаманы алмастырмайды.</p>' +
         '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn primary" id="home" type="button">Ауысымды аяқтау ' + icon('arrow') + '</button></div></div>';
 
       Array.prototype.forEach.call(view.querySelectorAll('[data-card]'), function (b) {
         b.addEventListener('click', function () {
           var f = res.found[+b.getAttribute('data-card')];
-          App.ctx.card = { place: mission.place, what: f.card, effect: f.why, fix: f.fix, src: 'WORLD: ' + mission.title };
+          App.ctx.card = { place: mission.place, what: f.card, effect: f.why, fix: f.fix, src: 'Миссия: ' + mission.title };
           App.go('#/control/new');
         });
       });

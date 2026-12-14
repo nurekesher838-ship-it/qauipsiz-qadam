@@ -104,25 +104,25 @@ DATA.world.map = {
 
 /* ---------- Науқандар ---------- */
 DATA.world.campaigns = [
-  { id: 'caspian', title: 'CASPIAN FIBER', place: 'Ақтау', img: 'img/world/caspian.jpg', mission: 'caspian',
+  { id: 'caspian', title: 'Каспий оптикасы', brand: 'CASPIAN FIBER', place: 'Ақтау', img: 'img/world/caspian.jpg', mission: 'caspian',
     text: 'Жағалаудағы инфрақұрылым, жел, бөлімшелердің үйлесімі, логистика.',
     level: 'Орташа деңгей', dur: '15–20 мин', topics: ['well', 'fiber', 'risk'] },
-  { id: 'dcv', title: 'DATA CENTER VALLEY', place: 'Екібастұз', img: 'img/world/dcv.jpg', mission: 'dcv',
+  { id: 'dcv', title: 'Деректер орталығы алқабы', brand: 'DATA CENTER VALLEY', place: 'Екібастұз', img: 'img/world/dcv.jpg', mission: 'dcv',
     text: 'Деректер орталығын салу және пайдалану: мердігерлер, техника қозғалысы, уақытша аймақтар, рұқсат.',
     level: 'Жоғары деңгей', dur: '15–20 мин', topics: ['docs', 'team', 'risk'] },
-  { id: 'ftth', title: 'FTTH KAZAKHSTAN', place: 'Қалалар', img: 'img/world/ftth.jpg', mission: 'ftth',
+  { id: 'ftth', title: 'Үйге дейінгі оптика', brand: 'FTTH KAZAKHSTAN', place: 'Қалалар', img: 'img/world/ftth.jpg', mission: 'ftth',
     text: 'Қалалық оптикалық желі, құдықтар, тұрғын аудандар, жаяу жүргіншілер, жұмыс аймақтары.',
     level: 'Бастапқы деңгей', dur: '10–15 мин', topics: ['well', 'fiber', 'ppe'] },
-  { id: 'auyl', title: 'АУЫЛДАҒЫ БАЙЛАНЫС', place: 'Ауылдық елді мекендер', img: 'img/world/auyl.jpg', mission: 'auyl',
+  { id: 'auyl', title: 'Ауылдағы байланыс', place: 'Ауылдық елді мекендер', img: 'img/world/auyl.jpg', mission: 'auyl',
     text: 'Шалғай бағыттар, жер жұмыстары, жерасты коммуникациялары, бригадалар байланысы.',
     level: 'Орташа деңгей', dur: '15–20 мин', topics: ['risk', 'team', 'aid'] },
-  { id: 'g5', title: '5G NETWORK', place: 'Аймақтар', img: 'img/world/g5.jpg', mission: 'g5',
+  { id: 'g5', title: '5G желісі', brand: '5G NETWORK', place: 'Аймақтар', img: 'img/world/g5.jpg', mission: 'g5',
     text: 'Базалық станциялар мен антенна діңгектері: биіктік, ауа райы, дайындық және қауіпсіз қызмет көрсету.',
     level: 'Жоғары деңгей', dur: '15–20 мин', topics: ['height', 'ppe', 'decide'] },
-  { id: 'ai', title: 'AI INFRASTRUCTURE', place: 'Деректер орталығы / АТС', img: 'img/world/ai.jpg', mission: 'ai',
+  { id: 'ai', title: 'ЖИ инфрақұрылымы', brand: 'AI INFRASTRUCTURE', place: 'Деректер орталығы / АТС', img: 'img/world/ai.jpg', mission: 'ai',
     text: 'Серверлік бөлмелер, электр қауіпсіздігі, өрт қаупі, ауысымды тапсыру.',
     level: 'Орташа деңгей', dur: '10–15 мин', topics: ['electric', 'fire', 'docs'] },
-  { id: 'kense', title: 'КЕҢСЕ', place: 'Кез келген аймақ', img: 'img/world/kense.jpg', mission: 'kense',
+  { id: 'kense', title: 'Кеңсе', place: 'Кез келген аймақ', img: 'img/world/kense.jpg', mission: 'kense',
     text: 'Кеңсе мен байланыс орталығы: эвакуация жолдары, электр құралдары, жұмыс орны, алғашқы көмек.',
     level: 'Бастапқы деңгей', dur: '10 мин', topics: ['fire', 'aid', 'general'] }
 ];

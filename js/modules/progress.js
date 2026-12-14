@@ -14,8 +14,8 @@
   }
 
   var REC = {
-    risk: ['#/hazards/well', '«Қауіпті тап»'], ppe: ['#/ppe/well', '«ЖҚҚ таңда»'], decide: ['#/world', 'WORLD миссиясы'],
-    docs: ['#/world', 'WORLD миссиясы'], team: ['#/world', 'WORLD миссиясы'], general: ['#/quiz', 'Тест'],
+    risk: ['#/hazards/well', '«Қауіпті тап»'], ppe: ['#/ppe/well', '«ЖҚҚ таңда»'], decide: ['#/world', '«Әлем» миссиясы'],
+    docs: ['#/world', '«Әлем» миссиясы'], team: ['#/world', '«Әлем» миссиясы'], general: ['#/quiz', 'Тест'],
     height: ['#/scenario/height', 'Сценарий'], well: ['#/scenario/well', 'Сценарий'], electric: ['#/scenario/electric', 'Сценарий'],
     fiber: ['#/scenario/fiber', 'Сценарий'], fire: ['#/scenario/fire', 'Сценарий'], aid: ['#/scenario/aid', 'Сценарий']
   };
@@ -60,7 +60,7 @@
         return '<a href="' + REC[k.id][0] + '">' + esc(k.name) + '</a>';
       }).join(', ') + '.</p>';
     }
-    if (!recs) recs = '<p class="muted" style="margin:0">Барлық құзырет бойынша нәтиже 70%-дан жоғары. WORLD бөлімінде қиындықты арттырып көріңіз.</p>';
+    if (!recs) recs = '<p class="muted" style="margin:0">Барлық құзырет бойынша нәтиже 70%-дан жоғары. «Әлем» бөлімінде қиындықты арттырып көріңіз.</p>';
     if ((s.quizWrong || []).length) {
       recs += '<p style="margin:10px 0 0"><a class="btn sm" href="#/quiz/wrong">' + icon('refresh') + ' Тесттегі қателерді қайталау (' + s.quizWrong.length + ')</a></p>';
     }
@@ -108,7 +108,7 @@
 
       '<h2 class="section-title">' + icon('route') + ' Бөлімдер бойынша</h2>' +
       '<div class="card">' +
-      progRow('WORLD миссиялары', sumBest(missions, s.missions), missions.length * 100, ' ұпай') +
+      progRow('«Әлем» миссиялары', sumBest(missions, s.missions), missions.length * 100, ' ұпай') +
       progRow('Жағдаяттық тапсырмалар', sumBest(DATA.scenarios, s.scenarios), DATA.scenarios.length * 100, ' ұпай') +
       progRow('Қауіпті тап', sumBest(DATA.hazards, s.hazards), DATA.hazards.length * 100, ' ұпай') +
       progRow('ЖҚҚ таңда', sumBest(DATA.ppe.tasks, s.ppe), DATA.ppe.tasks.length * 100, ' ұпай') +

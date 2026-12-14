@@ -489,8 +489,8 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .sect:hover { transform: translateY(-2px); border-color: var(--primary); }
 .sect-ic { width: 46px; height: 46px; border-radius: 12px; background: var(--surface-2); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
 .sect-ic .ic { width: 26px; height: 26px; }
-.sect-name { font-weight: 800; font-size: .95rem; letter-spacing: .02em; color: var(--primary); }
-.sect-kk { font-weight: 650; font-size: .9rem; }
+.sect-name { font-weight: 700; font-size: .68rem; letter-spacing: .08em; color: var(--muted); margin-top: 1px; }
+.sect-kk { font-weight: 800; font-size: 1rem; color: var(--primary); }
 .sect p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); }
 .sect-go { position: absolute; right: 12px; top: 14px; color: var(--muted); }
 .demo-strip { display: flex; align-items: center; gap: 14px; margin-top: 18px; text-decoration: none; color: var(--text); background: var(--surface-2); border-color: transparent; flex-wrap: wrap; }
@@ -513,6 +513,7 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .camp-img.noimg .camp-ph { display: flex; }
 .camp-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; flex: 1; }
 .camp-body b { color: var(--primary); letter-spacing: .02em; }
+.camp-brand { font-size: .66rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-top: -2px; }
 .camp-place { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: var(--muted); }
 .camp-place .ic { width: 14px; height: 14px; }
 .camp-text { font-size: .86rem; color: var(--text); flex: 1; margin-bottom: 6px; }

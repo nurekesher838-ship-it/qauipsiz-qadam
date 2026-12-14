@@ -35,7 +35,7 @@
 
   function sect(href, ic, name, kk, text) {
     return '<a class="card sect" href="' + href + '"><div class="sect-ic">' + icon(ic) + '</div>' +
-      '<div><div class="sect-name">' + name + '</div><div class="sect-kk">' + kk + '</div><p>' + text + '</p></div>' +
+      '<div><div class="sect-kk">' + kk + '</div><div class="sect-name">' + name + '</div><p>' + text + '</p></div>' +
       '<span class="sect-go">' + icon('arrow') + '</span></a>';
   }
 
@@ -46,7 +46,7 @@
     var camps = DATA.world.campaigns.slice(0, 4).map(function (c) {
       return '<a class="camp" href="#/world/' + c.id + '">' +
         '<span class="camp-img"><img src="' + esc(c.img) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"><span class="camp-ph">' + icon('globe') + '</span></span>' +
-        '<span class="camp-body"><b>' + esc(c.title) + '</b><span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
+        '<span class="camp-body"><b>' + esc(c.title) + '</b>' + (c.brand ? '<span class="camp-brand">' + esc(c.brand) + '</span>' : '') + '<span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
         '<span class="camp-text">' + esc(c.text) + '</span></span></a>';
     }).join('');
 
@@ -76,7 +76,7 @@
       '<div class="camps camps-4">' + camps + '</div>' +
       '<p class="muted small" style="margin-top:8px">Науқандар мен суреттер — оқу концепті. Суреттер жасанды интеллектпен жасалған, нақты нысандарды бейнелемейді.</p>' +
 
-      '<a class="card demo-strip" href="#/demo">' + icon('play') + '<div><b>QADAM DEMO</b><span>Платформаның мүмкіндіктерімен екі минутта танысыңыз</span></div>' +
+      '<a class="card demo-strip" href="#/demo">' + icon('play') + '<div><b>Демо-шолу</b><span>Платформаның мүмкіндіктерімен екі минутта танысыңыз</span></div>' +
       '<span class="btn sm">Демо-турды бастау</span></a>' +
 
       '<h2 class="section-title">' + icon('bulb') + ' Күннің кеңесі</h2>' +
@@ -114,7 +114,7 @@
 
     view.innerHTML =
       '<div class="w-head"><div><div class="kicker">QADAM ACADEMY</div><h1>Қауіпсіздік академиясы</h1>' +
-      '<p>Оқу мен тексеру: сценарийлер, тест, көрнекі жаттығулар, сөздік және шағын ойын. Бөлім WORLD-тан тәуелсіз жұмыс істейді.</p></div></div>' +
+      '<p>Оқу мен тексеру: сценарийлер, тест, көрнекі жаттығулар, сөздік және шағын ойын. Бөлім «Әлем» бөлімінен тәуелсіз жұмыс істейді.</p></div></div>' +
 
       '<div class="grid">' +
         tile('#/scenarios', 'route', 'Жағдаяттық тапсырмалар', 'Алты жұмыс жағдайы: биіктік, құдық, электр, оптика, өрт, алғашқы көмек.',

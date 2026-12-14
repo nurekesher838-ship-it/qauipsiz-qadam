@@ -42,7 +42,7 @@
     });
 
     function head() {
-      return '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a><h1>Ойын: Қауіпсіз алаң</h1></div>';
+      return '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Академия</a><h1>Ойын: Қауіпсіз алаң</h1></div>';
     }
 
     /* ---------- Кіріспе ---------- */

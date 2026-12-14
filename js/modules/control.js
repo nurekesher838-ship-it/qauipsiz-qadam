@@ -36,7 +36,7 @@
         '<div class="row between"><span class="muted small">' + esc(c.date) + ' · ' + esc(c.src || 'Қолмен') + '</span>' +
         '<span class="row no-print"><a class="btn sm" href="#/control/edit/' + c.id + '">' + icon('edit') + ' Өңдеу</a>' +
         '<button class="btn sm danger" type="button" data-del="' + c.id + '">' + icon('trash') + ' Өшіру</button></span></div></article>';
-    }).join('') : '<div class="card"><p class="muted" style="margin:0">Журнал бос. Карточканы қолмен жасаңыз немесе WORLD миссиясының қорытындысында табылған қауіптен жасаңыз.</p></div>';
+    }).join('') : '<div class="card"><p class="muted" style="margin:0">Журнал бос. Карточканы қолмен жасаңыз немесе «Әлем» бөліміндегі миссияның қорытындысында табылған қауіптен жасаңыз.</p></div>';
 
     view.innerHTML = head('Білімді қолдану: қауіпті байқадыңыз ба — карточкаға жазып, шараны ұсыныңыз.') + tabs('cards') +
       '<div class="row no-print" style="margin-bottom:14px"><a class="btn primary" href="#/control/new">' + icon('plus') + ' Жаңа карточка</a>' +

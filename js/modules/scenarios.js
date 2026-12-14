@@ -25,7 +25,7 @@
     }).join('');
 
     view.innerHTML =
-      '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a><h1>Жағдаяттық тапсырмалар</h1>' +
+      '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Академия</a><h1>Жағдаяттық тапсырмалар</h1>' +
       '<p>Нақты жұмыс жағдайына түсіп, шешім қабылдаңыз. Әр таңдаудың салдары бар: қауіпсіздік деңгейін 70-тен төмен түсірмеңіз.</p></div>' +
       '<div class="grid">' + cards + '</div>';
   });

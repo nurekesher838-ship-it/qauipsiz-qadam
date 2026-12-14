@@ -83,7 +83,7 @@
 
     function draw() {
       view.innerHTML =
-        '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a><h1>Сөздік</h1><p>Еңбек қауіпсіздігінің ' + DATA.glossary.length + ' термині қазақ тілінде. Карточканы аударып, орысша баламасы мен түсіндірмесін көріңіз.</p></div>' +
+        '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Академия</a><h1>Сөздік</h1><p>Еңбек қауіпсіздігінің ' + DATA.glossary.length + ' термині қазақ тілінде. Карточканы аударып, орысша баламасы мен түсіндірмесін көріңіз.</p></div>' +
         '<div class="row between" style="margin-bottom:12px">' +
         '<div class="chips" role="group" aria-label="Көрініс">' +
         '<button type="button" class="chip' + (mode === 'cards' ? ' on' : '') + '" data-mode="cards">' + 'Карточкалар</button>' +

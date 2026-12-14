@@ -212,7 +212,7 @@
   App.BADGES = [
     { id: 'first', icon: 'route', name: 'Алғашқы қадам', desc: 'Бір сценарийді сәтті аяқтау',
       test: function () { return App.scenariosDone() >= 1; } },
-    { id: 'mission', icon: 'globe', name: 'Үйге аман оралу', desc: 'WORLD бөлімінде бір миссияны 70+ нәтижемен аяқтау',
+    { id: 'mission', icon: 'globe', name: 'Үйге аман оралу', desc: '«Әлем» бөлімінде бір миссияны 70+ нәтижемен аяқтау',
       test: function () { return App.missionsDone() >= 1; } },
     { id: 'perfect', icon: 'star', name: 'Мінсіз өту', desc: 'Кез келген сценарийден 100 ұпай алу',
       test: function (s) { return DATA.scenarios.some(function (x) { return best(s.scenarios, x.id) === 100; }); } },
@@ -224,7 +224,7 @@
       test: function (s) { return DATA.hazards.every(function (x) { return best(s.hazards, x.id) >= 80; }); } },
     { id: 'ppe', icon: 'p_helmet', name: 'ЖҚҚ білгірі', desc: 'ЖҚҚ тапсырмаларының бәрін қатесіз орындау',
       test: function (s) { return DATA.ppe.tasks.every(function (x) { return best(s.ppe, x.id) === 100; }); } },
-    { id: 'card', icon: 'clipboard', name: 'Немқұрайды емес', desc: 'CONTROL бөлімінде алғашқы оқу карточкасын сақтау',
+    { id: 'card', icon: 'clipboard', name: 'Немқұрайды емес', desc: '«Бақылау» бөлімінде алғашқы оқу карточкасын сақтау',
       test: function (s) { return s.cards.length >= 1; } },
     { id: 'quiz8', icon: 'bulb', name: 'Білімді маман', desc: 'Жедел тесттен 8+ дұрыс жауап',
       test: function (s) { return (s.quiz.best || 0) >= 8; } },
@@ -327,10 +327,10 @@
   /* ---------- Мәзір ---------- */
   var NAV = [
     { id: 'home', label: 'Басты', icon: 'home', match: ['home'] },
-    { id: 'world', label: 'World', icon: 'globe', match: ['world', 'mission'] },
-    { id: 'academy', label: 'Academy', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game'] },
-    { id: 'control', label: 'Control', icon: 'clipboard', match: ['control'] },
-    { id: 'profile', label: 'Profile', icon: 'user', match: ['profile', 'progress', 'certificate'] }
+    { id: 'world', label: 'Әлем', icon: 'globe', match: ['world', 'mission'] },
+    { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game'] },
+    { id: 'control', label: 'Бақылау', icon: 'clipboard', match: ['control'] },
+    { id: 'profile', label: 'Профиль', icon: 'user', match: ['profile', 'progress', 'certificate'] }
   ];
 
   App.renderChrome = function () {

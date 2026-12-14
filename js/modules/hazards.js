@@ -18,7 +18,7 @@
     var found, misses, left, timer, over;
 
     function head() {
-      return '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a>' +
+      return '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Академия</a>' +
         '<h1>Қауіпті тап: ' + esc(sc.title) + '</h1></div>';
     }
 

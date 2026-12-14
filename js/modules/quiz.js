@@ -27,7 +27,7 @@
     App.onLeave(stop);
 
     function head() {
-      return '<div class="pagehead"><a class="back" href="' + (cfg.rated ? '#/academy' : '#/quiz') + '">' + icon('back') + (cfg.rated ? ' Academy' : ' Тест') + '</a><h1>' + esc(cfg.title) + '</h1></div>';
+      return '<div class="pagehead"><a class="back" href="' + (cfg.rated ? '#/academy' : '#/quiz') + '">' + icon('back') + (cfg.rated ? ' Академия' : ' Тест') + '</a><h1>' + esc(cfg.title) + '</h1></div>';
     }
 
     function intro() {

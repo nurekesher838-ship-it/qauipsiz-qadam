@@ -19,7 +19,7 @@
     function draw() {
       var needCount = Object.keys(task.need).length;
       view.innerHTML =
-        '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Academy</a>' +
+        '<div class="pagehead"><a class="back" href="#/academy">' + icon('back') + ' Академия</a>' +
         '<h1>ЖҚҚ таңда: ' + esc(task.title) + '</h1><p>' + esc(task.sub) + '</p></div>' +
         '<div class="card">' +
         '<p class="situation" style="margin:0">Осы жұмысқа қажетті құралдардың бәрін белгілеңіз. Қажеттісі — <b>' + needCount + '</b> дана.</p>' +
