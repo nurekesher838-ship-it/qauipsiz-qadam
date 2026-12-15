@@ -4,8 +4,7 @@
   'use strict';
   var esc = App.esc, icon = App.icon;
   function head(sub) {
-    return '<div class="w-head"><div><div class="kicker">QADAM DEMO</div><h1>Платформамен танысу</h1><p>' + sub + '</p></div>' +
-      '<span class="stamp">Демо деректері бейінге жазылмайды</span></div>';
+    return '<div class="w-head"><div><div class="kicker">QADAM DEMO</div><h1>Платформамен танысу</h1><p>' + sub + '</p></div></div>';
   }
 
   /* ---------- Басты демо беті: бейне-шолу және интерактивті танысу ---------- */
@@ -15,7 +14,7 @@
         '<video controls preload="metadata" playsinline poster="video/demo-poster.jpg">' +
           '<source src="video/demo.mp4" type="video/mp4">Браузеріңіз бейнені ойната алмайды.</video>' +
         '<div class="demo-video-cap"><div><h2>Бейне-шолу: «Деректер орталығы алқабы» миссиясы</h2>' +
-        '<p class="muted small">Екібастұздағы құрылыс алаңындағы бір жұмыс күні: шарттарды таңдау, қауіпті табу, шешім қабылдау, ауысым қорытындысы, содан кейін Академия, Профиль және AMAN анықтамалығы. Дауыс пен субтитр қазақ тілінде; дауысты жасанды интеллект синтездеген.</p></div>' +
+        '<p class="muted small">Екібастұздағы құрылыс алаңындағы бір жұмыс күні: шарттарды таңдау, қауіпті табу, шешім қабылдау, ауысым қорытындысы, содан кейін Академия, «Менің бейінім» және AMAN анықтамалығы. Дауыс пен субтитр қазақ тілінде; дауысты жасанды интеллект синтездеген.</p></div>' +
         '<span class="tag">≈ 2 минут</span></div>' +
       '</div>' +
       '<div class="grid" style="margin-top:14px">' +

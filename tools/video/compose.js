@@ -22,9 +22,9 @@ const DIR = 'build/';
 // beat: shot — кадр аты; d — ұзақтығы (сек) немесе 'fill'; cam — [бастапқы, соңғы] фокус;
 // cur — курсор: { k: нысан, at: басу уақыты (beat ішінде), click }; hi — белгіленетін нысандар.
 const SCENES = [
-  { ch: 'AMAN QADAM', voice: 'N01', pre: 0.7, post: 0.5, beats: [
+  { ch: 'AMAN QADAM', voice: 'N01', pre: 0.45, post: 0.5, beats: [
     { shot: 'home', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [96, 40, 1728, 972] }], hi: [{ k: 'dirs', at: 6.2 }] }] },
-  { ch: 'Төрт бөлім', voice: 'N02', post: 0.4, beats: [
+  { ch: 'Төрт бөлім', voice: 'N02', post: 0.3, beats: [
     { shot: 'home', d: 'fill', cam: [{ r: [96, 40, 1728, 972] }, { k: 'sects', pad: 120, minW: 1920 }], hi: [{ k: 'sects', at: 1.6 }] }] },
   { ch: 'Әлем', voice: 'N03', post: 0.3, beats: [
     { shot: 'world', d: 2.6, cam: [{ r: 'full' }, { k: 'map', pad: 60 }], cur: { k: 'zone', at: 2.2, click: true } },
@@ -46,9 +46,11 @@ const SCENES = [
     { shot: 'insp_m', d: 1.7, cam: [{ r: 'full' }], hi: [{ k: 'mb', at: 0 }], cur: { k: 'mh', at: 1.4, click: true } },
     { shot: 'insp_q', d: 1.7, cam: [{ r: 'full' }], hi: [{ k: 'qq', at: 0 }], cur: { k: 'mh', at: 1.4, click: true } },
     { shot: 'insp_marked', d: 'fill', cam: [{ r: 'full' }, { k: 'objs', pad: 200 }], hi: [{ k: 'cnt', at: 0.2 }] }] },
+  { ch: 'Дауыс және диалог', voice: 'N06B', post: 0.2, beats: [
+    { shot: 'pressure', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 220 }], hi: [{ k: 'say', at: 0.5 }] }] },
   { ch: 'Шешім · QADAM EFFECT', voice: 'ASKHAT', pre: 0.2, post: 0.3, beats: [
     { shot: 'pressure', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 220 }], cur: { k: 'play', at: 0.55, click: true }, hi: [{ k: 'say', at: 0.7 }] }] },
-  { ch: 'Шешім · QADAM EFFECT', voice: 'N07', post: 0.4, beats: [
+  { ch: 'Шешім · QADAM EFFECT', voice: 'N07', post: 0.3, beats: [
     { shot: 'pressure', d: 1.5, cam: [{ k: 'say', pad: 220 }, { k: 'choices', pad: 160 }], cur: { k: 'ok', at: 1.25, click: true } },
     { shot: 'pressure_fb', d: 'fill', cam: [{ k: 'effect', pad: 120 }, { k: 'effect', pad: 70 }], hi: [{ k: 'effect', at: 0.4 }, { k: 'rule', at: 2.2 }] }] },
   { ch: 'Электр қауіпсіздігі', voice: 'N08', post: 0.3, beats: [
@@ -70,8 +72,8 @@ const SCENES = [
   { ch: 'AMAN анықтамалығы', voice: 'N12', post: 0.3, subLeft: true, beats: [
     { shot: 'aman_open', d: 1.5, cam: [{ r: 'full' }, { k: 'panel', pad: 60 }], cur: { k: 'input', at: 0.6, click: true }, type: { k: 'input', text: 'наряд-рұқсат', from: 0.7, to: 1.4 } },
     { shot: 'aman_ans', d: 'fill', cam: [{ k: 'panel', pad: 60 }], hi: [{ k: 'log', at: 0.3 }] }] },
-  { ch: 'Телефонда да', voice: 'N13', post: 0.4, beats: [{ phone: ['phone_home', 'phone_world'], d: 'fill' }] },
-  { ch: '', voice: 'N14', pre: 0.2, post: 1.4, beats: [{ outro: true, d: 'fill' }] },
+  { ch: 'Телефонда да', voice: 'N13', post: 0.3, beats: [{ phone: ['phone_home', 'phone_world'], d: 'fill' }] },
+  { ch: '', voice: 'N14', pre: 0.2, post: 1.1, beats: [{ outro: true, d: 'fill' }] },
 ];
 
 // ------------------------------------------------------------------ жүктеу

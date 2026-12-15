@@ -566,6 +566,7 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .map-zone .dot { fill: var(--primary); stroke: #fff; stroke-width: 2.5; }
 .map-zone .halo { fill: rgba(0, 91, 170, .16); transition: r .15s; }
 .map-zone text { font: 650 12.5px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; }
+.map-zone .map-sub { font-size: 10.5px; font-weight: 500; fill: var(--muted); }
 .map-zone:hover .halo, .map-zone:focus-visible .halo { fill: rgba(0, 158, 219, .4); }
 .map-zone.on .dot { fill: var(--accent); stroke: var(--primary); }
 .map-zone.on .halo { fill: rgba(255, 194, 26, .45); }

@@ -90,7 +90,8 @@
       if (z.lb === 't') { tx = x; ty = y - 14; anchor = 'middle'; }
       return '<g class="map-zone' + (on ? ' on' : '') + '" data-zone="' + z.id + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(z.name) + '">' +
         '<circle class="halo" cx="' + x + '" cy="' + y + '" r="15"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="6.5"/>' +
-        '<text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '">' + esc(z.name.split(' / ')[0]) + '</text></g>';
+        '<text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '">' + esc(z.map[0]) +
+        '<tspan class="map-sub" x="' + tx + '" dy="13">' + esc(z.map[1]) + '</tspan></text></g>';
     }).join('');
     return '<svg class="map" viewBox="0 0 ' + Wd + ' ' + Hd + '" role="group" aria-label="Қазақстанның шартты картасы">' +
       '<path class="map-sea" d="' + path(W.map.caspian) + '"/>' +
