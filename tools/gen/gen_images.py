@@ -23,7 +23,8 @@ SSH = r"C:\Windows\System32\OpenSSH\ssh.exe"
 SCP = r"C:\Windows\System32\OpenSSH\scp.exe"
 HOST = "alabala@10.0.0.7"
 COMFY = "alabala/ComfyUI/ComfyUI"
-M = "hse_reel/"   # модельдер Spark-та осы ішкі бумада тұр (бұрын жүктелген, жаңасы жүктелмейді)
+M = ""   # модельдер Spark-тағы models/claude/<түрі>/ бумасында; ComfyUI ~/claude/comfyui_paths.yaml файлымен іске қосылады
+PORT = 8191   # өз ComfyUI данамыз (8188 — пайдаланушының өзінікі, 8189 мен 8190 — басқа жұмыстар)
 
 STYLE = (" Photorealistic documentary photograph, natural light, sharp focus, realistic proportions, "
          "plain work uniforms without any logos or lettering, no text, no captions, no watermark, no logos.")
@@ -238,11 +239,67 @@ VARIANT_OVERRIDES = {
     "work-winter": "Change the season to winter: thin snow lies on the ground and on the manhole cover, overcast cold sky. "
                    "Keep the orange plastic mesh safety fence exactly as it is." + KEEP,
 }
+# Аймақтық көріністер (2026-12-16, команданың ұсынысы): «5G желісі» мен «Ауылдағы байланыс» миссиясы таңдалған
+# облысқа қарай басқа жерде өтеді. Жаңа көрініс негізгі суретті өзгерту арқылы жасалады: нысандардың орны
+# сақталады, сондықтан тексерілетін нүктелер барлық аймақта бірдей.
+KEEP_OBJ = (" Do not add, remove or move any vehicle, machine, equipment, tool, trench, soil heap, pole, wire, fence, barrier "
+            "or person; keep the camera angle and the composition exactly the same.")
+G5_CITY = ("Change only the far background into the outskirts of a modern Kazakhstan city: instead of the empty flat steppe "
+           "horizon, rows of tall modern residential apartment buildings of 9 to 16 storeys and a few young trees stand far "
+           "behind." + KEEP)
+G5_MOUNT = ("Change only the landscape into the foothills of the Altai mountains in East Kazakhstan: instead of the flat steppe "
+            "horizon, green hills with dark coniferous forest rise behind, and high rocky mountains with snow on their peaks "
+            "stand in the far background." + KEEP)
+G5_MOUNT_WORK = ("In the lower part of the background, far behind the tower, add distant green hills with dark coniferous forest "
+                 "and high rocky mountains with snowy peaks of the Altai in East Kazakhstan; the sky stays above them." + KEEP)
+AUYL_MOUNT = ("Change only the background into the Altai mountains of East Kazakhstan: behind the village houses rise green "
+              "slopes with dark coniferous forest and high rocky mountains with snow on their peaks." + KEEP)
+AUYL_SOUTH = ("Turn this into a village in the hot dry south of Kazakhstan: replace the wooden log houses with single-storey "
+              "houses of beige clay brick with flat roofs behind low clay walls, add tall thin poplar trees, make the grass "
+              "dry and yellow and the ground dusty, bright hot hazy summer light." + KEEP_OBJ)
+# Жалпы промпт нысандарды жоғалтқан көріністерге арналған нақты промпттар (бірінші нұсқада діңгек, экскаватор,
+# барабан және қоршаулар жоғалып кетті)
+G5_MOUNT_START = ("Change only the far background landscape into the foothills of the Altai mountains in East Kazakhstan: green "
+                  "hills with dark coniferous forest and high rocky mountains with snowy peaks far behind. The tall steel lattice "
+                  "telecom tower standing behind the van must stay exactly as it is, fully visible." + KEEP)
+SOUTH_HOUSES = ("Change only the village houses and fences in the background: they become single-storey houses of beige clay "
+                "brick with flat roofs behind low clay walls, with a few tall poplar trees; the grass along the street becomes "
+                "dry and yellow, bright hot summer light. ")
+AUYL_SOUTH_SITE = (SOUTH_HOUSES + "Keep the yellow mini excavator, the worker in the orange vest with the shovel, the wooden "
+                   "cable drum with orange cable, both soil heaps, the trench, the yellow marker post and the wooden utility pole "
+                   "with its wires exactly where they are, fully visible." + KEEP_OBJ)
+AUYL_SOUTH_WORK = (SOUTH_HOUSES + "Keep the worker, the orange fiber optic cable, the trench, the soil heap and the orange "
+                   "metal safety barriers along the trench exactly as they are, fully visible." + KEEP_OBJ)
+REGION_BASE = {
+    "g5-astana-start": ("g5-start", G5_CITY, 3101, "img/m/g5/astana/start.jpg"),
+    "g5-astana-site": ("g5-site", G5_CITY, 3102, "img/m/g5/astana/site.jpg"),
+    "g5-shygys-start": ("g5-start", G5_MOUNT_START, 3211, "img/m/g5/shygys/start.jpg"),
+    "g5-shygys-site": ("g5-site", G5_MOUNT, 3202, "img/m/g5/shygys/site.jpg"),
+    "g5-shygys-work": ("g5-work", G5_MOUNT_WORK, 3203, "img/m/g5/shygys/work.jpg"),
+    "auyl-shygys-start": ("auyl-start", AUYL_MOUNT, 3301, "img/m/auyl/shygys/start.jpg"),
+    "auyl-shygys-site": ("auyl-site", AUYL_MOUNT, 3302, "img/m/auyl/shygys/site.jpg"),
+    "auyl-shygys-work": ("auyl-work", AUYL_MOUNT, 3303, "img/m/auyl/shygys/work.jpg"),
+    "auyl-ontustik-start": ("auyl-start", AUYL_SOUTH, 3401, "img/m/auyl/ontustik/start.jpg"),
+    "auyl-ontustik-site": ("auyl-site", AUYL_SOUTH_SITE, 3412, "img/m/auyl/ontustik/site.jpg"),
+    "auyl-ontustik-work": ("auyl-work", AUYL_SOUTH_WORK, 3413, "img/m/auyl/ontustik/work.jpg"),
+}
+
 EDIT = {}
 for _base, _vars in SCENE_VARIANTS.items():
     for _v in _vars:
         _k = f"{_base}-{_v}"
         EDIT[_k] = (_base, VARIANT_OVERRIDES.get(_k, VARIANT_PROMPTS[_v]), 1400 + len(EDIT), T2I[_base][3].replace(".jpg", f"-{_v}.jpg"))
+# тұманда қоршаулар жоғалып кеткен нұсқаға арналған жеке промпт
+REGION_OVERRIDES = {
+    "auyl-ontustik-work-fog": ("Make it a foggy morning: light fog, the houses and trees in the background fade into pale haze, "
+                               "soft diffuse light. The orange metal safety barriers along the trench in the foreground stay "
+                               "clearly visible and bright orange." + KEEP),
+}
+EDIT.update(REGION_BASE)
+for _n, (_b, _p, _seed, _out) in REGION_BASE.items():
+    _kind = "-".join(_b.split("-")[:1] + _n.split("-")[2:])   # мысалы, g5-site: ауа райы промптының жеке нұсқасы
+    for _v in ALL5:
+        EDIT[f"{_n}-{_v}"] = (_n, REGION_OVERRIDES.get(f"{_n}-{_v}") or VARIANT_OVERRIDES.get(f"{_kind}-{_v}", VARIANT_PROMPTS[_v]), _seed + 10 + ALL5.index(_v), _out.replace(".jpg", f"-{_v}.jpg"))
 
 
 def wf_t2i(prompt, seed, size, prefix, hq=False):
@@ -297,7 +354,7 @@ import json, os, shutil, subprocess, sys, time, urllib.request
 jobs = json.loads(sys.stdin.read())
 comfy = os.path.expanduser("~/__COMFY__")
 def api(path, data=None):
-    req = urllib.request.Request("http://127.0.0.1:8188" + path, data=json.dumps(data).encode() if data is not None else None,
+    req = urllib.request.Request("http://127.0.0.1:__PORT__" + path, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Content-Type": "application/json"})
     raw = urllib.request.urlopen(req, timeout=60).read()
     return json.loads(raw) if raw.strip() else {}
@@ -306,7 +363,7 @@ def idle():
     # (оның өз ComfyUI-і бөлек процесте, 8189 портында). Екі процесс қатар жұмыс істей алады,
     # сондықтан тек бос жадты тексереміз: жад жеткіліксіз болса — күтеміз.
     avail = int([l for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0].split()[1]) // 1048576
-    if avail < 45:
+    if avail < 65:   # Spark ортақ: басқа жұмыстардың жадына қысым жасамаймыз
         return False
     q = api("/queue")
     return not q["queue_running"] and not q["queue_pending"]
@@ -340,7 +397,7 @@ for j in jobs:
     sys.stdout.flush()
 api("/free", {"unload_models": True, "free_memory": True})
 print("FINISHED")
-'''.replace("__COMFY__", COMFY)
+'''.replace("__COMFY__", COMFY).replace("__PORT__", str(PORT))
 
 
 def run_jobs(jobs):
@@ -400,6 +457,22 @@ def cmd_edit(names):
     run_jobs(jobs)
 
 
+def cmd_evar(args):
+    """Өзгертілген суреттің бірнеше нұсқасы: python gen_images.py evar 2 g5-astana-site ...
+    Ең дұрысы қолмен таңдалып, raw/<атау>.png болып сақталады."""
+    count, names = int(args[0]), args[1:]
+    jobs, sent = [], set()
+    subprocess.run([SSH, "-o", "BatchMode=yes", HOST, f"mkdir -p ~/{COMFY}/input/aman_qadam"], check=True, stdin=subprocess.DEVNULL, timeout=60)
+    for n in names:
+        base, prompt, seed, _ = EDIT[n]
+        if base not in sent:
+            sent.add(base)
+            subprocess.run([SCP, "-q", str(RAW / (base + ".png")), f"{HOST}:{COMFY}/input/aman_qadam/{base}.png"], check=True, stdin=subprocess.DEVNULL, timeout=180)
+        for k in range(1, count + 1):
+            jobs.append({"tag": f"{n}.v{k}", "workflow": wf_edit(f"aman_qadam/{base}.png", prompt, seed + 1000 * k, EDIT_SIZE, f"aman_qadam/{n}_v{k}")})
+    run_jobs(jobs)
+
+
 def cmd_pack(names):
     from PIL import Image
     table = {n: (v[3], v[4]) for n, v in T2I.items()}
@@ -422,4 +495,4 @@ def cmd_pack(names):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     rest = sys.argv[2:]
-    {"t2i": cmd_t2i, "var": cmd_var, "edit": cmd_edit, "fetch": cmd_fetch, "pack": cmd_pack}.get(mode, lambda _: print(__doc__))(rest)
+    {"t2i": cmd_t2i, "var": cmd_var, "edit": cmd_edit, "evar": cmd_evar, "fetch": cmd_fetch, "pack": cmd_pack}.get(mode, lambda _: print(__doc__))(rest)

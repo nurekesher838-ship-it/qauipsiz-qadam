@@ -14,11 +14,22 @@
     });
   }
 
+  /* Аймаққа тәуелді сөздер: мәтіндегі {кілт} миссия аймағының сөзімен ауыстырылады (ctx.words) */
+  function fill(t, ctx) {
+    var w = ctx && ctx.words;
+    return w ? t.replace(/\{(\w+)\}/g, function (m, k) { return w[k] != null ? w[k] : m; }) : t;
+  }
+
   function pickText(v, ctx) {
     if (v == null) return '';
-    if (typeof v === 'string') return v;
-    for (var i = 0; i < v.length; i++) if (match(v[i].when, ctx)) return v[i].t;
+    if (typeof v === 'string') return fill(v, ctx);
+    for (var i = 0; i < v.length; i++) if (match(v[i].when, ctx)) return fill(v[i].t, ctx);
     return '';
+  }
+
+  /* Миссияның аймақтық нұсқасы: таңдалған облыс үшін бөлек көрініс, орын атауы мен сөздер */
+  function regionOf(mission, id) {
+    return (mission && id && mission.regions && mission.regions[id]) || null;
   }
 
   /* Реплика дыбысы: step.audio немесе say нұсқасының audio өрісі */
@@ -68,7 +79,7 @@
     return [optName('season', p.season), optName('weather', p.weather), optName('time', p.time)].join(' · ');
   }
 
-  App.World = { match: match, text: pickText, optName: optName, condLine: condLine };
+  App.World = { match: match, text: pickText, optName: optName, condLine: condLine, region: regionOf };
 
   /* ---------- Сурет: жүктелмесе, орнына түсті фон қалады ---------- */
   function picture(src, alt, cls, eager) {
@@ -114,10 +125,11 @@
 
       var cards = list.map(function (c) {
         var ready = !!(c.mission && W.missions[c.mission]);
+        var reg = zone && ready ? regionOf(W.missions[c.mission], zone.id) : null;
         var rec = ready ? App.state.missions[c.mission] : null;
         return '<button type="button" class="camp' + (c.id === cur.id ? ' on' : '') + '" data-camp="' + c.id + '" aria-pressed="' + (c.id === cur.id) + '">' +
-          '<span class="camp-img">' + picture(c.img, '') + '<span class="camp-ph">' + icon('globe') + '</span></span>' +
-          '<span class="camp-body"><b>' + esc(c.title) + '</b>' + (c.brand ? '<span class="camp-brand">' + esc(c.brand) + '</span>' : '') + '<span class="camp-place">' + icon('pin') + esc(c.place) + '</span>' +
+          '<span class="camp-img">' + picture(reg && reg.card || c.img, '') + '<span class="camp-ph">' + icon('globe') + '</span></span>' +
+          '<span class="camp-body"><b>' + esc(c.title) + '</b>' + (c.brand ? '<span class="camp-brand">' + esc(c.brand) + '</span>' : '') + '<span class="camp-place">' + icon('pin') + esc(reg ? reg.name : c.place) + '</span>' +
           '<span class="camp-text">' + esc(c.text) + '</span>' +
           '<span class="row"><span class="tag">' + esc(c.level) + '</span>' +
           (ready ? (rec && rec.plays ? '<span class="tag ' + (rec.best >= 70 ? 'ok' : 'warn') + '">Үздік нәтиже: ' + rec.best + '</span>' : '<span class="tag ok">Миссия дайын</span>')
@@ -147,11 +159,12 @@
         '</div></details>';
 
       var side;
+      var curReg = zone ? regionOf(mission, zone.id) : null;
       if (mission) {
         side = '<h3>' + esc(mission.title) + '</h3>' +
-          '<p class="muted small">' + icon('pin') + ' ' + esc(mission.place) + ' · ' + esc(cur.dur) + '</p>' +
+          '<p class="muted small">' + icon('pin') + ' ' + esc(curReg ? curReg.place : mission.place) + ' · ' + esc(cur.dur) + '</p>' +
           '<p>' + esc(mission.goal) + '</p>' +
-          '<div class="side-l">Шарттар</div><p class="small">' + esc(optName('role', st.params.role)) + ' · ' + esc(condLine(st.params)) + ' · ' + esc(optName('team', st.params.team)) + '</p>' +
+          '<div class="side-l">Шарттар</div><p class="small">' + (curReg ? esc(curReg.name) + ' · ' : '') + esc(optName('role', st.params.role)) + ' · ' + esc(condLine(st.params)) + ' · ' + esc(optName('team', st.params.team)) + '</p>' +
           '<div class="side-l">Күтілетін құзыреттер</div><div class="chips-s">' + mission.skills.map(function (k) {
             return '<span class="tag">' + esc(App.skillName(k)) + '</span>';
           }).join('') + '</div>' +
@@ -252,6 +265,11 @@
     opts = opts || {};
     var ctx = {};
     Object.keys(params).forEach(function (k) { ctx[k] = params[k]; });
+    var R = regionOf(mission, ctx.region);
+    if (!R) delete ctx.region;
+    ctx.words = {};
+    [mission.words, R && R.words].forEach(function (w) { if (w) Object.keys(w).forEach(function (k) { ctx.words[k] = w[k]; }); });
+    var place = R ? R.place : mission.place;
     var learn = ctx.mode !== 'emtihan';
     var steps = mission.steps.filter(function (s) { return !opts.only || opts.only.indexOf(s.id) !== -1; });
     var idx = -1;
@@ -264,7 +282,7 @@
     /* Көрініс суреті шартқа қарай таңдалады: түн → ауа райы → қыс → негізгі сурет.
        Нұсқа файлының аты: <негізгі ат>-<нұсқа>.jpg (мысалы, site-rain.jpg). */
     function sceneSrc(name) {
-      var sc = mission.scenes[name];
+      var sc = (R && R.scenes && R.scenes[name]) || mission.scenes[name];
       if (!sc) return null;
       var want = [];
       if (ctx.time === 'tun') want.push('night');
@@ -290,10 +308,10 @@
       var dim = sc && ctx.time === 'tun' && sc.variant !== 'night' && !sc.indoor;
       return '<div class="m-scene ' + (extraCls || '') + '"><div class="m-scene-in" id="sceneIn">' +
         (sc ? picture(sc.src, '', '', true) : '') +
-        '<div class="m-scene-ph">' + icon('globe') + '<span>' + esc(mission.place) + '</span></div>' +
+        '<div class="m-scene-ph">' + icon('globe') + '<span>' + esc(place) + '</span></div>' +
         (dim ? '<div class="fx fx-night"></div>' : '') +
         (inner || '') + '</div>' +
-        '<div class="m-cond">' + icon('pin') + '<span>' + esc(condLine(ctx)) + '</span></div></div>';
+        '<div class="m-cond">' + icon('pin') + '<span>' + esc((R ? R.name + ' · ' : '') + condLine(ctx)) + '</span></div></div>';
     }
 
     function head(stage) {
@@ -692,7 +710,7 @@
       Array.prototype.forEach.call(view.querySelectorAll('[data-card]'), function (b) {
         b.addEventListener('click', function () {
           var f = res.found[+b.getAttribute('data-card')];
-          App.ctx.card = { place: mission.place, what: f.card, effect: f.why, fix: f.fix, src: 'Миссия: ' + mission.title };
+          App.ctx.card = { place: place, what: f.card, effect: f.why, fix: f.fix, src: 'Миссия: ' + mission.title };
           App.go('#/control/new');
         });
       });
@@ -724,6 +742,8 @@
     var c = W.campaigns.filter(function (x) { return x.mission === mission.id; })[0];
     if (c) st.camp = c.id;
     fixParams(st.params, mission);
-    App.runMission(view, mission, JSON.parse(JSON.stringify(st.params)));
+    var params = JSON.parse(JSON.stringify(st.params));
+    if (regionOf(mission, st.zone)) params.region = st.zone;   // картадан таңдалған облыс
+    App.runMission(view, mission, params);
   });
 })();

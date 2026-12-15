@@ -107,7 +107,7 @@
           '<p class="hero2-text">Сенімді байланыс қауіпсіз еңбектен басталады.</p>' +
           '<div class="row"><a class="btn primary" href="#/world">' + icon('play') + ' Миссияны бастау</a>' +
           '<a class="btn glass" href="#/demo">' + icon('eye') + ' Платформаны көру</a></div>' +
-          '<div class="hero2-facts"><span><b>7</b> науқан</span><span><b>82</b> шешім</span><span><b>50</b> тексеретін нысан</span><span><b>5670</b> жағдай нұсқасы</span></div>' +
+          '<div class="hero2-facts"><span><b>7</b> науқан</span><span><b>87</b> шешім</span><span><b>50</b> тексеретін нысан</span><span><b>9720</b> жағдай нұсқасы</span></div>' +
         '</div>' +
         dirsHtml() +
       '</section>' +

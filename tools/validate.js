@@ -138,7 +138,12 @@ let combosChecked = 0;
   const W = DATA.world;
   const match = (when, c) => !when || Object.keys(when).every((k) => (Array.isArray(when[k]) ? when[k].includes(c[k]) : c[k] === when[k]));
   const isTrue = (v, c) => (v === true || v === false || v == null ? !!v : (Array.isArray(v) ? v.some((w) => match(w, c)) : match(v, c)));
-  const text = (v, c) => (typeof v === 'string' ? v : (v || []).filter((x) => match(x.when, c)).map((x) => x.t)[0] || '');
+  // {кілт} — аймаққа тәуелді сөз (миссияның words өрісі); ауыстырылмай қалса, мәтін бос деп есептеледі
+  const fill = (t, c) => (c && c.words ? t.replace(/\{(\w+)\}/g, (m0, k) => (c.words[k] != null ? c.words[k] : m0)) : t);
+  const text = (v, c) => {
+    const t = fill(typeof v === 'string' ? v : (v || []).filter((x) => match(x.when, c)).map((x) => x.t)[0] || '', c);
+    return /\{\w+\}/.test(t) ? '' : t;
+  };
   const opts = (id) => W.params.find((p) => p.id === id).opts.map((o) => o.id);
   const fileOk = (f) => fs.existsSync(path.join(root, f));
 
@@ -174,6 +179,25 @@ let combosChecked = 0;
       });
     });
     if (!m.scenes.home) err(`world.missions.${mid}: «home» көрінісі жоқ`);
+    // Аймақтық нұсқалар: облыс картада бар және осы миссияның науқанын көрсетеді, суреттері орнында
+    Object.keys(m.regions || {}).forEach((rid) => {
+      const R = m.regions[rid];
+      const z = W.map.zones.find((x) => x.id === rid);
+      const camp = W.campaigns.find((x) => x.mission === mid);
+      if (!z) err(`world.missions.${mid}.regions.${rid}: картада мұндай облыс жоқ`);
+      else if (!camp || !z.camps.includes(camp.id)) err(`world.missions.${mid}.regions.${rid}: облыста бұл науқан жоқ`);
+      if (!R.name || !R.place) err(`world.missions.${mid}.regions.${rid}: атауы немесе орны жоқ`);
+      if (R.card && !fileOk(R.card)) err(`world.missions.${mid}.regions.${rid}: карточка суреті жоқ (${R.card})`);
+      Object.keys(R.scenes || {}).forEach((sc) => {
+        const v = R.scenes[sc];
+        if (!m.scenes[sc]) err(`world.missions.${mid}.regions.${rid}.scenes.${sc}: миссияда мұндай көрініс жоқ`);
+        if (!fileOk(v.src)) err(`world.missions.${mid}.regions.${rid}.scenes.${sc}: сурет жоқ (${v.src})`);
+        (v.variants || []).forEach((k) => {
+          const f = v.src.replace(/\.jpg$/, '-' + k + '.jpg');
+          if (!fileOk(f)) err(`world.missions.${mid}.regions.${rid}.scenes.${sc}: сурет жоқ (${f})`);
+        });
+      });
+    });
     ['inspect', 'pressure'].forEach((k) => { if (!m.steps.some((x) => x.id === k)) err(`world.missions.${mid}: «${k}» қадамы жоқ (демо-бағытқа қажет)`); });
 
     let prev = 0;
@@ -231,10 +255,13 @@ let combosChecked = 0;
     });
 
     /* Параметрлердің барлық рұқсат етілген тіркесі: әр кезеңде қадам бар ма, мәтіндер бос емес пе */
-    m.roles.forEach((role) => opts('season').forEach((season) => W.weatherBySeason[season].forEach((weather) =>
+    const regions = [''].concat(Object.keys(m.regions || {}));
+    regions.forEach((region) => m.roles.forEach((role) => opts('season').forEach((season) => W.weatherBySeason[season].forEach((weather) =>
       opts('time').forEach((time) => opts('team').forEach((team) => opts('level').forEach((level) => {
-        const c = { role, season, weather, time, team, level, mode: 'oqu' };
-        const tag = `world.missions.${mid} [${role}/${season}/${weather}/${time}/${team}/${level}]`;
+        const R = region ? m.regions[region] : null;
+        const c = { role, season, weather, time, team, level, mode: 'oqu', region: region || undefined,
+          words: Object.assign({}, m.words || {}, (R && R.words) || {}) };
+        const tag = `world.missions.${mid} [${region ? region + '/' : ''}${role}/${season}/${weather}/${time}/${team}/${level}]`;
         combosChecked += 1;
         const steps = m.steps.filter((s) => match(s.when, c));
         for (let st = 1; st <= 6; st++) if (!steps.some((s) => s.stage === st)) err(`${tag}: ${st}-кезеңде қадам жоқ`);
@@ -259,7 +286,7 @@ let combosChecked = 0;
             vis.forEach((p) => { if (!text(p.look, c) || !text(p.why, c)) err(`${tag}.${s.id}.${p.id}: мәтін бос`); });
           }
         });
-      }))))));
+      })))))));
   });
 
   /* CONTROL */
