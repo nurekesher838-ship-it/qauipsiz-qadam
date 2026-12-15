@@ -64,7 +64,7 @@ const SCENES = [
     { shot: 'quiz_fb', d: 1.8, cam: [{ k: 'fb', pad: 200 }], hi: [{ k: 'fb', at: 0.2 }] },
     { shot: 'glossary', d: 0.9, cam: [{ r: 'full' }], cur: { k: 'card', at: 0.7, click: true } },
     { shot: 'glossary_flip', d: 'fill', cam: [{ r: 'full' }] }] },
-  { ch: 'Менің профилім', voice: 'N11', post: 0.3, beats: [
+  { ch: 'Менің бейінім', voice: 'N11', post: 0.3, beats: [
     { shot: 'profile', d: 3.4, cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 900, 1920, 1080] }] },
     { shot: 'certificate', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 420, 1920, 1080] }] }] },
   { ch: 'AMAN анықтамалығы', voice: 'N12', post: 0.3, subLeft: true, beats: [
@@ -314,29 +314,25 @@ function wrap(text, maxW) {
   return lines;
 }
 
+// Субтитр: команданың талабы бойынша фонсыз және бөлім атауынсыз, тек мәтін.
+// Ақ әріп қара жиекпен және көлеңкемен — ашық та, күңгірт те экранда оқылады.
 function drawLower(sc, t) {
   const text = subAt(sc, t);
-  const ch = sc.ch;
-  if (!text && !ch) return;
+  if (!text) return;
   ctx.save();
-  ctx.font = `600 38px ${FONT}`;
-  const lines = text ? wrap(text, 1480) : [];
-  const lh = 50, padX = 40, padY = 22;
-  const wText = Math.max(...lines.map(l => ctx.measureText(l).width), 0);
-  ctx.font = `800 22px ${FONT}`;
-  const wCh = ch ? ctx.measureText(ch.toUpperCase()).width + 30 : 0;
-  const bw = Math.max(wText, wCh) + padX * 2;
-  const bh = padY * 2 + lines.length * lh + (ch ? 40 : 0);
-  const x = sc.subLeft ? 60 : (W - bw) / 2, y = H - 48 - bh;
-  ctx.fillStyle = 'rgba(10, 24, 46, .92)'; rr(x, y, bw, bh, 22); ctx.fill();
-  ctx.fillStyle = BRAND; rr(x, y, 10, bh, 5); ctx.fill();
-  let yy = y + padY;
-  if (ch) {
-    ctx.fillStyle = '#7fd4ff'; ctx.font = `800 22px ${FONT}`; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-    ctx.fillText(ch.toUpperCase(), x + padX, yy + 2); yy += 40;
-  }
-  ctx.fillStyle = '#fff'; ctx.font = `600 38px ${FONT}`; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-  lines.forEach((l, i) => ctx.fillText(l, x + padX, yy + i * lh));
+  ctx.font = `600 40px ${FONT}`;
+  const lines = wrap(text, 1500);
+  const lh = 54;
+  const left = sc.subLeft;
+  const x = left ? 80 : W / 2, y0 = H - 56 - lines.length * lh;
+  ctx.textBaseline = 'top'; ctx.textAlign = left ? 'left' : 'center'; ctx.lineJoin = 'round';
+  lines.forEach((l, i) => {
+    const y = y0 + i * lh;
+    ctx.shadowColor = 'rgba(0, 0, 0, .55)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 2;
+    ctx.strokeStyle = 'rgba(8, 18, 34, .95)'; ctx.lineWidth = 8; ctx.strokeText(l, x, y);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#fff'; ctx.fillText(l, x, y);
+  });
   ctx.restore();
 }
 

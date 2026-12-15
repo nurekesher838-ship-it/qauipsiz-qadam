@@ -82,7 +82,7 @@
         '<a class="btn" href="' + (scDone === DATA.scenarios.length ? '#/quiz' : '#/scenarios') + '">Жалғастыру ' + icon('arrow') + '</a></div></div>';
 
     view.innerHTML =
-      '<div class="w-head"><div><div class="kicker">QADAM PROFILE</div><h1>Менің профилім</h1>' +
+      '<div class="w-head"><div><div class="kicker">QADAM PROFILE</div><h1>Менің бейінім</h1>' +
       '<p>Оқу нәтижелері осы құрылғының жадында сақталады. Бұл — жұмысқа жарамдылық бағасы емес.</p></div></div>' +
 
       '<div class="kpis">' +
@@ -200,7 +200,7 @@
     function draw() {
       var name = s.name || '';
       view.innerHTML =
-        '<div class="pagehead no-print"><a class="back" href="#/profile">' + icon('back') + ' Менің профилім</a><h1>Оқу сертификаты</h1></div>' +
+        '<div class="pagehead no-print"><a class="back" href="#/profile">' + icon('back') + ' Менің бейінім</a><h1>Оқу сертификаты</h1></div>' +
         '<div class="card no-print" style="margin-bottom:16px"><label class="label" for="nm">Сертификатқа жазылатын аты-жөніңіз</label>' +
         '<div class="row"><input class="input" id="nm" maxlength="40" value="' + esc(name) + '" placeholder="Аты-жөніңіз" style="flex:1;min-width:200px">' +
         '<button class="btn" id="apply" type="button">Қолдану</button>' +

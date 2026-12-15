@@ -330,7 +330,7 @@
     { id: 'world', label: 'Әлем', icon: 'globe', match: ['world', 'mission'] },
     { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game'] },
     { id: 'control', label: 'Бақылау', icon: 'clipboard', match: ['control'] },
-    { id: 'profile', label: 'Менің профилім', short: 'Профилім', icon: 'user', match: ['profile', 'progress', 'certificate'] }
+    { id: 'profile', label: 'Менің бейінім', short: 'Бейінім', icon: 'user', match: ['profile', 'progress', 'certificate'] }
   ];
 
   App.renderChrome = function () {

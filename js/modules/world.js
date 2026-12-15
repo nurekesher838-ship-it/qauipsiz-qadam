@@ -170,7 +170,7 @@
         var r = App.state.missions[m.id];
         return '<div class="prog-row"><span>' + esc(m.title) + '</span><span class="muted small">' + r.best + ' / 100 · ' + r.plays + ' талпыныс</span>' +
           '<div class="bar"><div class="bar-fill' + (r.best >= 70 ? ' ok' : ' warn') + '" style="width:' + r.best + '%"></div></div></div>';
-      }).join('') : '<p class="muted" style="margin:0">Әзірге нәтиже жоқ. Бірінші миссияны өтіңіз — нәтижеңіз осы жерде және профильде сақталады.</p>';
+      }).join('') : '<p class="muted" style="margin:0">Әзірге нәтиже жоқ. Бірінші миссияны өтіңіз — нәтижеңіз осы жерде және бейініңізде сақталады.</p>';
 
       view.innerHTML =
         '<div class="w-head"><div><div class="kicker">QADAM WORLD</div><h1>Қауіпсіздік әлемі</h1>' +
@@ -246,7 +246,7 @@
   });
 
   /* ---------- Миссия қозғалтқышы ---------- */
-  /* opts: { demo: true — нәтиже профильге жазылмайды; only: [қадам id] — тек осы қадамдар; onFinish(result) } */
+  /* opts: { demo: true — нәтиже бейінге жазылмайды; only: [қадам id] — тек осы қадамдар; onFinish(result) } */
   App.runMission = function (view, mission, params, opts) {
     opts = opts || {};
     var ctx = {};
@@ -706,7 +706,7 @@
         '<p class="situation">' + esc(mission.endings[res.outcome]) + '</p>' +
         '<div class="rule"><b>Бір қадам. Бір шешім. Бір өмір.</b>Сенімді байланыс қауіпсіз еңбектен басталады.</div>' +
         '<div class="stack" style="margin-top:14px">' +
-        '<a class="btn primary block" href="#/profile">' + icon('user') + ' Менің профилім</a>' +
+        '<a class="btn primary block" href="#/profile">' + icon('user') + ' Менің бейінім</a>' +
         '<button class="btn block" id="again" type="button">' + icon('refresh') + ' Миссияны қайта өту</button>' +
         '<a class="btn block" href="#/world">' + icon('globe') + ' Басқа шарттарды таңдау</a></div></div></div>';
       view.querySelector('#again').addEventListener('click', function () { App.runMission(view, mission, params, opts); });

@@ -1,11 +1,11 @@
 /* AMAN QADAM — QADAM DEMO: екі минуттық бейне-шолу және интерактивті танысу.
-   Демо деректері жадта ғана тұрады және оқу профиліне жазылмайды. */
+   Демо деректері жадта ғана тұрады және оқу бейініне жазылмайды. */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
   function head(sub) {
     return '<div class="w-head"><div><div class="kicker">QADAM DEMO</div><h1>Платформамен танысу</h1><p>' + sub + '</p></div>' +
-      '<span class="stamp">Демо деректері профильге жазылмайды</span></div>';
+      '<span class="stamp">Демо деректері бейінге жазылмайды</span></div>';
   }
 
   /* ---------- Басты демо беті: бейне-шолу және интерактивті танысу ---------- */
@@ -29,8 +29,8 @@
   function live(view) {
     var W = DATA.world;
     var mission = W.missions.caspian;
-    var demo = { res: null, card: null, quiz: null };   // демо-профиль: тек жадта
-    var STEPS = ['Әлем', 'Миссия', 'Бақылау', 'Академия', 'Менің профилім'];
+    var demo = { res: null, card: null, quiz: null };   // демо-бейін: тек жадта
+    var STEPS = ['Әлем', 'Миссия', 'Бақылау', 'Академия', 'Менің бейінім'];
 
     function bar(k) {
       return '<ol class="demo-steps">' + STEPS.map(function (x, n) {
@@ -106,9 +106,9 @@
         '<div class="card kpi"><b>' + (dec && dec.ok ? 'Қауіпсіз' : 'Қауіпті') + '</b><span>қабылданған шешім</span></div>' +
         '<div class="card kpi"><b>' + (demo.card ? '1' : '0') + '</b><span>карточка сақталды</span></div>' +
         '<div class="card kpi"><b>' + (demo.quiz ? '1 / 1' : '0 / 1') + '</b><span>тест сұрағы</span></div></div>' +
-        '<div class="card tip" style="margin-top:14px">' + icon('info') + '<p>Бұл сандар осы демодағы әрекеттеріңізден есептелді және <b>оқу профиліңізге жазылған жоқ</b>. Нағыз миссияда нәтиже құзыреттер бойынша сақталып, ұсыныстар беріледі.</p></div>' +
+        '<div class="card tip" style="margin-top:14px">' + icon('info') + '<p>Бұл сандар осы демодағы әрекеттеріңізден есептелді және <b>оқу бейініңізге жазылған жоқ</b>. Нағыз миссияда нәтиже құзыреттер бойынша сақталып, ұсыныстар беріледі.</p></div>' +
         '<div class="row" style="margin-top:14px"><a class="btn primary" href="#/world">' + icon('play') + ' Нағыз миссияны бастау</a>' +
-        '<a class="btn" href="#/profile">' + icon('user') + ' Менің профилім</a></div>' + foot();
+        '<a class="btn" href="#/profile">' + icon('user') + ' Менің бейінім</a></div>' + foot();
       bindFoot();
     }
 

@@ -341,7 +341,7 @@
         '</div>' +
         '<div class="row" style="justify-content:center;margin-top:16px">' +
         '<button class="btn primary" id="again" type="button">' + icon('refresh') + ' Қайта ойнау</button>' +
-        '<a class="btn" href="#/profile">Менің профилім ' + icon('arrow') + '</a></div>' +
+        '<a class="btn" href="#/profile">Менің бейінім ' + icon('arrow') + '</a></div>' +
         '</div>' +
         '<h2 class="section-title">Қайталау қажет ережелер</h2><div class="card">' + review + '</div>' +
         '</div>';
