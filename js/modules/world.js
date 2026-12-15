@@ -21,6 +21,15 @@
     return '';
   }
 
+  /* Реплика дыбысы: step.audio немесе say нұсқасының audio өрісі */
+  function pickAudio(step, ctx) {
+    if (step.audio) return step.audio;
+    var v = step.say;
+    if (!Array.isArray(v)) return '';
+    for (var i = 0; i < v.length; i++) if (match(v[i].when, ctx)) return v[i].audio || '';
+    return '';
+  }
+
   function isTrue(v, ctx) {
     if (v === true || v === false || v == null) return !!v;
     if (Array.isArray(v)) return v.some(function (w) { return match(w, ctx); });
@@ -43,7 +52,7 @@
   /* Таңдалған күй бет ауысқанда сақталады (бірақ құрылғы жадына жазылмайды) */
   function sel() {
     if (!App.ctx.world) {
-      App.ctx.world = { camp: 'caspian', zone: '', params: JSON.parse(JSON.stringify(W.defaults)) };
+      App.ctx.world = { camp: 'caspian', zone: '', preset: 'jaz_kun', moreOpen: false, params: JSON.parse(JSON.stringify(W.defaults)) };
     }
     return App.ctx.world;
   }
@@ -94,6 +103,7 @@
     if (args[0] && camp(args[0])) st.camp = args[0];
 
     function draw() {
+      if (!st.preset) st.preset = 'custom';
       var cur = camp(st.camp) || W.campaigns[0];
       var mission = cur.mission ? W.missions[cur.mission] : null;
       fixParams(st.params, mission);
@@ -113,17 +123,27 @@
             : '<span class="tag">Дайындалуда</span>') + '</span></span></button>';
       }).join('');
 
-      var params = W.params.map(function (p) {
+      function paramHtml(p) {
         var opts = p.opts.filter(function (o) {
           if (p.id === 'weather') return (W.weatherBySeason[st.params.season] || []).indexOf(o.id) !== -1;
           if (p.id === 'role' && mission) return mission.roles.indexOf(o.id) !== -1;
           return true;
         });
         return '<label class="param"><span class="param-l">' + icon(p.icon) + esc(p.label) + '</span>' +
-          '<select class="input" data-param="' + p.id + '"' + (mission ? '' : ' disabled') + '>' + opts.map(function (o) {
+          '<select class="input" data-param="' + p.id + '"' + dis + '>' + opts.map(function (o) {
             return '<option value="' + o.id + '"' + (st.params[p.id] === o.id ? ' selected' : '') + '>' + esc(o.t) + '</option>';
           }).join('') + '</select></label>';
-      }).join('');
+      }
+      var byId = {}; W.params.forEach(function (p) { byId[p.id] = p; });
+      var dis = mission ? '' : ' disabled';
+      var presetHtml = '<label class="param"><span class="param-l">' + icon('weather') + 'Жағдай</span>' +
+        '<select class="input" id="preset"' + dis + '>' + W.presets.map(function (o) {
+          return '<option value="' + o.id + '"' + (st.preset === o.id ? ' selected' : '') + '>' + esc(o.t) + '</option>';
+        }).join('') + '</select></label>';
+      var params = paramHtml(byId.role) + presetHtml + paramHtml(byId.level) +
+        '<details class="param-more"' + (st.moreOpen ? ' open' : '') + '><summary>Қосымша баптаулар</summary><div class="param-more-in">' +
+        ['season', 'weather', 'time', 'team', 'mode'].map(function (id) { return paramHtml(byId[id]); }).join('') +
+        '</div></details>';
 
       var side;
       if (mission) {
@@ -141,7 +161,7 @@
           '<div class="side-l">Күтілетін құзыреттер</div><div class="chips-s">' + cur.topics.map(function (k) {
             return '<span class="tag">' + esc(App.skillName(k)) + '</span>';
           }).join('') + '</div>' +
-          '<div class="soon">' + icon('info') + '<span>Бұл науқанның миссиясы әзірге дайындалып жатыр. Қазір <b>CASPIAN FIBER</b> миссиясы толық өтіледі.</span></div>' +
+          '<div class="soon">' + icon('info') + '<span>Бұл науқанның миссиясы әзірге дайындалып жатыр. Қазір «Каспий оптикасы» миссиясы толық өтіледі.</span></div>' +
           '<button class="btn block" type="button" disabled>Миссия дайындалуда</button>';
       }
 
@@ -182,8 +202,29 @@
         });
       });
       Array.prototype.forEach.call(view.querySelectorAll('select[data-param]'), function (s) {
-        s.addEventListener('change', function () { st.params[s.getAttribute('data-param')] = s.value; draw(); });
+        s.addEventListener('change', function () {
+          st.params[s.getAttribute('data-param')] = s.value;
+          if (['season', 'weather', 'time'].indexOf(s.getAttribute('data-param')) !== -1) st.preset = 'custom';
+          draw();
+        });
       });
+      var pr = view.querySelector('#preset');
+      if (pr) pr.addEventListener('change', function () {
+        st.preset = pr.value;
+        var pz = W.presets.filter(function (x) { return x.id === pr.value; })[0];
+        if (pz && pz.set) Object.assign(st.params, pz.set);
+        if (pr.value === 'random') {
+          var ss = ['jaz', 'kuz', 'qys', 'koktem'];
+          st.params.season = ss[Math.floor(Math.random() * ss.length)];
+          var ws = W.weatherBySeason[st.params.season];
+          st.params.weather = ws[Math.floor(Math.random() * ws.length)];
+          st.params.time = Math.random() < 0.5 ? 'kun' : 'tun';
+        }
+        if (pr.value === 'custom') st.moreOpen = true;
+        draw();
+      });
+      var more = view.querySelector('.param-more');
+      if (more) more.addEventListener('toggle', function () { st.moreOpen = more.open; });
       Array.prototype.forEach.call(view.querySelectorAll('.map-zone'), function (g) {
         function pick() {
           var id = g.getAttribute('data-zone');
@@ -267,6 +308,7 @@
     }
 
     function nextStep() {
+      App.stopVoice();
       idx += 1;
       while (idx < steps.length && !match(steps[idx].when, ctx)) idx += 1;
       if (idx >= steps.length) return debrief();
@@ -510,12 +552,17 @@
       view.innerHTML = head(step.stage) + '<div class="m-body">' + sceneHtml(step.scene) +
         '<div class="m-panel card"><h2>' + esc(step.title) + '</h2>' +
         (step.text ? '<p class="situation">' + esc(pickText(step.text, ctx)) + '</p>' : '') +
-        (step.who ? '<div class="say"><div class="say-who">' + icon('chat') + esc(step.who) + '</div><p>«' + esc(pickText(step.say, ctx)) + '»</p></div>' : '') +
+        (step.who ? '<div class="say"><div class="say-who">' + icon('chat') + esc(step.who) + '</div><p>«' + esc(pickText(step.say, ctx)) + '»</p>' +
+          (pickAudio(step, ctx) ? '<button type="button" class="btn sm say-play" data-src="' + esc(pickAudio(step, ctx)) + '">' + icon('volume') + ' Тыңдау</button>' : '') + '</div>' : '') +
         (retry ? '<p class="tag warn" style="margin-bottom:8px">Тармаққа оралдыңыз: алғашқы таңдауыңыз есепке алынды, енді басқа шешімнің салдарын көріңіз</p>' : '') +
         '<p class="ask">' + esc(step.ask) + '</p>' +
         '<div class="choices">' + order.map(function (oi, k) {
           return '<button type="button" class="choice" data-i="' + oi + '"><span class="letter">' + LETTERS[k] + '</span><span>' + esc(pickText(step.opts[oi].t, ctx)) + '</span></button>';
         }).join('') + '</div><div id="fb" aria-live="polite"></div></div></div>';
+
+      App.stopVoice();
+      var sp = view.querySelector('.say-play');
+      if (sp) sp.addEventListener('click', function () { App.playVoice(sp.getAttribute('data-src')); });
 
       var btns = Array.prototype.slice.call(view.querySelectorAll('.choice'));
       btns.forEach(function (b) {

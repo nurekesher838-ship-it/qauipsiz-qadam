@@ -1,1 +1,5 @@
 tools/gen/raw/
+tools/tts/*.onnx
+tools/tts/*.onnx.json
+tools/tts/tmp/
+tools/video/build/

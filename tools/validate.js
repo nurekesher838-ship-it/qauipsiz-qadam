@@ -23,6 +23,7 @@ const DATA = ctx.window.DATA;
 const ICONS = ctx.window.ICONS;
 const errors = preErrors.slice();
 const err = (m) => errors.push(m);
+let audioCount = 0;
 
 /* ---------- Сценарийлер ---------- */
 DATA.scenarios.forEach((sc) => {
@@ -178,6 +179,10 @@ let combosChecked = 0;
     let prev = 0;
     m.steps.forEach((s) => {
       if (ids.has(s.id)) err(`${where(s)}: қайталанған қадам`);
+      [s.audio].concat(Array.isArray(s.say) ? s.say.map((v) => v.audio) : []).filter(Boolean).forEach((f) => {
+        if (!/^audio\/.+\.mp3$/.test(f) || !fileOk(f)) err(`${where(s)}: дыбыс файлы жоқ (${f})`);
+        audioCount += 1;
+      });
       ids.add(s.id);
       if (!(s.stage >= 1 && s.stage <= 6)) err(`${where(s)}: кезең 1–6 аралығында болуы тиіс`);
       if (s.stage < prev) err(`${where(s)}: кезеңдер реті бұзылған`);
@@ -275,7 +280,7 @@ const scan = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) =
 
 console.log(`Сценарий: ${DATA.scenarios.length}, қадам: ${DATA.scenarios.reduce((a, s) => a + Object.keys(s.steps).length, 0)}`);
 console.log(`Ойын: ${DATA.game.hazards.length} жағдай, ${DATA.game.tools.length} құрал`);
-console.log(`Науқан: ${DATA.world.campaigns.length}, миссия: ${Object.keys(DATA.world.missions).length}, тексерілген шарт тіркесі: ${combosChecked}`);
+console.log(`Науқан: ${DATA.world.campaigns.length}, миссия: ${Object.keys(DATA.world.missions).length}, тексерілген шарт тіркесі: ${combosChecked}, дыбысталған реплика: ${audioCount}`);
 console.log(`Көрініс: ${DATA.hazards.length}, ЖҚҚ тапсырмасы: ${DATA.ppe.tasks.length}, тест сұрағы: ${DATA.quiz.length}, термин: ${DATA.glossary.length}`);
 if (errors.length) {
   console.log(`\nҚАТЕЛЕР (${errors.length}):`);

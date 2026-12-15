@@ -55,6 +55,17 @@ DATA.world.weatherBySeason = {
 
 DATA.world.defaults = { role: 'montaj', season: 'jaz', weather: 'ashyq', time: 'kun', team: 'tajiribeli', level: 'bastapqy', mode: 'oqu' };
 
+/* «Жағдай»: маусым, ауа райы мен тәулік уақытын бірден қоятын дайын жиындар */
+DATA.world.presets = [
+  { id: 'jaz_kun', t: 'Жазғы күн', set: { season: 'jaz', weather: 'ashyq', time: 'kun' } },
+  { id: 'qys_tun', t: 'Қысқы түн', set: { season: 'qys', weather: 'qar', time: 'tun' } },
+  { id: 'jel', t: 'Қатты жел', set: { season: 'kuz', weather: 'jel', time: 'kun' } },
+  { id: 'janbyr', t: 'Жаңбыр', set: { season: 'koktem', weather: 'janbyr', time: 'kun' } },
+  { id: 'tuman', t: 'Тұман', set: { season: 'kuz', weather: 'tuman', time: 'kun' } },
+  { id: 'random', t: 'Кездейсоқ' },
+  { id: 'custom', t: 'Өзім баптаймын' }
+];
+
 DATA.world.levelHelp = {
   bastapqy: 'Кеңестер қолжетімді, қауіп саны көрсетіледі.',
   orta: 'Қосымша оқиғалар мен қысым көбейеді.',

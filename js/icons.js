@@ -90,6 +90,7 @@
   I.weather = line('<path d="M7 18a4 4 0 0 1 .500-8 5.500 5.500 0 0 1 10.500 1.500 3.300 3.300 0 0 1 0 6.500z"/>');
   I.water = line('<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>');
   I.doc = line('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>');
+  I.volume = line('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>');
   I.play = line('<path d="M7 4.500v15l12-7.500z"/>');
   I.zoom = line('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/>');
   I.flag = line('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>');

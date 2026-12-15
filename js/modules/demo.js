@@ -1,107 +1,28 @@
-/* AMAN QADAM — QADAM DEMO: жылдам шолу, интерактивті танысу және бөлімдер бойынша анықтама.
+/* AMAN QADAM — QADAM DEMO: екі минуттық бейне-шолу және интерактивті танысу.
    Демо деректері жадта ғана тұрады және оқу профиліне жазылмайды. */
 (function () {
   'use strict';
   var esc = App.esc, icon = App.icon;
-  var SLIDE_SEC = 14;
-
-  var SLIDES = [
-    { ic: 'home', tag: 'Басты бет', title: 'AMAN QADAM — қауіпсіз байланыс әлемі',
-      text: 'Байланыс саласы қызметкерлеріне арналған оқу платформасы. Төрт бөлім бір маршрутқа біріккен: қауіпті байқа, шешім қабылда, шараны жаз, білімді бекіт.',
-      pts: ['Интерфейс пен оқу материалы — қазақ тілінде', 'Тіркелусіз, интернетсіз де жұмыс істейді', 'Телефон мен компьютерге бейімделген'], href: '#/home', go: 'Басты бетті ашу' },
-    { ic: 'globe', tag: 'QADAM WORLD', title: 'Науқан, аймақ және шарттар',
-      text: 'Картадан аймақты немесе арнайы науқанды таңдайсыз. Мамандық, маусым, ауа райы, тәулік уақыты, бригада құрамы мен қиындық миссияның барысын өзгертеді.',
-      pts: ['Жеті науқан: Каспий жағалауынан кеңсеге дейін', 'Маусым мен ауа райы көріністі де, қауіптерді де өзгертеді', 'Оқу режимі және оқу емтиханы'], href: '#/world', go: '«Әлем» бөлімін ашу' },
-    { ic: 'route', tag: 'Миссия', title: 'Бір жұмыс күні — сегіз кезең',
-      text: 'Тапсырма, дайындық, нысанға келу, қауіпті анықтау, шешім қабылдау, жұмысты орындау, ауысым қорытындысы және үйге аман оралу.',
-      pts: ['Көріністі қарап, әр нысанды тексересіз', 'Әріптеспен және басшымен диалог', 'Уақыт есептелмейді: шешімнің сапасы бағаланады'], href: '#/world', go: 'Миссияны таңдау' },
-    { ic: 'alert', tag: 'QADAM EFFECT', title: 'Әр шешімнің салдары бар',
-      text: 'Қауіпті шешім миссияны талдауға немесе қауіпсіз түзетуге апарады. Оқу режимінде тармаққа оралып, басқа шешімнің салдарын салыстыруға болады.',
-      pts: ['Жұмысты қауіпсіз кейінге қалдыру да — табыс', 'Жарақат ойын-сауық ретінде көрсетілмейді', 'Әр шешімнен кейін ереже түсіндіріледі'], href: '#/world', go: '«Әлем» бөлімін ашу' },
-    { ic: 'clipboard', tag: 'QADAM CONTROL', title: 'Қауіп карточкасы және чек-парақтар',
-      text: 'Миссияда табылған қауіптен бір түймемен оқу карточкасы жасалады: нысан, қауіп, ықтимал салдар, ұсынылатын шара. Карточкалар журналға сақталып, экспортталады.',
-      pts: ['Бес чек-парақ: құдық, биіктік, электр, оптика, кеңсе', 'Барлық жерде «Оқу үлгісі» белгісі бар', 'Нақты есеп ешқайда жіберілмейді'], href: '#/control', go: '«Бақылау» бөлімін ашу' },
-    { ic: 'academy', tag: 'QADAM ACADEMY', title: 'Оқу, тест және жаттығулар',
-      text: 'Жағдаяттық тапсырмалар, жедел және тақырыптық тест, қателерді қайталау, «Қауіпті тап», «ЖҚҚ таңда», қазақша-орысша сөздік және шағын ойын.',
-      pts: ['Әр жауаптан кейін түсіндірме беріледі', 'Сұрақтар мен жауаптар кездейсоқ ретпен шығады', 'Бөлім «Әлем» бөлімінен тәуелсіз жұмыс істейді'], href: '#/academy', go: '«Академия» бөлімін ашу' },
-    { ic: 'user', tag: 'QADAM PROFILE', title: 'Нәтижелер нақты жауаптардан есептеледі',
-      text: 'Құзыреттер картасы, талпыныстар тарихы, ұсыныстар, жетістіктер және атаулы оқу сертификаты. Тексерілмеген тақырып «дерек жоқ» деп көрсетіледі.',
-      pts: ['Дерек тек осы құрылғыда сақталады', 'Прогресті файлға сақтап, басқа құрылғыға көшіруге болады', 'Сертификат — оқу мәртебесінде, рұқсат емес'], href: '#/profile', go: '«Профиль» бөлімін ашу' },
-    { ic: 'chat', tag: 'AMAN', title: 'Көмекші әр бетте қол астында',
-      text: 'Оң жақ төменгі бұрыштағы дөңгелек белгіше — AMAN анықтамалығы. Ол сөздіктен, ережелерден және тест түсіндірмелерінен іздеп, дереккөзін көрсетеді.',
-      pts: ['Офлайн жұмыс істейді', 'Жасанды интеллектке еліктемейді: табылмаса, ашық айтады', 'Нақты жұмысқа рұқсатты растамайды'], href: '#/home', go: 'Басты бетке өту' }
-  ];
-
-  var HELP = [
-    ['Қауіпсіздік әлемі (QADAM WORLD)', 'Науқанды немесе картадағы аймақты таңдаңыз, сол жақтағы параметрлерді өзгертіңіз, содан кейін «Миссияны бастау» түймесін басыңыз. Миссия сегіз кезеңнен тұрады. Қазір CASPIAN FIBER науқаны толық өтіледі, қалғандары дайындалып жатыр.'],
-    ['Қауіпсіздік академиясы (QADAM ACADEMY)', 'Алты жағдаяттық тапсырма, жедел тест (10 сұрақ, 5 минут), тақырыптық тест, қателерді қайталау, «Қауіпті тап», «ЖҚҚ таңда», сөздік және «Қауіпсіз алаң» шағын ойыны.'],
-    ['Қауіпсіздік бақылауы (QADAM CONTROL)', 'Қауіп карточкасын қолмен немесе миссия қорытындысынан жасаңыз. Чек-парақтарда жұмысқа дайындықты тармақ бойынша белгілеңіз. Бәрі «Оқу үлгісі» ретінде осы құрылғыда сақталады.'],
-    ['Менің нәтижелерім (QADAM PROFILE)', 'Құзыреттер, тарих, жетістіктер, оқу сертификаты. Атыңызды енгізіп, прогресті файлға сақтай немесе толық өшіре аласыз.'],
-    ['AMAN анықтамалығы', 'Оң жақ төменгі бұрыштағы белгішені басыңыз. Сұрақты кілт сөзбен жазыңыз: «газталдағыш», «наряд-рұқсат». Бұл — офлайн іздеу, жасанды интеллект емес.'],
-    ['Жоспардағы мүмкіндіктер', 'Қалған алты науқанның миссиялары, 3D-көрініс, фотоны талдау (VISION), командалық миссия және мазмұн редакторы (STUDIO) әзірге жоқ. Олар дайын болғанда ғана қосылады.']
-  ];
-
   function head(sub) {
     return '<div class="w-head"><div><div class="kicker">QADAM DEMO</div><h1>Платформамен танысу</h1><p>' + sub + '</p></div>' +
       '<span class="stamp">Демо деректері профильге жазылмайды</span></div>';
   }
 
-  /* ---------- Таңдау беті ---------- */
+  /* ---------- Басты демо беті: бейне-шолу және интерактивті танысу ---------- */
   function landing(view) {
-    view.innerHTML = head('Үш тәсіл: екі минуттық шолу, өз қолыңызбен қысқа маршрут немесе бөлімдер бойынша анықтама.') +
-      '<div class="grid">' +
-      '<a class="card tile" href="#/demo/tour"><div class="tile-ic">' + icon('play') + '</div><div class="tile-body"><h3>Жылдам шолу</h3><p>Сегіз слайд, шамамен екі минут. Автоматты немесе қолмен басқару.</p><span class="tag">≈ 2 минут</span></div></a>' +
-      '<a class="card tile" href="#/demo/live"><div class="tile-ic">' + icon('route') + '</div><div class="tile-body"><h3>Интерактивті танысу</h3><p>Қысқа маршрут: көріністі қарау, шешім, карточка, тест сұрағы және демо-нәтиже.</p><span class="tag">≈ 4 минут</span></div></a>' +
-      '<a class="card tile" href="#/demo/help"><div class="tile-ic">' + icon('info') + '</div><div class="tile-body"><h3>Бөлімдер бойынша анықтама</h3><p>Әр бөлім не үшін керек және оны қалай қолдану керек.</p><span class="tag">Анықтама</span></div></a>' +
+    view.innerHTML = head('Екі минуттық бейне-шолу және өз қолыңызбен өтетін қысқа маршрут.') +
+      '<div class="card demo-video">' +
+        '<video controls preload="metadata" playsinline poster="video/demo-poster.jpg">' +
+          '<source src="video/demo.mp4" type="video/mp4">Браузеріңіз бейнені ойната алмайды.</video>' +
+        '<div class="demo-video-cap"><div><h2>Бейне-шолу: «Деректер орталығы алқабы» миссиясы</h2>' +
+        '<p class="muted small">Екібастұздағы құрылыс алаңындағы бір жұмыс күні: шарттарды таңдау, қауіпті табу, шешім қабылдау, ауысым қорытындысы, содан кейін Академия, Профиль және AMAN анықтамалығы. Дауыс пен субтитр қазақ тілінде; дауысты жасанды интеллект синтездеген.</p></div>' +
+        '<span class="tag">≈ 2 минут</span></div>' +
+      '</div>' +
+      '<div class="grid" style="margin-top:14px">' +
+      '<a class="card tile" href="#/demo/live"><div class="tile-ic">' + icon('route') + '</div><div class="tile-body"><h3>Интерактивті танысу</h3><p>Өз қолыңызбен қысқа маршрут: көріністі қарау, шешім, карточка, тест сұрағы және демо-нәтиже.</p><span class="tag">≈ 4 минут</span></div></a>' +
       '</div>';
-  }
-
-  /* ---------- Жылдам шолу ---------- */
-  function tour(view) {
-    var i = 0, auto = true, left = SLIDE_SEC, timer = null;
-
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    App.onLeave(stop);
-
-    function tick() {
-      if (!auto) return;
-      left -= 0.25;
-      var bar = view.querySelector('#tBar');
-      if (bar) bar.style.width = ((SLIDE_SEC - left) / SLIDE_SEC * 100) + '%';
-      if (left <= 0) { if (i < SLIDES.length - 1) { i += 1; draw(); } else { auto = false; draw(); } }
-    }
-
-    function draw() {
-      left = SLIDE_SEC;
-      var s = SLIDES[i];
-      view.innerHTML = head('Жылдам шолу · ' + (i + 1) + ' / ' + SLIDES.length) +
-        '<div class="card demo-slide"><div class="demo-ic">' + icon(s.ic) + '</div><div class="demo-body">' +
-        '<span class="tag">' + esc(s.tag) + '</span><h2>' + esc(s.title) + '</h2><p class="situation">' + esc(s.text) + '</p>' +
-        '<ul class="demo-pts">' + s.pts.map(function (p) { return '<li>' + icon('check') + '<span>' + esc(p) + '</span></li>'; }).join('') + '</ul>' +
-        '<a class="more" href="' + s.href + '">' + esc(s.go) + ' ' + icon('arrow') + '</a></div></div>' +
-        '<div class="bar" style="margin:14px 0 10px"><div class="bar-fill" id="tBar" style="width:0;transition:none"></div></div>' +
-        '<ol class="demo-steps">' + SLIDES.map(function (x, k) {
-          return '<li><button type="button" class="' + (k === i ? 'on' : (k < i ? 'done' : '')) + '" data-k="' + k + '">' + esc(x.tag) + '</button></li>';
-        }).join('') + '</ol>' +
-        '<div class="row" style="margin-top:14px">' +
-        '<button class="btn" id="prev" type="button"' + (i ? '' : ' disabled') + '>' + icon('back') + ' Артқа</button>' +
-        (i < SLIDES.length - 1 ? '<button class="btn primary" id="next" type="button">Келесі ' + icon('arrow') + '</button>'
-          : '<a class="btn primary" href="#/demo/live">Интерактивті танысуға өту ' + icon('arrow') + '</a>') +
-        '<button class="btn" id="auto" type="button">' + icon(auto ? 'pause' : 'play') + (auto ? ' Тоқтата тұру' : ' Автоматты көрсету') + '</button>' +
-        '<span style="flex:1"></span><a class="btn" href="#/world">Өткізу</a><a class="btn" href="#/demo">Шығу</a></div>';
-
-      view.querySelector('#prev').addEventListener('click', function () { if (i) { i -= 1; draw(); } });
-      var n = view.querySelector('#next');
-      if (n) n.addEventListener('click', function () { i += 1; draw(); });
-      view.querySelector('#auto').addEventListener('click', function () { auto = !auto; draw(); });
-      Array.prototype.forEach.call(view.querySelectorAll('.demo-steps button'), function (b) {
-        b.addEventListener('click', function () { i = +b.getAttribute('data-k'); draw(); });
-      });
-    }
-
-    stop();
-    timer = setInterval(tick, 250);
-    draw();
+    var v = view.querySelector('video');
+    App.onLeave(function () { if (v) v.pause(); });
   }
 
   /* ---------- Интерактивті танысу ---------- */
@@ -194,19 +115,8 @@
     stepWorld();
   }
 
-  /* ---------- Анықтама ---------- */
-  function help(view) {
-    view.innerHTML = head('Бөлімдер бойынша анықтама') +
-      '<div class="stack">' + HELP.map(function (h, i) {
-        return '<details class="card help"' + (i === 0 ? ' open' : '') + '><summary>' + esc(h[0]) + '</summary><p>' + esc(h[1]) + '</p></details>';
-      }).join('') + '</div>' +
-      '<div class="row" style="margin-top:14px"><a class="btn" href="#/demo">' + icon('back') + ' Демо</a><a class="btn primary" href="#/demo/tour">Жылдам шолу ' + icon('arrow') + '</a></div>';
-  }
-
   App.route('demo', function (view, args) {
-    if (args[0] === 'tour') return tour(view);
     if (args[0] === 'live') return live(view);
-    if (args[0] === 'help') return help(view);
     landing(view);
   });
 })();

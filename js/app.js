@@ -355,7 +355,17 @@
 
   App.route = function (name, fn) { App.routes[name] = fn; };
 
+  /* Бір дыбыс ойнатқышы: реплика тек «Тыңдау» батырмасымен қосылады */
+  var voice = null;
+  App.playVoice = function (src) {
+    if (voice) voice.pause();
+    voice = new Audio(src);
+    voice.play().catch(function () { /* файл жоқ немесе браузер рұқсат бермеді */ });
+  };
+  App.stopVoice = function () { if (voice) { voice.pause(); voice = null; } };
+
   function render() {
+    App.stopVoice();
     App.cleanups.forEach(function (fn) { try { fn(); } catch (e) { /* тазалау қатесі бетті тоқтатпауы керек */ } });
     App.cleanups = [];
     var r = currentRoute();

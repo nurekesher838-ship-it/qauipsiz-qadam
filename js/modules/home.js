@@ -33,6 +33,44 @@
       '<div class="tile-body"><h3>' + title + '</h3><p>' + text + '</p>' + meta + '</div></a>';
   }
 
+  /* Заставкадағы байланыс желісі: шартты карта, түйіндер мен магистраль сызықтары */
+  function netSvg() {
+    var M = DATA.world.map, Wd = 420, Hd = 200, lon0 = 46, lon1 = 88, lat0 = 40, lat1 = 56;
+    function px(lon) { return ((lon - lon0) / (lon1 - lon0) * Wd).toFixed(1); }
+    function py(lat) { return ((lat1 - lat) / (lat1 - lat0) * Hd).toFixed(1); }
+    var pos = {};
+    M.zones.forEach(function (z) { pos[z.id] = [+px(z.lon), +py(z.lat)]; });
+    var links = [['astana', 'ekibastuz'], ['astana', 'qaragandy'], ['qaragandy', 'almaty'], ['almaty', 'ontustik'],
+      ['ontustik', 'aktau'], ['astana', 'aktau'], ['ekibastuz', 'shygys'], ['shygys', 'almaty'], ['qaragandy', 'ontustik']];
+    var land = M.outline.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]) + ' ' + py(p[1]); }).join(' ') + 'Z';
+    var lines = links.filter(function (l) { return pos[l[0]] && pos[l[1]]; }).map(function (l, i) {
+      var a = pos[l[0]], b = pos[l[1]];
+      return '<path class="net-line" style="animation-delay:-' + (i * 0.7).toFixed(1) + 's" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
+    }).join('');
+    var nodes = M.zones.map(function (z, i) {
+      var p = pos[z.id];
+      return '<circle class="net-pulse" style="animation-delay:-' + (i * 0.45).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/>' +
+        '<circle class="net-node" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (z.id === 'astana' ? 5 : 3.6) + '"/>';
+    }).join('');
+    return '<svg class="hero2-net" viewBox="0 0 ' + Wd + ' ' + Hd + '" aria-hidden="true"><path class="net-land" d="' + land + '"/>' + lines + nodes + '</svg>';
+  }
+
+  var DIRS = [
+    { camp: 'caspian', t: 'Магистральдық оптика' },
+    { camp: 'dcv', t: 'Деректер орталықтары' },
+    { camp: 'ftth', t: 'Үйге дейінгі оптика' },
+    { camp: 'g5', t: 'Мобильді желі және 5G' },
+    { camp: 'auyl', t: 'Ауылдық байланыс' }
+  ];
+
+  function dirsHtml() {
+    return '<div class="hero2-dirs">' + DIRS.map(function (d) {
+      var c = DATA.world.campaigns.filter(function (x) { return x.id === d.camp; })[0];
+      if (!c) return '';
+      return '<a class="hero2-dir" href="#/world/' + c.id + '"><img src="' + esc(c.img) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + esc(d.t) + '</span></a>';
+    }).join('') + '</div>';
+  }
+
   function sect(href, ic, name, kk, text) {
     return '<a class="card sect" href="' + href + '"><div class="sect-ic">' + icon(ic) + '</div>' +
       '<div><div class="sect-kk">' + kk + '</div><div class="sect-name">' + name + '</div><p>' + text + '</p></div>' +
@@ -52,7 +90,7 @@
 
     view.innerHTML =
       '<section class="hero2">' +
-        '<img class="hero2-img" src="img/hero.jpg" alt="" onerror="this.remove()">' +
+        '<img class="hero2-img" src="img/hero.jpg" alt="" onerror="this.remove()">' + netSvg() +
         '<div class="hero2-in">' +
           '<div class="kicker">' + (s.name ? 'Сәлем, ' + esc(s.name) + '!' : 'Байланыс саласы қызметкерлеріне арналған оқу платформасы') + '</div>' +
           '<h1>AMAN QADAM</h1>' +
@@ -61,8 +99,11 @@
           '<p class="hero2-text">Сенімді байланыс қауіпсіз еңбектен басталады.</p>' +
           '<div class="row"><a class="btn primary" href="#/world">' + icon('play') + ' Миссияны бастау</a>' +
           '<a class="btn glass" href="#/demo">' + icon('eye') + ' Платформаны көру</a></div>' +
+          '<div class="hero2-facts"><span><b>7</b> науқан</span><span><b>82</b> шешім</span><span><b>50</b> тексеретін нысан</span><span><b>5670</b> жағдай нұсқасы</span></div>' +
         '</div>' +
+        dirsHtml() +
       '</section>' +
+      '<p class="muted small hero2-note">«Қазақтелеком» АҚ байқауына арналған оқу жобасы: байланыс операторының негізгі жұмыс түрлері бойынша еңбек қауіпсіздігі.</p>' +
 
       '<div class="sects">' +
         sect('#/world', 'globe', 'QADAM WORLD', 'Қауіпсіздік әлемі', 'Аймақты, науқанды және шарттарды таңдап, жұмыс күнін өтіңіз.') +
@@ -76,8 +117,8 @@
       '<div class="camps camps-4">' + camps + '</div>' +
       '<p class="muted small" style="margin-top:8px">Науқандар мен суреттер — оқу концепті. Суреттер жасанды интеллектпен жасалған, нақты нысандарды бейнелемейді.</p>' +
 
-      '<a class="card demo-strip" href="#/demo">' + icon('play') + '<div><b>Демо-шолу</b><span>Платформаның мүмкіндіктерімен екі минутта танысыңыз</span></div>' +
-      '<span class="btn sm">Демо-турды бастау</span></a>' +
+      '<a class="card demo-strip" href="#/demo">' + icon('play') + '<div><b>Бейне-шолу</b><span>Платформаның мүмкіндіктерімен екі минутта танысыңыз</span></div>' +
+      '<span class="btn sm">Бейне-шолуды көру</span></a>' +
 
       '<h2 class="section-title">' + icon('bulb') + ' Күннің кеңесі</h2>' +
       '<div class="card tip">' + icon('shield') + '<p>' + esc(tip) + '</p></div>' +
