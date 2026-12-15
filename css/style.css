@@ -487,7 +487,6 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .hero2 .kicker { color: #9fdcf7; }
 .hero2 h1 { font-size: 3rem; letter-spacing: .02em; margin: 6px 0 0; line-height: 1.05; }
 .hero2-sub { font-size: 1.35rem; font-weight: 650; color: #cfeefc; margin-bottom: 12px; }
-.hero2-slogan { font-size: 1.15rem; font-style: italic; margin: 0 0 4px; }
 .hero2-text { opacity: .92; margin: 0 0 18px; }
 .hero2-net { position: absolute; z-index: 1; right: 24.5%; top: 9%; width: min(34%, 420px); height: auto; pointer-events: none; }
 .net-land { fill: rgba(159, 220, 247, .10); stroke: rgba(207, 238, 252, .55); stroke-width: 1.2; }

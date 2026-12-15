@@ -104,7 +104,6 @@
           '<div class="kicker">' + (s.name ? 'Сәлем, ' + esc(s.name) + '!' : 'Байланыс саласы қызметкерлеріне арналған оқу платформасы') + '</div>' +
           '<h1>AMAN QADAM</h1>' +
           '<div class="hero2-sub">Қауіпсіз байланыс әлемі</div>' +
-          '<p class="hero2-slogan">Бір қадам. Бір шешім. Бір өмір.</p>' +
           '<p class="hero2-text">Сенімді байланыс қауіпсіз еңбектен басталады.</p>' +
           '<div class="row"><a class="btn primary" href="#/world">' + icon('play') + ' Миссияны бастау</a>' +
           '<a class="btn glass" href="#/demo">' + icon('eye') + ' Платформаны көру</a></div>' +
