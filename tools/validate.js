@@ -177,8 +177,14 @@ let combosChecked = 0;
     ['inspect', 'pressure'].forEach((k) => { if (!m.steps.some((x) => x.id === k)) err(`world.missions.${mid}: «${k}» қадамы жоқ (демо-бағытқа қажет)`); });
 
     let prev = 0;
+    // Миссияда дыбыс бар болса, әр реплика мен оның әр нұсқасы дыбысталуы керек
+    const voiced = m.steps.some((s) => s.audio || (Array.isArray(s.say) && s.say.some((v) => v.audio)));
     m.steps.forEach((s) => {
       if (ids.has(s.id)) err(`${where(s)}: қайталанған қадам`);
+      if (voiced && s.say) {
+        if (Array.isArray(s.say)) s.say.forEach((v, i) => { if (!v.audio && !s.audio) err(`${where(s)}: реплика нұсқасы дыбысталмаған (${i})`); });
+        else if (!s.audio) err(`${where(s)}: реплика дыбысталмаған`);
+      }
       [s.audio].concat(Array.isArray(s.say) ? s.say.map((v) => v.audio) : []).filter(Boolean).forEach((f) => {
         if (!/^audio\/.+\.mp3$/.test(f) || !fileOk(f)) err(`${where(s)}: дыбыс файлы жоқ (${f})`);
         audioCount += 1;
