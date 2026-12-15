@@ -30,7 +30,7 @@
     var W = DATA.world;
     var mission = W.missions.caspian;
     var demo = { res: null, card: null, quiz: null };   // демо-профиль: тек жадта
-    var STEPS = ['Әлем', 'Миссия', 'Бақылау', 'Академия', 'Профиль'];
+    var STEPS = ['Әлем', 'Миссия', 'Бақылау', 'Академия', 'Менің профилім'];
 
     function bar(k) {
       return '<ol class="demo-steps">' + STEPS.map(function (x, n) {

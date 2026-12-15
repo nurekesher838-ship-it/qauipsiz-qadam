@@ -150,7 +150,7 @@
         '<input class="input" id="nm" maxlength="30" placeholder="Атыңыз (рейтинг үшін)" value="' + esc(s.name) + '" style="flex:1;min-width:180px" aria-label="Атыңыз">' +
         '<button class="btn primary" id="saveBoard" type="button">Рейтингке жазу</button></div>' : '') +
         '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="again" type="button">' + icon('refresh') + ' Қайта тапсыру</button>' +
-        '<a class="btn" href="#/profile">Менің нәтижелерім ' + icon('arrow') + '</a></div>' +
+        '<a class="btn" href="#/profile">Менің профилім ' + icon('arrow') + '</a></div>' +
         '</div>' +
         '<h2 class="section-title">Қате жауаптарды талдау</h2><div class="card">' +
         (wrong.length ? '<ul class="mistakes">' + wrong.map(function (w) {

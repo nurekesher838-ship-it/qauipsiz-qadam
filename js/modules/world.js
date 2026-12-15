@@ -706,7 +706,7 @@
         '<p class="situation">' + esc(mission.endings[res.outcome]) + '</p>' +
         '<div class="rule"><b>Бір қадам. Бір шешім. Бір өмір.</b>Сенімді байланыс қауіпсіз еңбектен басталады.</div>' +
         '<div class="stack" style="margin-top:14px">' +
-        '<a class="btn primary block" href="#/profile">' + icon('user') + ' Менің нәтижелерім</a>' +
+        '<a class="btn primary block" href="#/profile">' + icon('user') + ' Менің профилім</a>' +
         '<button class="btn block" id="again" type="button">' + icon('refresh') + ' Миссияны қайта өту</button>' +
         '<a class="btn block" href="#/world">' + icon('globe') + ' Басқа шарттарды таңдау</a></div></div></div>';
       view.querySelector('#again').addEventListener('click', function () { App.runMission(view, mission, params, opts); });

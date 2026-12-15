@@ -64,7 +64,7 @@ const SCENES = [
     { shot: 'quiz_fb', d: 1.8, cam: [{ k: 'fb', pad: 200 }], hi: [{ k: 'fb', at: 0.2 }] },
     { shot: 'glossary', d: 0.9, cam: [{ r: 'full' }], cur: { k: 'card', at: 0.7, click: true } },
     { shot: 'glossary_flip', d: 'fill', cam: [{ r: 'full' }] }] },
-  { ch: 'Нәтижелер', voice: 'N11', post: 0.3, beats: [
+  { ch: 'Менің профилім', voice: 'N11', post: 0.3, beats: [
     { shot: 'profile', d: 3.4, cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 900, 1920, 1080] }] },
     { shot: 'certificate', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 420, 1920, 1080] }] }] },
   { ch: 'AMAN анықтамалығы', voice: 'N12', post: 0.3, subLeft: true, beats: [
@@ -287,7 +287,7 @@ function drawCursor(t, alpha) {
 
 // субтитрді сөйлем бөліктеріне бөліп, ұзындығына қарай уақыт беру
 function chunks(text) {
-  const parts = text.match(/[^.!?»]+[.!?»]+|[^.!?»]+$/g).map(s => s.trim()).filter(Boolean);
+  const parts = text.match(/[^.!?]+[.!?]+»?|[^.!?]+$/g).map(s => s.trim()).filter(Boolean);
   const out = [];
   for (const p of parts) {
     if (p.length <= 95) { out.push(p); continue; }

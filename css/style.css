@@ -103,11 +103,16 @@ svg { display: block; }
 .nav-a { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .nav-a:hover { background: var(--surface-2); color: var(--text); }
 .nav-a.on { background: var(--surface-2); color: var(--primary); }
+.nav-a .nl-short { display: none; }
+.nav-a span { white-space: nowrap; }
+@media (max-width: 1180px) { .nav-a .nl-full { display: none; } .nav-a .nl-short { display: inline; } }
 
 @media (max-width: 919px) {
   .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); gap: 0; }
   .nav-a { flex: 1; flex-direction: column; gap: 2px; font-size: .68rem; padding: 6px 2px; min-width: 0; }
   .nav-a .ic { width: 22px; height: 22px; }
+  .nav-a .nl-full { display: none; }
+  .nav-a .nl-short { display: inline; }
   .nav-a.on { background: none; }
   body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
   .brand-text small { display: none; }
@@ -484,7 +489,7 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .hero2-sub { font-size: 1.35rem; font-weight: 650; color: #cfeefc; margin-bottom: 12px; }
 .hero2-slogan { font-size: 1.15rem; font-style: italic; margin: 0 0 4px; }
 .hero2-text { opacity: .92; margin: 0 0 18px; }
-.hero2-net { position: absolute; z-index: 1; right: 26%; top: 9%; width: min(36%, 430px); height: auto; pointer-events: none; }
+.hero2-net { position: absolute; z-index: 1; right: 24.5%; top: 9%; width: min(34%, 420px); height: auto; pointer-events: none; }
 .net-land { fill: rgba(159, 220, 247, .10); stroke: rgba(207, 238, 252, .55); stroke-width: 1.2; }
 .net-line { fill: none; stroke: #5fd0ff; stroke-width: 1.6; stroke-dasharray: 6 7; opacity: .85; animation: netflow 3.2s linear infinite; }
 .net-node { fill: #fff; stroke: #00b4ff; stroke-width: 1.4; }

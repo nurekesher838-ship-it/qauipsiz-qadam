@@ -330,7 +330,7 @@
     { id: 'world', label: 'Әлем', icon: 'globe', match: ['world', 'mission'] },
     { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game'] },
     { id: 'control', label: 'Бақылау', icon: 'clipboard', match: ['control'] },
-    { id: 'profile', label: 'Профиль', icon: 'user', match: ['profile', 'progress', 'certificate'] }
+    { id: 'profile', label: 'Менің профилім', short: 'Профилім', icon: 'user', match: ['profile', 'progress', 'certificate'] }
   ];
 
   App.renderChrome = function () {
@@ -339,7 +339,7 @@
     nav.innerHTML = NAV.map(function (n) {
       var on = n.match.indexOf(cur) !== -1;
       return '<a href="#/' + n.id + '" class="nav-a' + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' +
-        App.icon(n.icon) + '<span>' + n.label + '</span></a>';
+        App.icon(n.icon) + (n.short ? '<span class="nl-full">' + n.label + '</span><span class="nl-short">' + n.short + '</span>' : '<span>' + n.label + '</span>') + '</a>';
     }).join('');
     document.getElementById('pointsPill').innerHTML = App.icon('star') + '<b>' + App.points() + '</b><span class="pill-l">ұпай</span>';
     var demo = document.getElementById('demoBtn');

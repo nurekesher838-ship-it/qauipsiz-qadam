@@ -40,17 +40,26 @@
     function py(lat) { return ((lat1 - lat) / (lat1 - lat0) * Hd).toFixed(1); }
     var pos = {};
     M.zones.forEach(function (z) { pos[z.id] = [+px(z.lon), +py(z.lat)]; });
-    var links = [['astana', 'ekibastuz'], ['astana', 'qaragandy'], ['qaragandy', 'almaty'], ['almaty', 'ontustik'],
-      ['ontustik', 'aktau'], ['astana', 'aktau'], ['ekibastuz', 'shygys'], ['shygys', 'almaty'], ['qaragandy', 'ontustik']];
+    // Аймақ нүктелерінен бөлек — облыс орталықтары, бүкіл ел желіге қосылғанын көрсету үшін
+    var CITIES = { oral: [51.37, 51.23], atyrau: [51.92, 47.11], aktobe: [57.17, 50.28], kostanay: [63.62, 53.21],
+      petropavl: [69.15, 54.87], kokshetau: [69.39, 53.28], kyzylorda: [65.51, 44.85], taraz: [71.37, 42.9],
+      taldyk: [78.38, 45.02], semey: [80.23, 50.41], jezkazgan: [67.71, 47.78] };
+    Object.keys(CITIES).forEach(function (k) { pos[k] = [+px(CITIES[k][0]), +py(CITIES[k][1])]; });
+    var links = [['oral', 'aktobe'], ['oral', 'atyrau'], ['atyrau', 'aktau'], ['atyrau', 'aktobe'], ['aktobe', 'kostanay'],
+      ['aktobe', 'kyzylorda'], ['kostanay', 'petropavl'], ['kostanay', 'astana'], ['petropavl', 'kokshetau'], ['kokshetau', 'astana'],
+      ['astana', 'ekibastuz'], ['ekibastuz', 'semey'], ['semey', 'shygys'], ['shygys', 'taldyk'], ['taldyk', 'almaty'],
+      ['almaty', 'taraz'], ['taraz', 'ontustik'], ['ontustik', 'kyzylorda'], ['kyzylorda', 'jezkazgan'], ['jezkazgan', 'qaragandy'],
+      ['qaragandy', 'astana'], ['qaragandy', 'almaty'], ['aktau', 'kyzylorda']];
     var land = M.outline.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]) + ' ' + py(p[1]); }).join(' ') + 'Z';
     var lines = links.filter(function (l) { return pos[l[0]] && pos[l[1]]; }).map(function (l, i) {
       var a = pos[l[0]], b = pos[l[1]];
-      return '<path class="net-line" style="animation-delay:-' + (i * 0.7).toFixed(1) + 's" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
+      return '<path class="net-line" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
     }).join('');
-    var nodes = M.zones.map(function (z, i) {
-      var p = pos[z.id];
-      return '<circle class="net-pulse" style="animation-delay:-' + (i * 0.45).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/>' +
-        '<circle class="net-node" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (z.id === 'astana' ? 5 : 3.6) + '"/>';
+    var big = {}; M.zones.forEach(function (z) { big[z.id] = true; });
+    var nodes = Object.keys(pos).map(function (k, i) {
+      var p = pos[k];
+      return '<circle class="net-pulse" style="animation-delay:-' + (i * 0.31).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big[k] ? 5 : 3.6) + '"/>' +
+        '<circle class="net-node' + (big[k] ? '' : ' sm') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k === 'astana' ? 5 : (big[k] ? 3.6 : 2.6)) + '"/>';
     }).join('');
     return '<svg class="hero2-net" viewBox="0 0 ' + Wd + ' ' + Hd + '" aria-hidden="true"><path class="net-land" d="' + land + '"/>' + lines + nodes + '</svg>';
   }
@@ -109,7 +118,7 @@
         sect('#/world', 'globe', 'QADAM WORLD', 'Қауіпсіздік әлемі', 'Аймақты, науқанды және шарттарды таңдап, жұмыс күнін өтіңіз.') +
         sect('#/academy', 'academy', 'QADAM ACADEMY', 'Қауіпсіздік академиясы', 'Сценарийлер, тест, ЖҚҚ, қауіпті тап, сөздік, ойын.') +
         sect('#/control', 'clipboard', 'QADAM CONTROL', 'Қауіпсіздік бақылауы', 'Чек-парақтар, қауіп карточкалары және шаралар журналы.') +
-        sect('#/profile', 'user', 'QADAM PROFILE', 'Менің нәтижелерім', 'Талпыныстар тарихы, құзыреттер, жетістіктер, сертификат.') +
+        sect('#/profile', 'user', 'QADAM PROFILE', 'Менің профилім', 'Талпыныстар тарихы, құзыреттер, жетістіктер, сертификат.') +
       '</div>' +
 
       '<div class="row between" style="margin:26px 0 12px"><h2 style="margin:0">Арнайы ойын науқандары</h2>' +
