@@ -26,13 +26,15 @@ OUT = os.path.join(HERE, '..', '..', 'audio', 'dcv')
 TMP = os.path.join(HERE, 'tmp')
 os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
 MODEL = os.path.join(HERE, 'kk_KZ-issai-high.onnx')
+sys.path.insert(0, HERE)
+from kkstress import load, synth, write_wav
+VOICE = load(MODEL)
 ONLY = sys.argv[1:]   # мысалы: python dcv_lines.py 06 07 — тек осы файлдарды қайта жасау
 for n, sp, pitch, ls, text in LINES:
     if ONLY and n not in ONLY: continue
-    open(os.path.join(TMP, 'line.txt'), 'w', encoding='utf-8').write(text)
     raw = os.path.join(TMP, n + '_raw.wav'); wav = os.path.join(TMP, n + '.wav')
-    subprocess.run([PY, '-m', 'piper', '-m', MODEL, '-s', str(sp), '--length-scale', str(ls),
-                    '--sentence-silence', '0.25', '-i', os.path.join(TMP, 'line.txt'), '-f', raw], check=True, capture_output=True)
+    # екпін kkstress арқылы түзетіледі: соңғы буынға, шылаулар екпінсіз
+    write_wav(raw, *synth(VOICE, text, speaker=int(sp), length_scale=float(ls), sentence_silence=0.25))
     af = f'asetrate=22050*{pitch},aresample=44100,atempo={1/pitch:.4f},highpass=f=70,loudnorm=I=-18:TP=-1.5:LRA=7,adelay=150'
     subprocess.run([FF, '-y', '-loglevel', 'error', '-i', raw, '-af', af, '-ac', '1', '-ar', '44100', wav], check=True)
     subprocess.run([FF, '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '80k', os.path.join(OUT, n + '.mp3')], check=True)

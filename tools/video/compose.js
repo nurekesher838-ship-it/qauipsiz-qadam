@@ -64,7 +64,7 @@ const SCENES = [
     { shot: 'quiz_fb', d: 1.8, cam: [{ k: 'fb', pad: 200 }], hi: [{ k: 'fb', at: 0.2 }] },
     { shot: 'glossary', d: 0.9, cam: [{ r: 'full' }], cur: { k: 'card', at: 0.7, click: true } },
     { shot: 'glossary_flip', d: 'fill', cam: [{ r: 'full' }] }] },
-  { ch: 'Профиль', voice: 'N11', post: 0.3, beats: [
+  { ch: 'Нәтижелер', voice: 'N11', post: 0.3, beats: [
     { shot: 'profile', d: 3.4, cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 900, 1920, 1080] }] },
     { shot: 'certificate', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 420, 1920, 1080] }] }] },
   { ch: 'AMAN анықтамалығы', voice: 'N12', post: 0.3, subLeft: true, beats: [
@@ -248,13 +248,11 @@ function drawOutro(beat, t) {
   ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.globalAlpha = u;
   ctx.font = `800 132px ${FONT}`; ctx.fillText('AMAN QADAM', W / 2, 430 + (1 - u) * 30);
   ctx.font = `600 48px ${FONT}`; ctx.fillStyle = '#cfeefc'; ctx.fillText('Қауіпсіз байланыс әлемі', W / 2, 510);
-  const u2 = o3(clamp((t - beat.t0 - 0.5) / 0.9)); ctx.globalAlpha = u2;
-  ctx.font = `italic 600 58px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('Бір қадам. Бір шешім. Бір өмір.', W / 2, 640);
-  ctx.globalAlpha = o3(clamp((t - beat.t0 - 1.1) / 0.9)) * .9;
-  ctx.font = `500 32px ${FONT}`; ctx.fillStyle = '#cfeefc';
-  ctx.fillText('nurekesher838-ship-it.github.io/qauipsiz-qadam', W / 2, 760);
+  ctx.globalAlpha = o3(clamp((t - beat.t0 - 0.6) / 0.9)) * .9;
+  ctx.font = `500 34px ${FONT}`; ctx.fillStyle = '#cfeefc';
+  ctx.fillText('nurekesher838-ship-it.github.io/qauipsiz-qadam', W / 2, 640);
   ctx.font = `400 26px ${FONT}`;
-  ctx.fillText('«Қазақтелеком» АҚ байқауына арналған оқу жобасы · мемлекеттік тілде', W / 2, 808);
+  ctx.fillText('«Қазақтелеком» АҚ байқауына арналған оқу жобасы · мемлекеттік тілде', W / 2, 690);
   ctx.restore();
 }
 
