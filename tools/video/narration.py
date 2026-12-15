@@ -1,14 +1,11 @@
-"""Бейне-шолудың диктор мәтіні (сценарий: docs/PITCH.md) және оны офлайн синтездеу.
-Қозғалтқыш: Piper, дауыс kk_KZ-issai-high (4-дауыс, ISSAI KazakhTTS2 F1, CC-BY-4.0).
+"""Бейне-шолудың диктор мәтіні (сценарий: docs/PITCH.md) және оны синтездеу.
+Қозғалтқыш: Microsoft Neural TTS, дауыс kk-KZ-AigulNeural (edge-tts арқылы; синтез кезінде интернет керек).
 Іске қосу: python tools/video/narration.py  ->  tools/video/build/voice/N01.wav ... + durations.json"""
-import json, os, subprocess, sys, wave
-import imageio_ffmpeg
+import asyncio, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL = os.path.join(HERE, '..', 'tts', 'kk_KZ-issai-high.onnx')
 OUT = os.path.join(HERE, 'build', 'voice')
-FF = imageio_ffmpeg.get_ffmpeg_exe()
-SPEAKER = 4
+VOICE, RATE, PITCH = 'kk-KZ-AigulNeural', '+4%', '+0Hz'
 
 # (id, субтитр мәтіні, синтезге берілетін мәтін — ағылшынша атау қазақша оқылуы үшін)
 LINES = [
@@ -33,19 +30,19 @@ def speak_text(t):
     return t.replace('AMAN QADAM', 'Аман Қадам').replace('AMAN', 'Аман')
 
 
-if __name__ == '__main__':
+async def main():
     os.makedirs(OUT, exist_ok=True)
     sys.path.insert(0, os.path.join(HERE, '..', 'tts'))
-    from kkstress import load, synth, write_wav
-    VOICE = load(MODEL)
+    from dcv_lines import speak
     dur = {}
     for n, text in LINES:
-        raw = os.path.join(OUT, n + '_raw.wav'); wav = os.path.join(OUT, n + '.wav')
-        write_wav(raw, *synth(VOICE, speak_text(text), speaker=SPEAKER, length_scale=0.96, sentence_silence=0.28))
-        subprocess.run([FF, '-y', '-loglevel', 'error', '-i', raw, '-af', 'highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7',
-                        '-ac', '1', '-ar', '48000', wav], check=True)
-        with wave.open(wav) as w:
-            dur[n] = round(w.getnframes() / w.getframerate(), 3)
+        wav = os.path.join(OUT, n + '.wav')
+        d = await speak(speak_text(text), VOICE, RATE, PITCH, wav, 'highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7', sr=48000)
+        dur[n] = round(d, 3)
         print(n, dur[n])
     json.dump({'dur': dur, 'text': dict(LINES)}, open(os.path.join(OUT, 'durations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('total', round(sum(dur.values()), 1))
+
+
+if __name__ == '__main__':
+    asyncio.run(main())
