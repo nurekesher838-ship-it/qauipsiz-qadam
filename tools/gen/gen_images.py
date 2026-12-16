@@ -270,15 +270,11 @@ AUYL_SOUTH_SITE = (SOUTH_HOUSES + "Keep the yellow mini excavator, the worker in
                    "with its wires exactly where they are, fully visible." + KEEP_OBJ)
 AUYL_SOUTH_WORK = (SOUTH_HOUSES + "Keep the worker, the orange fiber optic cable, the trench, the soil heap and the orange "
                    "metal safety barriers along the trench exactly as they are, fully visible." + KEEP_OBJ)
+# 16.12 (7-нұсқа ескертулер): Астана тізімінен 5G, Шығыс тізімінен ауыл алынды — олардың көріністері де алынды
 REGION_BASE = {
-    "g5-astana-start": ("g5-start", G5_CITY, 3101, "img/m/g5/astana/start.jpg"),
-    "g5-astana-site": ("g5-site", G5_CITY, 3102, "img/m/g5/astana/site.jpg"),
     "g5-shygys-start": ("g5-start", G5_MOUNT_START, 3211, "img/m/g5/shygys/start.jpg"),
     "g5-shygys-site": ("g5-site", G5_MOUNT, 3202, "img/m/g5/shygys/site.jpg"),
     "g5-shygys-work": ("g5-work", G5_MOUNT_WORK, 3203, "img/m/g5/shygys/work.jpg"),
-    "auyl-shygys-start": ("auyl-start", AUYL_MOUNT, 3301, "img/m/auyl/shygys/start.jpg"),
-    "auyl-shygys-site": ("auyl-site", AUYL_MOUNT, 3302, "img/m/auyl/shygys/site.jpg"),
-    "auyl-shygys-work": ("auyl-work", AUYL_MOUNT, 3303, "img/m/auyl/shygys/work.jpg"),
     "auyl-ontustik-start": ("auyl-start", AUYL_SOUTH, 3401, "img/m/auyl/ontustik/start.jpg"),
     "auyl-ontustik-site": ("auyl-site", AUYL_SOUTH_SITE, 3412, "img/m/auyl/ontustik/site.jpg"),
     "auyl-ontustik-work": ("auyl-work", AUYL_SOUTH_WORK, 3413, "img/m/auyl/ontustik/work.jpg"),

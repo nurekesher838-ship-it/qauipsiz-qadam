@@ -21,16 +21,26 @@ export async function serve(root) {
 }
 
 export async function launch(w, h) {
-  const profile = path.join(process.env.TEMP || '.', 'aman-video-edge-' + process.pid);
-  const edge = spawn(EDGE, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run',
-    '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
-    '--disable-backgrounding-occluded-windows', '--disable-features=IntensiveWakeUpThrottling,CalculateNativeWinOcclusion', `--window-size=${w},${h}`, '--force-device-scale-factor=1', 'about:blank'],
-    { stdio: ['ignore', 'ignore', 'pipe'] });
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = '';
-    edge.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) resolve(m[1]); });
-    setTimeout(() => reject(new Error('Edge did not start: ' + buf)), 20000);
-  });
+  // Edge жаңартудан кейін қайта іске қосылмаса, headless режимде бірден жабылады — онда Chrome қолданылады
+  const browsers = [EDGE].concat(['C:/Program Files/Google/Chrome/Application/chrome.exe'].filter(f => fs.existsSync(f)));
+  let edge, wsUrl;
+  for (const exe of browsers) {
+    const profile = path.join(process.env.TEMP || '.', 'aman-video-' + path.basename(exe, '.exe') + '-' + process.pid);
+    edge = spawn(exe, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run',
+      '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
+      '--disable-backgrounding-occluded-windows', '--disable-features=IntensiveWakeUpThrottling,CalculateNativeWinOcclusion', `--window-size=${w},${h}`, '--force-device-scale-factor=1', 'about:blank'],
+      { stdio: ['ignore', 'ignore', 'pipe'] });
+    wsUrl = await new Promise((resolve) => {
+      let buf = '';
+      edge.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) resolve(m[1]); });
+      edge.on('exit', () => resolve(null));
+      setTimeout(() => resolve(null), 15000);
+    });
+    if (wsUrl) break;
+    try { edge.kill(); } catch { }
+    console.log('  браузер іске қосылмады:', exe);
+  }
+  if (!wsUrl) throw new Error('No headless browser started');
   const port = new URL(wsUrl).port;
   const page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page');
   const ws = new WebSocket(page.webSocketDebuggerUrl);

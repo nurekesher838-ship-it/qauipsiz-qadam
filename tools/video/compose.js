@@ -21,59 +21,70 @@ const DIR = 'build/';
 // Әр сахна: бөлім атауы, диктор жолы (voice), кадрлар тізбегі (beats).
 // beat: shot — кадр аты; d — ұзақтығы (сек) немесе 'fill'; cam — [бастапқы, соңғы] фокус;
 // cur — курсор: { k: нысан, at: басу уақыты (beat ішінде), click }; hi — белгіленетін нысандар.
+// 16.12.2026 — 7-нұсқа ескертулер бойынша жаңа сценарий: сәлемдесусіз; Әлем — алдымен мүмкіндіктер, содан кейін мысал;
+// миссия басынан аяғына дейін емес, негізгі тапсырмалар; диалог үш қадаммен; қалған бөлімдер мәзір ретімен бір сөйлеммен.
+// Уақыт диктор сөзіне байланады: until: 'сөз' — кадр осы сөзде аяқталады; at: { w: 'сөз' } — белгі/курсор осы сөзде.
+const TOP = { r: [0, 0, 1920, 1080] };
 const SCENES = [
-  { ch: 'AMAN QADAM', voice: 'N01', pre: 0.45, post: 0.5, beats: [
-    { shot: 'home', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [96, 40, 1728, 972] }], hi: [{ k: 'dirs', at: 6.2 }] }] },
-  { ch: 'Төрт бөлім', voice: 'N02', post: 0.3, beats: [
-    { shot: 'home', d: 'fill', cam: [{ r: [96, 40, 1728, 972] }, { k: 'sects', pad: 120, minW: 1920 }], hi: [{ k: 'sects', at: 1.6 }] }] },
-  { ch: 'Әлем', voice: 'N03', post: 0.3, beats: [
-    { shot: 'world', d: 2.6, cam: [{ r: 'full' }, { k: 'map', pad: 60 }], cur: { k: 'zone', at: 2.2, click: true } },
-    { shot: 'world_zone', d: 3.4, cam: [{ k: 'map', pad: 60 }, { r: 'full' }], hi: [{ k: 'card', at: 0.5 }], cur: { k: 'level', at: 3.0, click: true } },
-    { shot: 'world_level', d: 'fill', cam: [{ r: 'full' }, { k: 'params', pad: 140 }], hi: [{ k: 'level', at: 0.1 }] }] },
-  { ch: 'Әлем', voice: 'N04', post: 0.3, beats: [
-    { shot: 'world_level', d: 1.1, cam: [{ k: 'params', pad: 140 }], cur: { k: 'more', at: 0.9, click: true } },
-    { shot: 'world_more', d: 1.6, cam: [{ k: 'params', pad: 140 }], cur: { k: 'team', at: 1.3, click: true } },
-    { shot: 'world_team', d: 'fill', cam: [{ k: 'params', pad: 140 }, { r: 'full' }], hi: [{ k: 'team', at: 0.1 }], cur: { k: 'start', at: -0.25, click: true } }] },
-  { ch: 'Миссия · Деректер орталығы алқабы', voice: 'N05', post: 0.3, beats: [
-    { shot: 'brief', d: 1.4, cam: [{ r: 'full' }], cur: { k: 'go', at: 1.15, click: true } },
-    { shot: 'docs', d: 1.9, cam: [{ k: 'grid', pad: 40 }], cur: { k: 'a', at: 0.7, click: true }, cur2: [{ k: 'b', at: 1.15 }, { k: 'c', at: 1.65 }] },
-    { shot: 'docs_marked', d: 1.2, cam: [{ k: 'grid', pad: 40 }], hi: [{ k: 'a', at: 0 }, { k: 'b', at: 0 }, { k: 'c', at: 0 }] },
-    { shot: 'kit', d: 1.6, cam: [{ k: 'grid', pad: 40 }, { k: 'grid', pad: 80 }] },
-    { shot: 'contractor', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 260 }], hi: [{ k: 'say', at: 0.4 }] }] },
-  { ch: 'Қауіпті анықтау', voice: 'N06', post: 0.3, beats: [
-    { shot: 'inspect', d: 1.4, cam: [{ r: 'full' }, { k: 'scene', pad: 30 }], cur: { k: 'tr', at: 1.15, click: true } },
-    { shot: 'insp_t', d: 1.9, cam: [{ r: 'full' }], hi: [{ k: 'det', at: 0.1 }], cur: { k: 'mh', at: 1.6, click: true } },
-    { shot: 'insp_m', d: 1.7, cam: [{ r: 'full' }], hi: [{ k: 'mb', at: 0 }], cur: { k: 'mh', at: 1.4, click: true } },
-    { shot: 'insp_q', d: 1.7, cam: [{ r: 'full' }], hi: [{ k: 'qq', at: 0 }], cur: { k: 'mh', at: 1.4, click: true } },
-    { shot: 'insp_marked', d: 'fill', cam: [{ r: 'full' }, { k: 'objs', pad: 200 }], hi: [{ k: 'cnt', at: 0.2 }] }] },
-  { ch: 'Дауыс және диалог', voice: 'N06B', post: 0.2, beats: [
-    { shot: 'pressure', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 220 }], hi: [{ k: 'say', at: 0.5 }] }] },
-  { ch: 'Шешім · QADAM EFFECT', voice: 'ASKHAT', pre: 0.2, post: 0.3, beats: [
-    { shot: 'pressure', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 220 }], cur: { k: 'play', at: 0.55, click: true }, hi: [{ k: 'say', at: 0.7 }] }] },
-  { ch: 'Шешім · QADAM EFFECT', voice: 'N07', post: 0.3, beats: [
-    { shot: 'pressure', d: 1.5, cam: [{ k: 'say', pad: 220 }, { k: 'choices', pad: 160 }], cur: { k: 'ok', at: 1.25, click: true } },
-    { shot: 'pressure_fb', d: 'fill', cam: [{ k: 'effect', pad: 120 }, { k: 'effect', pad: 70 }], hi: [{ k: 'effect', at: 0.4 }, { k: 'rule', at: 2.2 }] }] },
-  { ch: 'Электр қауіпсіздігі', voice: 'N08', post: 0.3, beats: [
-    { shot: 'switch', d: 2.6, cam: [{ r: 'full' }, { k: 'choices', pad: 200 }], hi: [{ k: 'say', at: 0.2 }], cur: { k: 'ok', at: 2.3, click: true } },
-    { shot: 'switch_fb', d: 'fill', cam: [{ k: 'effect', pad: 110 }], hi: [{ k: 'rule', at: 0.6 }] }] },
-  { ch: 'Ауысым қорытындысы · Бақылау', voice: 'N09', post: 0.3, beats: [
-    { shot: 'debrief', d: 3.4, cam: [{ r: [0, 0, 1920, 1080] }, { k: 'risk', pad: 200, minW: 1920 }], hi: [{ k: 'ring', at: 0.3 }], cur: { k: 'card', at: 3.1, click: true } },
-    { shot: 'card_form', d: 2.4, cam: [{ r: 'full' }], cur: { k: 'save', at: 2.1, click: true } },
-    { shot: 'journal', d: 'fill', cam: [{ r: 'full' }], hi: [{ k: 'first', at: 0.2 }] }] },
-  { ch: 'Академия', voice: 'N10', post: 0.3, beats: [
-    { shot: 'academy', d: 1.4, cam: [{ r: 'full' }] },
-    { shot: 'quiz_q', d: 1.6, cam: [{ r: 'full' }], cur: { k: 'ok', at: 1.3, click: true } },
-    { shot: 'quiz_fb', d: 1.8, cam: [{ k: 'fb', pad: 200 }], hi: [{ k: 'fb', at: 0.2 }] },
-    { shot: 'glossary', d: 0.9, cam: [{ r: 'full' }], cur: { k: 'card', at: 0.7, click: true } },
+  { ch: 'AMAN QADAM', voice: 'N01', pre: 0.45, post: 0.6, beats: [
+    { intro: true, d: 1.4 },
+    { shot: 'home', d: 'fill', cam: [{ r: [96, 40, 1728, 972] }, { k: 'sects', pad: 140, minW: 1920 }],
+      hi: [{ k: 's1', at: { w: 'Әлем' }, to: { w: 'Академия' } }, { k: 's2', at: { w: 'Академия' }, to: { w: 'Бақылау' } },
+           { k: 's3', at: { w: 'Бақылау' }, to: { w: '«Менің' } }, { k: 's4', at: { w: '«Менің' } }] }] },
+  { ch: 'Әлем', voice: 'N02', beats: [
+    { shot: 'world', until: 'басқа', cam: [TOP], hi: [{ k: 'map', at: { w: 'аймақты' }, to: { w: 'жұмыс' } }, { k: 'camps', at: { w: 'жұмыс' }, to: { w: 'мамандықты' } },
+      { k: 'role', at: { w: 'мамандықты' }, to: { w: 'басқа' } }, { k: 'level', at: { w: 'қиындықты' }, to: { w: 'басқа' } }], cur: { k: 'more', at: -0.15, click: true } },
+    { shot: 'world_more', d: 1.9, cam: [TOP], hi: [{ k: 'moreIn', at: 0.1 }], cur: { k: 'more', at: 1.7, click: true } },
+    { shot: 'world', d: 'fill', cam: [TOP] }] },
+  { ch: 'Әлем · мысал', voice: 'N03', beats: [
+    { shot: 'world', until: 'деректер', cam: [TOP, { r: [0, 180, 1920, 1080] }], cur: { k: 'zone', at: { w: 'Павлодар' }, click: true } },
+    { shot: 'world_zone', d: 0.9, cam: [{ r: [0, 180, 1920, 1080] }], cur: { k: 'card', at: 0.6, click: true }, hi: [{ k: 'card', at: 0.75 }] },
+    { shot: 'world_sel', d: 'fill', cam: [{ r: [0, 180, 1920, 1080] }], hi: [{ k: 'params', at: { w: 'мамандық,' } }],
+      cur: { k: 'params', at: { w: 'мамандық,' }, click: false }, cur2: [{ k: 'start', at: -0.35 }] }] },
+  { ch: 'Миссия · дайындық', voice: 'N04', beats: [
+    { shot: 'brief', until: 'Алдымен', cam: [{ r: 'full' }], hi: [{ k: 'dots', at: 0.3 }], cur: { k: 'go', at: -0.3, click: true } },
+    { shot: 'docs', d: 0.7, cam: [{ k: 'grid', pad: 40 }] },
+    { shot: 'docs_marked', until: 'ЖҚҚ-ны', cam: [{ k: 'grid', pad: 40 }], hi: [{ k: 'grid', at: 0.3 }], cur: { k: 'check', at: -0.3, click: true } },
+    { shot: 'kit_marked', d: 'fill', cam: [{ k: 'grid', pad: 40 }], hi: [{ k: 'grid', at: 0.2 }], cur: { k: 'check', at: -0.4, click: true } }] },
+  { ch: 'Миссия · нысанда', voice: 'N05', beats: [
+    { shot: 'arrive', d: 'fill', cam: [{ r: 'full' }, { k: 'choices', pad: 160 }], hi: [{ k: 'ok', at: { w: 'дұрыс' } }], cur: { k: 'ok', at: { w: 'алдымен' }, click: true } }] },
+  { ch: 'Қауіпті анықтау', voice: 'N06', beats: [
+    { shot: 'inspect', until: 'траншеяны', cam: [{ r: 'full' }, { k: 'scene', pad: 30 }], cur: { k: 'tr', at: -0.2, click: true } },
+    { shot: 'insp_t', until: 'мінбарды', cam: [{ r: 'full' }], hi: [{ k: 'det', at: 0.1 }], cur: { k: 'mb', at: -0.2, click: true } },
+    { shot: 'insp_m', until: 'электр', cam: [{ r: 'full' }], hi: [{ k: 'det', at: 0.1 }], cur: { k: 'qq', at: -0.2, click: true } },
+    { shot: 'insp_q', d: 1.3, cam: [{ r: 'full' }], hi: [{ k: 'det', at: 0.1 }], cur: { k: 'mh', at: 1.0, click: true } },
+    { shot: 'insp_marked', d: 'fill', cam: [{ r: 'full' }, { k: 'scene', pad: 30 }], hi: [{ k: 'cnt', at: 0.2 }] }] },
+  { ch: 'Шешім · диалог', voice: 'N07', beats: [
+    { shot: 'pressure', d: 'fill', cam: [{ r: 'full' }, { k: 'say', pad: 220 }], hi: [{ k: 'sit', at: 0.2, to: { w: 'Асхат' } }, { k: 'say', at: { w: 'Асхат' } }, { k: 'choices', at: { w: 'Не' } }] }] },
+  { ch: 'Шешім · диалог', voice: 'N08', beats: [
+    { shot: 'pressure', d: 'fill', cam: [{ k: 'say', pad: 220 }], hi: [{ k: 'say', at: 0 }], cur: { k: 'play', at: { w: 'қосып,' }, click: true } }] },
+  { ch: 'Шешім · диалог', voice: 'ASKHAT', pre: 0.15, post: 0.25, beats: [
+    { shot: 'pressure', d: 'fill', cam: [{ k: 'say', pad: 220 }, { k: 'say', pad: 160 }], hi: [{ k: 'say', at: 0 }] }] },
+  { ch: 'Шешім · QADAM EFFECT', voice: 'N09', post: 1.2, beats: [
+    { shot: 'pressure', d: 1.3, cam: [{ k: 'say', pad: 220 }, { k: 'choices', pad: 160 }], hi: [{ k: 'ok', at: 0.2 }], cur: { k: 'ok', at: 1.0, click: true } },
+    { shot: 'pressure_fb', d: 'fill', cam: [{ k: 'effect', pad: 120 }, { k: 'effect', pad: 70 }], hi: [{ k: 'effect', at: 0.3 }, { k: 'rule', at: { w: 'ережені' } }] }] },
+  { ch: 'Қалған кезеңдер · қорытынды', voice: 'N10', pre: 1.2, post: 1.6, beats: [
+    { shot: 'step_scaffold', d: 1.5, cam: [{ r: 'full' }], hi: [{ k: 'ok', at: 0.3 }], cur: { k: 'ok', at: 1.05, click: true } },
+    { shot: 'step_lockout', d: 1.5, cam: [{ r: 'full' }], hi: [{ k: 'ok', at: 0.3 }], cur: { k: 'ok', at: 1.05, click: true } },
+    { shot: 'step_fiber', until: 'қорытындыда', cam: [{ r: 'full' }], hi: [{ k: 'ok', at: 0.3 }], cur: { k: 'ok', at: 1.05, click: true } },
+    { shot: 'debrief', until: 'шешімдер', cam: [{ k: 'top', pad: 60, minW: 1920 }, { k: 'skills', pad: 80, minW: 1920 }], hi: [{ k: 'skills', at: { w: 'құзыреттер' } }] },
+    // сол бетпен камера құзыреттерден шешімдер журналына сырғиды (екі кадр бір-біріне қабаттаспайды)
+    { shot: 'debrief', d: 'fill', noFade: true, cam: [{ k: 'skills', pad: 80, minW: 1920 }, { k: 'journal', pad: 30, minW: 1920 }], hi: [{ k: 'journal', at: 1.4 }] }] },
+  { ch: 'Академия', voice: 'N11', beats: [
+    { shot: 'academy', d: 1.0, cam: [{ r: 'full' }] },
+    { shot: 'quiz_q', d: 1.0, cam: [{ r: 'full' }], cur: { k: 'ok', at: 0.75, click: true } },
+    { shot: 'quiz_fb', d: 1.1, cam: [{ k: 'fb', pad: 200 }], hi: [{ k: 'fb', at: 0.1 }] },
     { shot: 'glossary_flip', d: 'fill', cam: [{ r: 'full' }] }] },
-  { ch: 'Менің бейінім', voice: 'N11', post: 0.3, beats: [
-    { shot: 'profile', d: 3.4, cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 900, 1920, 1080] }] },
-    { shot: 'certificate', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 420, 1920, 1080] }] }] },
-  { ch: 'AMAN анықтамалығы', voice: 'N12', post: 0.3, subLeft: true, beats: [
-    { shot: 'aman_open', d: 1.5, cam: [{ r: 'full' }, { k: 'panel', pad: 60 }], cur: { k: 'input', at: 0.6, click: true }, type: { k: 'input', text: 'наряд-рұқсат', from: 0.7, to: 1.4 } },
-    { shot: 'aman_ans', d: 'fill', cam: [{ k: 'panel', pad: 60 }], hi: [{ k: 'log', at: 0.3 }] }] },
-  { ch: 'Телефонда да', voice: 'N13', post: 0.3, beats: [{ phone: ['phone_home', 'phone_world'], d: 'fill' }] },
-  { ch: '', voice: 'N14', pre: 0.2, post: 1.1, beats: [{ outro: true, d: 'fill' }] },
+  { ch: 'Бақылау', voice: 'N12', beats: [
+    { shot: 'journal', d: 'fill', cam: [{ r: 'full' }, { k: 'first', pad: 160, minW: 1920 }], hi: [{ k: 'first', at: 0.4 }] }] },
+  { ch: 'Менің бейінім', voice: 'N13', beats: [
+    { shot: 'profile', until: 'сертификат', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 900, 1920, 1080] }] },
+    { shot: 'certificate', d: 'fill', cam: [{ r: [0, 0, 1920, 1080] }, { r: [0, 300, 1920, 1080] }] }] },
+  { ch: 'AMAN анықтамалығы', voice: 'N14', subLeft: true, beats: [
+    { shot: 'aman_open', d: 1.2, cam: [{ r: 'full' }, { k: 'panel', pad: 60 }], cur: { k: 'input', at: 0.4, click: true }, type: { k: 'input', text: 'наряд-рұқсат', from: 0.45, to: 1.1 } },
+    { shot: 'aman_ans', d: 'fill', cam: [{ k: 'panel', pad: 60 }], hi: [{ k: 'log', at: 0.2 }] }] },
+  { ch: 'Телефонда да', voice: 'N15', beats: [{ phone: ['phone_home', 'phone_world'], d: 'fill' }] },
+  { ch: '', voice: 'N16', pre: 0.2, post: 1.1, beats: [{ outro: true, d: 'fill' }] },
 ];
 
 // ------------------------------------------------------------------ жүктеу
@@ -83,7 +94,7 @@ window.ready = (async () => {
   const shots = await (await fetch(DIR + 'shots.json')).json();
   shots.forEach(s => { SHOTS[s.name] = s; });
   VO = await (await fetch(DIR + 'voice/durations.json')).json();
-  ASKHAT = await new Promise(r => { const a = new Audio('../../audio/dcv/03.mp3'); a.onloadedmetadata = () => r(a.duration); a.onerror = () => r(10.4); });
+  ASKHAT = VO.dur.ASKHAT;
   await Promise.all(shots.map(async s => { IMG[s.name] = await loadImg(DIR + 'shots/' + s.file); }));
   IMG.hero = await loadImg('../../img/hero.jpg');
   build();
@@ -93,8 +104,14 @@ window.ready = (async () => {
 // ------------------------------------------------------------------ уақыт кестесі
 let TL = [], TOTAL = 0, CUES = [], CURSOR = [];
 function voiceDur(id) { return id === 'ASKHAT' ? ASKHAT : VO.dur[id]; }
+// сөздің диктор жолындағы шамамен уақыты (мәтіндегі орнына пропорционал)
+function wordTime(id, w) {
+  const txt = voiceText(id); const i = txt.indexOf(w);
+  if (i < 0) { console.warn('no word', id, w); return 0; }
+  return voiceDur(id) * i / txt.length;
+}
 function voiceText(id) {
-  if (id === 'ASKHAT') return 'Асхат: «Мінбар дайын тұр ғой. Мен шығып, кабельді қабырғадағы тесіктен өткізе салайын — бес минуттық жұмыс. Қоршауын іздеп жүрсек, күн батады.»';
+  if (id === 'ASKHAT') return 'Асхат: «Мінбар дайын тұр ғой. Мен шығып, кабельді қабырғадағы тесіктен өткізе салайын — бес минуттық жұмыс…»';
   return VO.text[id];
 }
 
@@ -126,14 +143,17 @@ function build() {
     const vd = voiceDur(sc.voice);
     const pre = sc.pre == null ? 0.25 : sc.pre;
     const dur = pre + vd + (sc.post || 0.3);
-    const fixed = sc.beats.reduce((a, b) => a + (b.d === 'fill' ? 0 : b.d), 0);
-    const fills = sc.beats.filter(b => b.d === 'fill').length;
-    const fillD = Math.max(1.2, (dur - fixed) / Math.max(1, fills));
     const scene = { t0: t, ch: sc.ch, subLeft: !!sc.subLeft, beats: [], voice: sc.voice, v0: t + pre, v1: t + pre + vd };
-    CUES.push({ t: scene.v0, src: sc.voice === 'ASKHAT' ? 'audio/dcv/03.mp3' : 'tools/video/build/voice/' + sc.voice + '.wav', kind: sc.voice === 'ASKHAT' ? 'line' : 'voice' });
+    CUES.push({ t: scene.v0, src: 'tools/video/build/voice/' + sc.voice + '.wav', kind: sc.voice === 'ASKHAT' ? 'line' : 'voice' });
+    // кадр ұзақтығы: сан, until (сөзде аяқталады) немесе 'fill' (тек соңғы кадр — сахнаның қалған уақыты)
+    const W_AT = w => scene.v0 + wordTime(sc.voice, w);
     let bt = t;
     for (const b of sc.beats) {
-      const d = b.d === 'fill' ? fillD : b.d;
+      const d = b.d === 'fill' ? Math.max(1.2, t + dur - bt) : b.until ? Math.max(0.6, W_AT(b.until) - bt) : b.d;
+      const rel = v => (v && typeof v === 'object' && v.w ? W_AT(v.w) - bt : v);
+      b.hi = (b.hi || []).map(h => Object.assign({}, h, { at: rel(h.at), to: h.to == null ? undefined : rel(h.to) }));
+      if (b.cur) b.cur = Object.assign({}, b.cur, { at: rel(b.cur.at) });
+      if (b.cur2) b.cur2 = b.cur2.map(c => Object.assign({}, c, { at: rel(c.at) }));
       const beat = Object.assign({}, b, { t0: bt, t1: bt + d });
       if (b.shot) {
         beat.c0 = focusRect(b.shot, b.cam[0]);
@@ -191,7 +211,9 @@ function drawShot(beat, t, alpha) {
   // белгілеу
   for (const h of beat.hi || []) {
     const tr = s.t[h.k]; if (!tr) continue;
-    const u = clamp((t - beat.t0 - h.at) / 0.35); if (u <= 0) continue;
+    let u = clamp((t - beat.t0 - h.at) / 0.35);
+    if (h.to != null) u = Math.min(u, clamp(1 - (t - beat.t0 - h.to) / 0.3));
+    if (u <= 0) continue;
     const e = o3(u), pad = 10 + (1 - e) * 26;
     const x = (tr[0] - c[0]) * k - pad, y = (tr[1] - c[1]) * k - pad, w = tr[2] * k + pad * 2, hh = tr[3] * k + pad * 2;
     ctx.save(); ctx.globalAlpha = alpha * e;
@@ -250,11 +272,11 @@ function drawOutro(beat, t) {
   ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.globalAlpha = u;
   ctx.font = `800 132px ${FONT}`; ctx.fillText('AMAN QADAM', W / 2, 430 + (1 - u) * 30);
   ctx.font = `600 48px ${FONT}`; ctx.fillStyle = '#cfeefc'; ctx.fillText('Қауіпсіз байланыс әлемі', W / 2, 510);
-  ctx.globalAlpha = o3(clamp((t - beat.t0 - 0.6) / 0.9)) * .9;
-  ctx.font = `500 34px ${FONT}`; ctx.fillStyle = '#cfeefc';
-  ctx.fillText('nurekesher838-ship-it.github.io/qauipsiz-qadam', W / 2, 640);
-  ctx.font = `400 26px ${FONT}`;
-  ctx.fillText('«Қазақтелеком» АҚ байқауына арналған оқу жобасы · мемлекеттік тілде', W / 2, 690);
+  if (!beat.intro) {   // соңғы кадр: мекенжайсыз, тек жоба туралы жол
+    ctx.globalAlpha = o3(clamp((t - beat.t0 - 0.6) / 0.9)) * .9;
+    ctx.font = `400 28px ${FONT}`; ctx.fillStyle = '#cfeefc';
+    ctx.fillText('«Қазақтелеком» АҚ байқауына арналған оқу жобасы · мемлекеттік тілде', W / 2, 640);
+  }
   ctx.restore();
 }
 
@@ -347,13 +369,13 @@ window.renderFrame = function (f) {
   const beat = sc.beats[bi < 0 ? sc.beats.length - 1 : bi];
   // алдыңғы кадрмен жұмсақ ауысу
   const all = TL.flatMap(s => s.beats); const gi = all.indexOf(beat); const prev = all[gi - 1];
-  const fade = prev ? clamp((t - beat.t0) / XF) : 1;
-  const draw = (b, tt, a) => { if (b.shot) drawShot(b, tt, a); else if (b.phone) { ctx.globalAlpha = a; drawPhone(b, tt); ctx.globalAlpha = 1; } else if (b.outro) { ctx.globalAlpha = a; drawOutro(b, tt); ctx.globalAlpha = 1; } };
+  const fade = prev && !beat.noFade ? clamp((t - beat.t0) / XF) : 1;
+  const draw = (b, tt, a) => { if (b.shot) drawShot(b, tt, a); else if (b.phone) { ctx.globalAlpha = a; drawPhone(b, tt); ctx.globalAlpha = 1; } else if (b.outro || b.intro) { ctx.globalAlpha = a; drawOutro(b, tt); ctx.globalAlpha = 1; } };
   if (fade < 1 && prev) draw(prev, prev.t1 - 0.001, 1);
   draw(beat, t, fade);
   const uiShot = !!beat.shot;
   if (uiShot) drawCursor(t, 1);
-  if (!beat.outro) drawLower(sc, t);
+  if (!beat.outro && !beat.intro) drawLower(sc, t);
   // басы мен соңы
   if (t < 0.6) { ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.6})`; ctx.fillRect(0, 0, W, H); }
   if (t > TOTAL - 0.8) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - (TOTAL - 0.8)) / 0.8)})`; ctx.fillRect(0, 0, W, H); }

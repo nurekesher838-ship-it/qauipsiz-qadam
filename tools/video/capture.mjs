@@ -11,7 +11,7 @@ const ROOT = path.resolve(HERE, '..', '..');
 const OUT = path.join(HERE, 'build', 'shots');
 fs.mkdirSync(OUT, { recursive: true });
 const CW = 1600, CH = 900, DPR = 1.2;          // CSS пиксель -> 1920x1080 кадр (браузер масштабы 120 %)
-const PARAMS = { role: 'montaj', preset: 'jaz_kun', level: 'orta', team: 'merdiger' };
+// 16.12 (7-нұсқа): бейнеде барлық параметр әдепкі күйде — мамандық, «Жазғы күн», қиындық «Бастапқы», тәжірибелі бригада
 
 const HELPERS = `window.V = (function () {
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -29,7 +29,7 @@ const HELPERS = `window.V = (function () {
     await wait(150);
   }
   function set(sel, v) { var e = $(sel); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }
-  var ctx = { role: 'montaj', season: 'jaz', weather: 'ashyq', time: 'kun', team: 'merdiger', level: 'orta', mode: 'oqu' };
+  var ctx = { role: 'montaj', season: 'jaz', weather: 'ashyq', time: 'kun', team: 'tajiribeli', level: 'bastapqy', mode: 'oqu' };
   function step() {
     var h = document.querySelector('.m-panel h2'); if (!h) return null;
     return DATA.world.missions.dcv.steps.filter(function (s) { return s.title === h.textContent && App.World.match(s.when, ctx); })[0] || null;
@@ -143,88 +143,88 @@ try {
   await js("var st = document.createElement('style'); st.textContent = 'body.cap-full .aman { display: none !important; } #toasts { display: none !important; } .flash-inner, .flash-inner * { transition: none !important; } #view *, #view *::before, #view *::after, .aman * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; } *, *::before, *::after { caret-color: transparent !important; }'; document.head.appendChild(st);");
   await evaluate('V.imgs()');
 
-  // 1. Басты бет
-  await shot('home', { hero: '.hero2', sects: '.sects', world: 'header.top a[href="#/world"]', dirs: '.hero2-dirs' }, { full: true });
+  // 1. Басты бет: бөлімдердің плиткалары мәзір ретімен белгіленеді
+  await shot('home', { hero: '.hero2', sects: '.sects', s1: '.sects .sect:nth-child(1)', s2: '.sects .sect:nth-child(2)', s3: '.sects .sect:nth-child(3)', s4: '.sects .sect:nth-child(4)' }, { full: true });
 
-  // 2. Әлем: карта -> Екібастұз -> параметрлер
+  // 2. Әлем: таңдау мүмкіндіктері (карта → науқандар тізімі → параметрлер → қосымша баптаулар), ештеңе таңдалмайды
   await go('#/world');
-  await shot('world', { zone: '.map-zone[data-zone=ekibastuz] .dot', map: '.w-map' });
-  await js("V.$('.map-zone[data-zone=ekibastuz]').dispatchEvent(new MouseEvent('click', { bubbles: true })); await V.wait(300);");
-  await shot('world_zone', { card: '.camp[data-camp=dcv]', role: '[data-param=role]', preset: '#preset', level: '[data-param=level]', params: '.w-params', side: '#wSide' });
-  await js("V.set('[data-param=role]', 'montaj'); await V.wait(80); V.set('#preset', 'jaz_kun'); await V.wait(80); V.set('[data-param=level]', 'orta'); await V.wait(150);");
-  await shot('world_level', { level: '[data-param=level]', more: '.param-more summary', params: '.w-params' });
+  const W0 = { map: '.w-map', zone: '.map-zone[data-zone=ekibastuz] .dot', camps: '.camps', card: '.camp[data-camp=dcv]', params: '.w-params', role: '[data-param=role]', level: '[data-param=level]', more: '.param-more summary', start: '#wSide a.btn.primary', side: '#wSide' };
+  await shot('world', W0, { full: true });
   await js("V.$('.param-more summary').click(); await V.wait(200);");
-  await shot('world_more', { team: '[data-param=team]', params: '.w-params' });
-  await js("V.set('[data-param=team]', 'merdiger'); await V.wait(200);");
-  await shot('world_team', { team: '[data-param=team]', start: '#wSide a.btn.primary', side: '#wSide' });
+  await shot('world_more', Object.assign({ moreIn: '.param-more-in' }, W0), { full: true });
+  await js("V.$('.param-more summary').click(); await V.wait(200);");
 
-  // 3. Миссия
+  // 3. Мысал: Павлодар облысы → «Деректер орталығы алқабы», параметрлер әдепкі → «Миссияны бастау»
+  await js("V.$('.map-zone[data-zone=ekibastuz]').dispatchEvent(new MouseEvent('click', { bubbles: true })); await V.wait(300);");
+  await shot('world_zone', W0, { full: true });
+  await js("V.$('.camp[data-camp=dcv]').click(); await V.wait(300);");
+  await shot('world_sel', W0, { full: true });
+
+  // 4. Миссия: кезеңдер жолағы → тапсырма → құжаттар мен ЖҚҚ
   await js("V.$('#wSide a.btn.primary').click(); await V.wait(600);");
   await evaluate('V.imgs()');
   await dump('brief');
-  await shot('brief', { go: '#go', scene: '.m-scene', panel: '.m-panel' });
+  await shot('brief', { go: '#go', dots: '.m-dots', scene: '.m-scene', panel: '.m-panel' });
   await js("V.$('#go').click(); await V.wait(400);");
   await dump('docs');
-  await shot('docs', { a: '.ppe-item[data-id=naryad]', b: '.ppe-item[data-id=nusqama]', c: '.ppe-item[data-id=merdiger]', grid: '.ppe-grid' }, { scrollTo: '.m-panel', block: 'start' });
-  await js("V.pickRight(['naryad', 'nusqama', 'merdiger']); await V.wait(200);");
-  await shot('docs_marked', { a: '.ppe-item[data-id=naryad]', b: '.ppe-item[data-id=nusqama]', c: '.ppe-item[data-id=merdiger]', check: '#check' }, { scrollTo: '.m-panel', block: 'start' });
-  await js("V.pickRight(); V.$('#check').click(); await V.wait(400);");
-  await js("V.$('#go').click(); await V.wait(400);");
-  await dump('kit');
+  await shot('docs', { grid: '.ppe-grid', check: '#check' }, { scrollTo: '.m-panel', block: 'start' });
   await js("V.pickRight(); await V.wait(200);");
-  await shot('kit', { grid: '.ppe-grid', check: '#check' }, { scrollTo: '.m-panel', block: 'start' });
+  await shot('docs_marked', { grid: '.ppe-grid', check: '#check' }, { scrollTo: '.m-panel', block: 'start' });
   await js("V.$('#check').click(); await V.wait(400); V.$('#go').click(); await V.wait(400);");
+  await js("V.pickRight(); await V.wait(200);");
+  await shot('kit_marked', { grid: '.ppe-grid', check: '#check' }, { scrollTo: '.m-panel', block: 'start' });
+  await js("V.$('#check').click(); await V.wait(400); V.$('#go').click(); await V.wait(400);");
+
+  // 5. Нысанға келу: дұрыс жауап
   await dump('arrive');
-  await shot('arrive', { say: '.say', play: '.say-play' });
-  await js("await V.advance(); await V.advance();");
-  await dump('contractor');
-  await shot('contractor', { say: '.say', play: '.say-play', choices: '.choices' });
-  await js("await V.advance(); await V.advance();");
-  await dump('inspect');
+  await js("V.okBtn().classList.add('__ok'); return true;");
+  await shot('arrive', { ok: '.choice.__ok', choices: '.choices', panel: '.m-panel', say: '.say' }, { scrollTo: '.choices', block: 'end' });
+  await js("V.$('.choice.__ok').click(); await V.wait(400); V.$('#go').click(); await V.wait(400);");
+
+  // 6. Қауіпті анықтау: траншея, мінбар, электр қалқаны
   await evaluate('V.imgs()');
+  await dump('inspect');
   await shot('inspect', { tr: '.spot[data-id=transheya]', mb: '.spot[data-id=minbar]', qq: '.spot[data-id=qalqan]', scene: '.m-scene', panel: '.m-panel' });
   await js("V.$('.spot[data-id=transheya]').click(); await V.wait(150);");
-  await shot('insp_t', { mh: '#mH', det: '#det', tr: '.spot[data-id=transheya]' });
+  await shot('insp_t', { mh: '#mH', det: '#det', tr: '.spot[data-id=transheya]', mb: '.spot[data-id=minbar]' });
   await js("V.$('#mH').click(); await V.wait(150); V.$('.spot[data-id=minbar]').click(); await V.wait(150);");
-  await shot('insp_m', { mh: '#mH', det: '#det', mb: '.spot[data-id=minbar]' });
+  await shot('insp_m', { mh: '#mH', det: '#det', mb: '.spot[data-id=minbar]', qq: '.spot[data-id=qalqan]' });
   await js("V.$('#mH').click(); await V.wait(150); V.$('.spot[data-id=qalqan]').click(); await V.wait(150);");
   await shot('insp_q', { mh: '#mH', det: '#det', qq: '.spot[data-id=qalqan]' });
   await js("V.$('#mH').click(); await V.wait(150);");
-  await shot('insp_marked', { done: '#done', objs: '#objs', cnt: '#cHaz' });
-  await js("await V.markAll(); V.$('#done').click(); await V.wait(200); if (V.$('#done')) V.$('#done').click(); await V.wait(400);");
-  await dump('inspect result');
-  await shot('insp_res', { go: '#go', panel: '.m-panel' });
-  await js("V.$('#go').click(); await V.wait(400);");
-  for (let i = 0; i < 6; i++) {
-    const t = await evaluate("(V.step() || {}).id || ''");
-    if (t === 'pressure') break;
-    await evaluate('V.advance()');
-  }
+  await shot('insp_marked', { objs: '#objs', cnt: '#cHaz', scene: '.m-scene' });
+  await js("await V.markAll(); V.$('#done').click(); await V.wait(200); if (V.$('#done')) V.$('#done').click(); await V.wait(400); V.$('#go').click(); await V.wait(400);");
+
+  // 7–10. Диалог: Асхаттың ұсынысы → «Тыңдау» → «Тоқта» → салдары мен ережесі
   await dump('pressure');
   await js("V.okBtn().classList.add('__ok'); return true;");
-  await shot('pressure', { say: '.say', play: '.say-play', ok: '.choice.__ok', choices: '.choices' });
+  await shot('pressure', { say: '.say', play: '.say-play', ok: '.choice.__ok', choices: '.choices', sit: '.m-panel .situation, .m-panel p' });
   await js("V.$('.choice.__ok').click(); await V.wait(400);");
   await shot('pressure_fb', { effect: '#fb .effect', rule: '#fb .rule', picked: '.choice.picked', go: '#fb #go' }, { scrollTo: '#fb .effect', block: 'end' });
   await js("V.$('#go').click(); await V.wait(400);");
-  for (let i = 0; i < 8; i++) {
-    const t = await evaluate("(V.step() || {}).id || ''");
-    if (t === 'switch') break;
-    await evaluate('V.advance()');
+
+  // 11. Қалған кезеңдер: әр тапсырмада дұрыс нұсқа, содан кейін ауысым қорытындысы
+  for (let i = 0; i < 12; i++) {
+    const id = await evaluate("(V.step() || {}).id || ''");
+    const isChoice = await evaluate("!!document.querySelector('.choice:not([disabled])')");
+    if (isChoice && ['scaffold', 'lockout', 'fiber'].includes(id)) {
+      await js("V.okBtn().classList.add('__ok'); return true;");
+      await shot('step_' + id, { ok: '.choice.__ok', choices: '.choices', panel: '.m-panel' }, { scrollTo: '.choices', block: 'end' });
+    }
+    const r = await evaluate('V.advance()');
+    if (!r) break;
   }
-  await dump('switch');
-  await js("V.okBtn().classList.add('__ok'); return true;");
-  await shot('switch', { say: '.say', ok: '.choice.__ok', choices: '.choices' });
-  await js("V.$('.choice.__ok').click(); await V.wait(400);");
-  await shot('switch_fb', { effect: '#fb .effect', rule: '#fb .rule' }, { scrollTo: '#fb .effect', block: 'end' });
-  for (let i = 0; i < 14; i++) { const r = await evaluate('V.advance()'); if (!r) break; }
   await sleep(500);
   await dump('debrief');
-  await shot('debrief', { ring: '.result-ring', card: '[data-card="0"]', risk: '.risk-list', skills: '.m-panel' }, { full: true });
+  await js(`[].slice.call(document.querySelectorAll('#view h2.section-title')).forEach(function (h) {
+      var t = h.textContent;
+      if (t.indexOf('Құзыреттер бойынша') !== -1) { h.classList.add('__skillsH'); h.nextElementSibling.classList.add('__skills'); }
+      if (t.indexOf('Шешімдер журналы') !== -1) { h.classList.add('__journalH'); h.nextElementSibling.classList.add('__journal'); }
+    }); return true;`);
+  await shot('debrief', { ring: '.result-ring', top: '#view .play .card.center', skills: '.__skills', skillsH: '.__skillsH', journal: '.__journal', journalH: '.__journalH' }, { full: true });
 
-  // 4. Бақылау: карточка
+  // Бақылау сахнасы үшін миссиядағы қауіп карточкасы алдын ала сақталады (бейнеде карточка жасау көрсетілмейді)
   await js("V.$('[data-card=\"0\"]').click(); await V.wait(500);");
-  await dump('card');
-  await shot('card_form', { save: '#save', form: '#view .card' });
   await js("V.$('#save').click(); await V.wait(500);");
   await dump('journal');
   await shot('journal', { first: '#view .card' });
