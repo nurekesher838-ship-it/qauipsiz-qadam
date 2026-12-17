@@ -1,6 +1,7 @@
 // compose.html сахнасын кадрма-кадр headless Edge-те салып, ffmpeg-ке береді.
 // node tools/video/render.mjs stills <t1,t2,...>      -> build/stills/*.jpg (тексеруге)
 // node tools/video/render.mjs video <ffmpeg.exe>        -> build/picture.mp4 (дыбыссыз) және build/cues.json
+// node tools/video/render.mjs master <ffmpeg.exe>       -> build/picture_master.mp4: кадрлар PNG (шығынсыз), CRF 12, теледидар ауқымы
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -32,13 +33,18 @@ try {
       const f = Math.round(parseFloat(s) * FPS);
       fs.writeFileSync(path.join(dir, `t${String(s).padStart(6, '0')}.jpg`), await grab(f));
     }
-  } else if (mode === 'video') {
-    const out = path.join(BUILD, 'picture.mp4');
-    const ff = spawn(arg, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  } else if (mode === 'video' || mode === 'master') {
+    const hq = mode === 'master';
+    const out = path.join(BUILD, hq ? 'picture_master.mp4' : 'picture.mp4');
+    const enc = hq
+      ? ['-c:v', 'png', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709',
+         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-profile:v', 'high']
+      : ['-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p'];
+    const ff = spawn(arg, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS)].concat(enc, ['-r', String(FPS), out]), { stdio: ['pipe', 'inherit', 'inherit'] });
     const t0 = Date.now();
+    const grabPng = async f => Buffer.from(await evaluate(`(function () { renderFrame(${f}); return document.getElementById('c').toDataURL('image/png').slice(22); })()`), 'base64');
     for (let f = 0; f < total; f++) {
-      const jpg = await grab(f);
+      const jpg = hq ? await grabPng(f) : await grab(f);
       if (!ff.stdin.write(jpg)) await new Promise(r => ff.stdin.once('drain', r));
       if (f % 300 === 0) console.log(`frame ${f}/${total}  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
