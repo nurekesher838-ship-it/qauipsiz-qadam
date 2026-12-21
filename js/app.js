@@ -18,6 +18,7 @@
       quizStats: {},   // тақырып -> [дұрыс, барлығы]
       quizWrong: [],   // қате жауап берілген сұрақтардың мәтіні (қайталау үшін)
       game: { best: 0, plays: 0 },   // «Қауіпсіз алаң» ойыны
+      kezek: { best: 0, plays: 0 },  // «Серверлік залдағы кезекшілік» ойыны
       missions: {},    // id -> { best, plays, outcome, skills: { құзырет: [алынды, мүмкін] } }
       attempts: [],    // талпыныстар тарихы
       cards: [],       // CONTROL: оқу карточкалары
@@ -260,7 +261,7 @@
     App.renderChrome();
   };
 
-  var KIND_NAMES = { scenarios: 'Сценарий', hazards: 'Қауіпті тап', ppe: 'ЖҚҚ таңда', missions: 'Миссия', quiz: 'Тест', game: 'Ойын' };
+  var KIND_NAMES = { scenarios: 'Сценарий', hazards: 'Қауіпті тап', ppe: 'ЖҚҚ таңда', missions: 'Миссия', quiz: 'Тест', game: 'Ойын', kezek: 'Ойын' };
 
   function titleOf(kind, id) {
     var list = kind === 'scenarios' ? DATA.scenarios : kind === 'hazards' ? DATA.hazards : kind === 'ppe' ? DATA.ppe.tasks : null;
@@ -328,7 +329,7 @@
   var NAV = [
     { id: 'home', label: 'Басты', icon: 'home', match: ['home'] },
     { id: 'world', label: 'Әлем', icon: 'globe', match: ['world', 'mission'] },
-    { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game'] },
+    { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game', 'kezek'] },
     { id: 'control', label: 'Бақылау', icon: 'clipboard', match: ['control'] },
     { id: 'profile', label: 'Менің бейінім', short: 'Бейінім', icon: 'user', match: ['profile', 'progress', 'certificate'] }
   ];
