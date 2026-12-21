@@ -19,6 +19,7 @@
       quizWrong: [],   // қате жауап берілген сұрақтардың мәтіні (қайталау үшін)
       game: { best: 0, plays: 0 },   // «Қауіпсіз алаң» ойыны
       kezek: { best: 0, plays: 0 },  // «Серверлік залдағы кезекшілік» ойыны
+      kezek3d: { best: 0, plays: 0 }, // сол ойынның 3D нұсқасы
       missions: {},    // id -> { best, plays, outcome, skills: { құзырет: [алынды, мүмкін] } }
       attempts: [],    // талпыныстар тарихы
       cards: [],       // CONTROL: оқу карточкалары
@@ -329,7 +330,7 @@
   var NAV = [
     { id: 'home', label: 'Басты', icon: 'home', match: ['home'] },
     { id: 'world', label: 'Әлем', icon: 'globe', match: ['world', 'mission'] },
-    { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game', 'kezek'] },
+    { id: 'academy', label: 'Академия', icon: 'academy', match: ['academy', 'train', 'scenarios', 'scenario', 'hazards', 'ppe', 'quiz', 'glossary', 'game', 'kezek', 'kezek3d'] },
     { id: 'control', label: 'Бақылау', icon: 'clipboard', match: ['control'] },
     { id: 'profile', label: 'Менің бейінім', short: 'Бейінім', icon: 'user', match: ['profile', 'progress', 'certificate'] }
   ];

@@ -805,3 +805,34 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .kz-stage:fullscreen .kz-touch .kz-act, .kz-stage.kz-fs .kz-touch .kz-act { background: rgba(255, 194, 26, .85); }
 .kz-touch .kz-pz { min-width: 46px; font-size: 1rem; }
 @media (max-width: 560px) { .kz-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Ойын: Серверлік зал · 3D ---------- */
+.k3-view { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0c1524; }
+.kz-stage.k3 .k3-gl, .kz-stage.k3.kz-fs .k3-gl, .kz-stage.k3:fullscreen .k3-gl { display: block; width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; margin: 0; }
+.kz-stage.k3.kz-fs .k3-view, .kz-stage.k3:fullscreen .k3-view { aspect-ratio: auto; height: 100%; }
+.kz-stage.k3 .k3-map { position: absolute; right: 10px; top: 44px; width: 200px; height: auto; max-width: 28%; max-height: none; margin: 0; border-radius: 8px; pointer-events: none; }
+.k3-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 18px; align-items: center; padding: 8px 12px; background: rgba(6, 10, 18, .72); color: #c9d5e6; font-weight: 700; font-size: 15px; pointer-events: none; white-space: nowrap; overflow: hidden; }
+.k3-hud .pts { color: #ffe14d; }
+.k3-hud .bad { color: #ff6b78; }
+.k3-hud .tool { margin-left: auto; }
+.k3-msg { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); max-width: min(640px, 60%); padding: 8px 16px; border-radius: 10px; color: #fff; font-weight: 700; text-align: center; pointer-events: none; background: rgba(10, 16, 28, .88); }
+.k3-msg.warn { background: rgba(120, 70, 0, .92); }
+.k3-msg.bad { background: rgba(150, 20, 35, .94); }
+.k3-msg.good { background: rgba(14, 96, 62, .94); }
+.k3-prompt { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); padding: 7px 14px 9px; border-radius: 9px; background: rgba(10, 16, 28, .88); color: #fff; font-weight: 700; font-size: 15px; pointer-events: none; text-align: center; max-width: 80%; }
+.k3-prompt i { display: none; height: 4px; margin-top: 6px; background: rgba(255, 255, 255, .2); border-radius: 2px; overflow: hidden; }
+.k3-prompt.busy i { display: block; }
+.k3-prompt b { display: block; height: 100%; width: 0; background: #47d18c; }
+.k3-ind { position: absolute; inset: 0; pointer-events: none; }
+.k3-arrow { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(10, 16, 28, .85); border: 2px solid #ffb020; }
+.k3-arrow.urgent { border-color: #ff4d5e; background: rgba(150, 20, 35, .85); }
+.k3-arrow canvas { display: block; width: 40px; height: 40px; }
+.k3-view.k3-hit::after { content: ''; position: absolute; inset: 0; background: rgba(255, 40, 60, .35); pointer-events: none; }
+.k3-joy { position: relative; width: 116px; height: 116px; border-radius: 50%; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); touch-action: none; }
+.kz-stage.kz-fs .k3-joy, .kz-stage:fullscreen .k3-joy { pointer-events: auto; background: rgba(10, 16, 28, .4); }
+.k3-knob { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(255, 255, 255, .55); pointer-events: none; }
+.k3-touch { align-items: flex-end; }
+@media (max-width: 700px) { .k3-hud { font-size: 12px; gap: 10px; padding: 6px 8px; } .k3-msg { font-size: 13px; top: 34px; max-width: 70%; } .k3-prompt { font-size: 13px; } .kz-stage.k3 .k3-map { top: 34px; width: 140px; } }
+.k3-touch .kz-pad { align-items: flex-end; }
+.k3-touch .kz-pz { min-height: 46px; height: 46px; }
+@media (pointer: coarse) { .kz-stage.k3 .k3-map { width: 150px; } }
